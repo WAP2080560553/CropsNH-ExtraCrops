@@ -38,24 +38,24 @@ CROPS = {
     # gems
     "amethyst":   ("rubyne", 285.0, 1.00, 1.05),
     "topaz":      ("rubyne", 45.0,  1.05, 1.10),
-    "opal":       ("rubyne", 190.0, 0.45, 1.20),
-    "jade":       ("rubyne", 165.0, 1.20, 1.05),
+    "opal":       ("rubyne", 185.0, 0.22, 1.45),
+    "jade":       ("rubyne", 178.0, 1.30, 1.05),
     "amber":      ("rubyne", 32.0,  1.10, 1.05),
-    "blueTopaz":  ("rubyne", 210.0, 1.00, 1.05),
-    "grossular":  ("rubyne", 120.0, 1.70, 1.30),
+    "blueTopaz":  ("rubyne", 208.0, 1.00, 1.05),
+    "grossular":  ("rubyne", 350.0, 1.70, 1.20),
     # industrial minerals and metals
     #
     # Ferrofern's crust is only about 0.25 saturated to begin with, so a multiplier below 1 would
     # wash these out to indistinguishable greys. They are pushed up instead; talc is the one that is
     # genuinely a pale mineral and stays near grey on purpose.
-    "borax":      ("ferrofern", 40.0,  2.20, 1.15),
-    "cryolite":   ("ferrofern", 200.0, 2.50, 1.15),
-    "spodumene":  ("ferrofern", 300.0, 2.00, 1.05),
-    "lepidolite": ("ferrofern", 290.0, 1.90, 1.00),
-    "zeolite":    ("ferrofern", 55.0,  2.00, 1.15),
-    "talc":       ("ferrofern", 20.0,  0.80, 1.25),
-    "chrome":     ("ferrofern", 205.0, 2.20, 1.10),
-    "magnesium":  ("ferrofern", 15.0,  1.20, 1.20),
+    "borax":      ("ferrofern", 40.0,  0.90, 1.15),
+    "cryolite":   ("ferrofern", 195.0, 1.60, 1.15),
+    "spodumene":  ("ferrofern", 270.0, 1.80, 1.05),
+    "lepidolite": ("ferrofern", 320.0, 1.90, 1.00),
+    "zeolite":    ("ferrofern", 60.0,  1.40, 1.15),
+    "talc":       ("ferrofern", 201.0, 0.18, 1.35),
+    "chrome":     ("ferrofern", 232.0, 1.60, 1.10),
+    "magnesium":  ("ferrofern", 5.0,   1.20, 1.20),
 }
 
 
