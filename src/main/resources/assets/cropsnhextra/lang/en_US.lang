@@ -58,9 +58,3 @@ cropsnh_growthReq.subSoil.talc=Needs a block of talc under it to grow
 
 # Inherited from the base mod, whose lang file does not translate it yet.
 cropsnh_growthReq.subSoil.chrome=Needs a block of chrome under it to grow
-
-# --------------------------------------------------------------------------- #
-# NEI
-# --------------------------------------------------------------------------- #
-
-cropsnhextra_nei.subSoil.any=Any of the following blocks

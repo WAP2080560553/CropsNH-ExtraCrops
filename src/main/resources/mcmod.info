@@ -2,7 +2,7 @@
 {
   "modid": "cropsnhextra",
   "name": "CropsNH Extra Crops",
-  "description": "Adds gem, mineral and metal crops to CropsNH: 15 new crops, 12 new sub soils and their mutations and machine recipes.",
+  "description": "Adds gem, mineral and metal crops to CropsNH: 15 new crops, 13 new sub soils and their mutations and machine recipes.",
   "version": "${version}",
   "mcversion": "${mcversion}",
   "url": "https://github.com/WAP2080560553/CropsNH-ExtraCrops",
