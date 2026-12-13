@@ -14,6 +14,11 @@ import com.gtnewhorizon.cropsnh.items.produce.ItemMaterialLeaf;
  * Registration has to happen before any crop is constructed, because the crops build their drop table from
  * {@link #oxygenBerry} and friends. {@code ItemMaterialLeaf.registerVariant} only fills a lookup map, so it is safe to
  * call from {@code postInit}; the icons are stitched later, when the client reloads resources.
+ *
+ * <p>
+ * The order of the declarations below is the order of the meta ids, and both are frozen once a version ships: the id is
+ * what ends up in every existing world's item stacks, so appending is the only allowed edit. New berries therefore go
+ * at the end of the list, never in the middle.
  */
 public final class ExtraMaterialLeafVariants {
 
@@ -23,9 +28,21 @@ public final class ExtraMaterialLeafVariants {
     private static final int FIRST_ID = 35;
 
     // spotless:off
-    public static final ExtraMaterialLeafVariant oxygenBerry   = new ExtraMaterialLeafVariant(FIRST_ID,     "oxygenBerry",   "oxygen");
-    public static final ExtraMaterialLeafVariant hydrogenBerry = new ExtraMaterialLeafVariant(FIRST_ID + 1, "hydrogenBerry", "hydrogen");
-    public static final ExtraMaterialLeafVariant chlorineBerry = new ExtraMaterialLeafVariant(FIRST_ID + 2, "chlorineBerry", "chlorine");
+    // The first three are the gases of the original release; everything after them was appended later.
+    public static final ExtraMaterialLeafVariant oxygenBerry     = new ExtraMaterialLeafVariant(FIRST_ID,      "oxygenBerry",     "oxygen");
+    public static final ExtraMaterialLeafVariant hydrogenBerry   = new ExtraMaterialLeafVariant(FIRST_ID + 1,  "hydrogenBerry",   "hydrogen");
+    public static final ExtraMaterialLeafVariant chlorineBerry   = new ExtraMaterialLeafVariant(FIRST_ID + 2,  "chlorineBerry",   "chlorine");
+
+    public static final ExtraMaterialLeafVariant naturalGasBerry = new ExtraMaterialLeafVariant(FIRST_ID + 3,  "naturalGasBerry", "naturalGas");
+    public static final ExtraMaterialLeafVariant benzeneBerry    = new ExtraMaterialLeafVariant(FIRST_ID + 4,  "benzeneBerry",    "benzene");
+    public static final ExtraMaterialLeafVariant nitrogenBerry   = new ExtraMaterialLeafVariant(FIRST_ID + 5,  "nitrogenBerry",   "nitrogen");
+    public static final ExtraMaterialLeafVariant heliumBerry     = new ExtraMaterialLeafVariant(FIRST_ID + 6,  "heliumBerry",     "helium");
+    public static final ExtraMaterialLeafVariant argonBerry      = new ExtraMaterialLeafVariant(FIRST_ID + 7,  "argonBerry",      "argon");
+    public static final ExtraMaterialLeafVariant radonBerry      = new ExtraMaterialLeafVariant(FIRST_ID + 8,  "radonBerry",      "radon");
+    public static final ExtraMaterialLeafVariant neonBerry       = new ExtraMaterialLeafVariant(FIRST_ID + 9,  "neonBerry",       "neon");
+    public static final ExtraMaterialLeafVariant kryptonBerry    = new ExtraMaterialLeafVariant(FIRST_ID + 10, "kryptonBerry",    "krypton");
+    public static final ExtraMaterialLeafVariant xenonBerry      = new ExtraMaterialLeafVariant(FIRST_ID + 11, "xenonBerry",      "xenon");
+    public static final ExtraMaterialLeafVariant oganessonBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 12, "oganessonBerry",  "oganesson");
     // spotless:on
 
     /**
@@ -40,5 +57,16 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(oxygenBerry);
         ItemMaterialLeaf.registerVariant(hydrogenBerry);
         ItemMaterialLeaf.registerVariant(chlorineBerry);
+
+        ItemMaterialLeaf.registerVariant(naturalGasBerry);
+        ItemMaterialLeaf.registerVariant(benzeneBerry);
+        ItemMaterialLeaf.registerVariant(nitrogenBerry);
+        ItemMaterialLeaf.registerVariant(heliumBerry);
+        ItemMaterialLeaf.registerVariant(argonBerry);
+        ItemMaterialLeaf.registerVariant(radonBerry);
+        ItemMaterialLeaf.registerVariant(neonBerry);
+        ItemMaterialLeaf.registerVariant(kryptonBerry);
+        ItemMaterialLeaf.registerVariant(xenonBerry);
+        ItemMaterialLeaf.registerVariant(oganessonBerry);
     }
 }

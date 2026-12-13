@@ -2,8 +2,13 @@ package com.cropsnhextra.loaders;
 
 import static gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes;
 
-import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import net.minecraftforge.fluids.FluidStack;
 
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import com.cropsnhextra.utility.ExtraGasFluids;
+import com.gtnewhorizon.cropsnh.farming.materialleaf.MaterialLeafVariant;
+
+import bartworks.system.material.WerkstoffLoader;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
@@ -19,26 +24,34 @@ import gregtech.api.enums.TierEU;
  * carries the balancing instead.
  *
  * <p>
- * The three durations are ordered by how hard the gas is to get without a farm, not by the crop:
+ * Every recipe is the same shape (one berry, one bucket of gas, LV, a duration), so the table below is the whole
+ * balance: the duration is the cost, and the durations are ordered by how hard the gas is to get without a farm.
  *
  * <ul>
- * <li>Oxygen is the cheapest gas in the pack. Centrifuging air or water gives it at ULV, so the berry only has to
- * compete with a machine that runs on nothing: two seconds.</li>
- * <li>Hydrogen comes out of water electrolysis, which needs a chemical reactor and a steady supply of cells, so it is
- * worth slightly more: three seconds.</li>
- * <li>Chlorine is the awkward one. It needs salt water and an electrolyser, and it comes with sodium as a co-product
- * that has to be dealt with, so the berry is allowed to be the fastest way: four seconds.</li>
+ * <li>Oxygen and nitrogen are free: an air centrifuge gives both at ULV, so the berry only has to compete with a
+ * machine that runs on nothing. Two seconds.</li>
+ * <li>Hydrogen comes out of water electrolysis and needs a chemical reactor and a steady supply of cells. Three
+ * seconds.</li>
+ * <li>Chlorine needs salt water and an electrolyser, and it comes with sodium as a co-product that has to be dealt
+ * with, so the berry is allowed to be the fastest way. Four seconds.</li>
+ * <li>Natural gas and benzene are the two fuel gases. Natural gas is drilled or distilled; benzene is a tower product
+ * several steps into the oil chain, so it costs more than the raw fuel. Five and eight seconds.</li>
+ * <li>Argon, helium and radon are air-separation and nuclear by-products: each needs a plant the player would not build
+ * for a single gas. Ten, twelve and sixteen seconds.</li>
+ * <li>Neon, krypton and xenon are the same air separation one tier further in, and oganesson is the superheavy
+ * synthetic, so they get the longest durations of the set. Eighteen, twenty, twenty-two and thirty seconds.</li>
  * </ul>
  *
  * <p>
  * Only fluid extraction is registered. The base mod's oil line also has density conversion and distillation tower
- * recipes, but those exist because oil has several grades worth converting between; a gas has no grades, and the
- * gases themselves are already the input to the pack's own chemistry, so a player who wants a specific chemical can
- * take the gas and use it there.
+ * recipes, but those exist because oil has several grades worth converting between; a gas has no grades, and the gases
+ * themselves are already the input to the pack's own chemistry, so a player who wants a specific chemical can take the
+ * gas and use it there.
  *
  * <p>
  * Timing: this runs from {@code postInit} after {@link com.cropsnhextra.crops.ExtraCropLoader}, so the material leaf
- * variants the recipes use as input are already registered and their stacks are valid.
+ * variants the recipes use as input are already registered and their stacks are valid. The four noble gases also
+ * depend on BartWorks having filled {@code WerkstoffLoader.fluids}, which it does during its own pre-init.
  */
 public final class ExtraGTRecipeLoader {
 
@@ -48,29 +61,36 @@ public final class ExtraGTRecipeLoader {
         registerGasExtraction();
     }
 
+    /** One berry in, one bucket of gas out, LV. */
+    private static void extraction(MaterialLeafVariant berry, FluidStack gas, int seconds) {
+        GTValues.RA.stdBuilder()
+            .itemInputs(berry.get(1))
+            .fluidOutputs(gas)
+            .eut(TierEU.RECIPE_LV)
+            .duration(seconds * 20)
+            .addTo(fluidExtractionRecipes);
+    }
+
     private static void registerGasExtraction() {
-        // Oxygen berry -> oxygen gas.
-        GTValues.RA.stdBuilder()
-            .itemInputs(ExtraMaterialLeafVariants.oxygenBerry.get(1))
-            .fluidOutputs(Materials.Oxygen.getGas(1000))
-            .eut(TierEU.RECIPE_LV)
-            .duration(2 * 20)
-            .addTo(fluidExtractionRecipes);
+        // The three gases of the original release.
+        extraction(ExtraMaterialLeafVariants.oxygenBerry, ExtraGasFluids.of(Materials.Oxygen, 1000), 2);
+        extraction(ExtraMaterialLeafVariants.hydrogenBerry, ExtraGasFluids.of(Materials.Hydrogen, 1000), 3);
+        extraction(ExtraMaterialLeafVariants.chlorineBerry, ExtraGasFluids.of(Materials.Chlorine, 1000), 4);
 
-        // Hydrogen berry -> hydrogen gas.
-        GTValues.RA.stdBuilder()
-            .itemInputs(ExtraMaterialLeafVariants.hydrogenBerry.get(1))
-            .fluidOutputs(Materials.Hydrogen.getGas(1000))
-            .eut(TierEU.RECIPE_LV)
-            .duration(3 * 20)
-            .addTo(fluidExtractionRecipes);
+        // The fuel gases.
+        extraction(ExtraMaterialLeafVariants.naturalGasBerry, ExtraGasFluids.of(Materials.NaturalGas, 1000), 5);
+        extraction(ExtraMaterialLeafVariants.benzeneBerry, ExtraGasFluids.of(Materials.Benzene, 1000), 8);
 
-        // Chlorine berry -> chlorine gas.
-        GTValues.RA.stdBuilder()
-            .itemInputs(ExtraMaterialLeafVariants.chlorineBerry.get(1))
-            .fluidOutputs(Materials.Chlorine.getGas(1000))
-            .eut(TierEU.RECIPE_LV)
-            .duration(4 * 20)
-            .addTo(fluidExtractionRecipes);
+        // The simple atmospheric gases.
+        extraction(ExtraMaterialLeafVariants.nitrogenBerry, ExtraGasFluids.of(Materials.Nitrogen, 1000), 2);
+        extraction(ExtraMaterialLeafVariants.heliumBerry, ExtraGasFluids.of(Materials.Helium, 1000), 12);
+        extraction(ExtraMaterialLeafVariants.argonBerry, ExtraGasFluids.of(Materials.Argon, 1000), 10);
+        extraction(ExtraMaterialLeafVariants.radonBerry, ExtraGasFluids.of(Materials.Radon, 1000), 16);
+
+        // The four noble gases that only BartWorks defines.
+        extraction(ExtraMaterialLeafVariants.neonBerry, ExtraGasFluids.of(WerkstoffLoader.Neon, 1000), 18);
+        extraction(ExtraMaterialLeafVariants.kryptonBerry, ExtraGasFluids.of(WerkstoffLoader.Krypton, 1000), 20);
+        extraction(ExtraMaterialLeafVariants.xenonBerry, ExtraGasFluids.of(WerkstoffLoader.Xenon, 1000), 22);
+        extraction(ExtraMaterialLeafVariants.oganessonBerry, ExtraGasFluids.of(WerkstoffLoader.Oganesson, 1000), 30);
     }
 }

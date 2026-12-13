@@ -1,11 +1,11 @@
-"""Generates the textures for the three gas berries this addon adds.
+"""Generates the textures for the gas berry crops this addon adds.
 
-Unlike the ore and metal crops in make_textures.py, these three berries are meant to sit next to
-the base mod's own oilBerry: same plant, same fruit, only the juice inside differs. So instead of
-picking a different donor per crop - which is what make_textures.py does to keep fifteen crops
-from sharing two silhouettes - all three copy oilBerry pixel for pixel and re-colour only its
-brown flesh. Nothing else moves: the alpha channel, the leaf structure, the grey outline and the
-shading of each individual pixel all come straight from the donor.
+Unlike the ore and metal crops in make_textures.py, the berries are meant to sit next to the base
+mod's own oilBerry: same plant, same fruit, only the juice inside differs. So instead of picking a
+different donor per crop - which is what make_textures.py does to keep fifteen crops from sharing
+two silhouettes - every berry copies oilBerry pixel for pixel and re-colours only its brown flesh.
+Nothing else moves: the alpha channel, the leaf structure, the grey outline and the shading of each
+individual pixel all come straight from the donor.
 
 The re-colour is per pixel rather than per image on purpose. oilBerry's flesh is drawn in three
 browns that differ only in lightness (l = 0.19 / 0.21 / 0.28), so keeping each pixel's own l while
@@ -20,7 +20,9 @@ Which pixels to touch is decided by hue, since the berries carry no other channe
                          crops, so keeping it identical is what makes these read as oilBerry
                          variants rather than as unrelated plants.
 
-The gases themselves need three different treatments, see GASES.
+The gases themselves need different treatments, see GASES. The three original berries (oxygen,
+hydrogen, chlorine) are frozen: their parameters must not change, because those textures have
+already shipped. New berries are appended below them.
 
 Run with the bundled Python (needs Pillow):
     python make_berry_textures.py
@@ -56,7 +58,7 @@ FLESH_MAX_HUE = 60.0
 
 
 def light_unchanged(l):
-    """Hydrogen keeps the donor's own shading."""
+    """Keeps the donor's own shading."""
     return l
 
 
@@ -80,15 +82,69 @@ def light_chlorine(l):
     return l * 0.92
 
 
+def light_benzene(l):
+    """Squeezes the ramp into the dark end.
+
+    Benzene is nearly black. A straight multiply would have collapsed the three flesh browns onto
+    each other and lost the shading, so the range is compressed around the darkest flesh value
+    instead of scaled: the brightest berry still reads as a highlight, the darkest as a shadow.
+    """
+    return 0.14 + (l - 0.19) * 1.2
+
+
+def light_lift(offset, scale=0.9):
+    """Brightens about mid-grey, the same shape as light_oxygen with tunable strength."""
+
+    def apply(l):
+        return 0.5 + (l - 0.5) * scale + offset
+
+    return apply
+
+
+def light_dim(factor):
+    """Darkens in place, keeping the relative order of the three flesh values."""
+
+    def apply(l):
+        return l * factor
+
+    return apply
+
+
 # id -> (target hue, saturation multiplier, lightness transform)
 #
-# The hues are the gases' own colours as GT draws them, so the berry matches the gas it yields.
+# The hues follow the colour GT draws each gas in, so a berry matches the gas it yields. Where two
+# gases share a GT colour (xenon and oganesson are the same RGBA triple in BartWorks) the berry hues
+# are pulled apart, because two crops with identical berries would be indistinguishable in a seed
+# analyzer preview.
+#
 # oxygen is desaturated to near-zero on purpose: a hue at 0 degrees that kept its saturation would
 # have come out blood red, which is the one thing a gas called oxygen must not be.
 GASES = {
+    # --- shipped with the first release; do not retune ---
     "oxygenBerry":   (0.0,   0.15, light_oxygen),
     "hydrogenBerry": (225.0, 1.25, light_unchanged),
     "chlorineBerry": (180.0, 1.20, light_chlorine),
+
+    # --- fuel gases ---
+    # natural gas burns with a pale warm flame, so it gets a cream rather than oxygen's neutral
+    # white; the extra saturation is what keeps the two apart at 16x16.
+    "naturalGasBerry": (50.0, 0.30, light_lift(0.28, 0.85)),
+    "benzeneBerry":    (280.0, 0.35, light_benzene),
+
+    # --- atmospheric gases ---
+    "nitrogenBerry": (195.0, 0.45, light_lift(0.10)),
+    "heliumBerry":   (55.0,  0.85, light_lift(0.15)),
+    "argonBerry":    (135.0, 0.55, light_unchanged),
+    "radonBerry":    (320.0, 0.55, light_lift(0.08)),
+
+    # --- the noble gases only BartWorks defines ---
+    # neon is the bright red of a discharge tube; krypton the yellow-green of its own emission line;
+    # xenon the indigo of a xenon lamp; oganesson is the synthetic one, so it is the dullest of the
+    # four rather than the brightest.
+    "neonBerry":     (350.0, 0.75, light_lift(0.05)),
+    "kryptonBerry":  (80.0,  0.70, light_lift(0.10)),
+    "xenonBerry":    (240.0, 0.65, light_dim(0.95)),
+    "oganessonBerry": (270.0, 0.45, light_dim(0.85)),
 }
 
 
@@ -110,7 +166,7 @@ def rehue(pixel, hue, sat_mul, light):
         return pixel
 
     s = min(1.0, s * sat_mul)
-    l = min(1.0, light(l))
+    l = min(1.0, max(0.0, light(l)))
 
     nr, ng, nb = colorsys.hls_to_rgb(hue / 360.0, l, s)
     return (int(round(nr * 255)), int(round(ng * 255)), int(round(nb * 255)), a)
@@ -123,7 +179,7 @@ def pixels_of(img):
 
 
 def recolour(src_path, dst_path, hue, sat_mul, light):
-    """Re-colours one 16x16 donor texture and writes it out; returns (opaque count, histogram)."""
+    """Re-colours one 16x16 donor texture and writes it out; returns the donor's pixels."""
     img = Image.open(src_path).convert("RGBA")
     if img.size != (16, 16):
         raise SystemExit("%s is %s, expected 16x16" % (src_path, img.size))

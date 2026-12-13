@@ -109,7 +109,7 @@ public final class ExtraMutationLoader {
     }
 
     /**
-     * The three gas berries.
+     * The thirteen gas berries.
      *
      * <p>
      * These are handled differently from the fifteen mineral crops above on purpose, because CropsNH's own oil berry
@@ -125,23 +125,63 @@ public final class ExtraMutationLoader {
      * </ul>
      *
      * <p>
-     * The oil berry itself is bred from soul sand lily + withereed. All three gases descend from the oil berry instead,
-     * each borrowing one base mod plant that stands for the chemistry that separates it from the others: water for
-     * oxygen, heat for hydrogen, salt for chlorine. The pairs are new (no base mod or addon mutation uses them), so no
-     * two recipes compete for the same parents.
+     * The oil berry itself is bred from soul sand lily + withereed. Every gas descends from the oil berry instead, each
+     * borrowing one base mod plant that stands for the chemistry that separates it from the others. The second parent
+     * is what encodes the difficulty, so the pairings are worth reading as a table:
+     *
+     * <ul>
+     * <li>Water, heat and salt for the original three (oxygen, hydrogen, chlorine).</li>
+     * <li>The tree line for the two fuel gases: spruce for natural gas, oak for benzene, both because the pack's fuel
+     * gases come out of fossil and pyrolitic sources.</li>
+     * <li>Moss for nitrogen and glowflower for argon, both standing in for air separation.</li>
+     * <li>Star wart for helium and space flower for krypton, the two gases that read as "not from this planet".</li>
+     * <li>Glowshroom for radon and cinderpearl for neon, both standing in for the bright, hot, ionising end of the
+     * chemistry.</li>
+     * <li>Shimmerleaf for xenon, and transformium for oganesson: the synthetic superheavy gets the synthetic
+     * crop.</li>
+     * </ul>
+     *
+     * <p>
+     * Every pair here is new. The base mod's own mutations never pair the oil berry with anything, so no recipe
+     * competes for the same parents, and the {@code MutationRegistry} would reject a duplicate outright.
      */
     private static void registerGasBerryMutations() {
-        // Oxygen: oil plus water. The oil berry is the parent that is already in the breeder, so this is the cheapest
-        // of the three to reach.
+        // The original three: oil plus the agent that separates the gas out.
         new CropMutation(ExtraCrops.OxygenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Waterlily).machineOnly()
             .register();
-
-        // Hydrogen: oil plus heat, standing in for steam reforming.
         new CropMutation(ExtraCrops.HydrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowheat).machineOnly()
             .register();
-
-        // Chlorine: oil plus salt, standing in for brine electrolysis.
         new CropMutation(ExtraCrops.ChlorineBerry, CropsNHCrops.OilBerry, CropsNHCrops.SaltyRoot).machineOnly()
+            .register();
+
+        // The fuel gases, out of the tree line.
+        new CropMutation(ExtraCrops.NaturalGasBerry, CropsNHCrops.OilBerry, CropsNHCrops.BonsaiSpruce).machineOnly()
+            .register();
+        new CropMutation(ExtraCrops.BenzeneBerry, CropsNHCrops.OilBerry, CropsNHCrops.BonsaiOak).machineOnly()
+            .register();
+
+        // Air separation.
+        new CropMutation(ExtraCrops.NitrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Moss).machineOnly()
+            .register();
+        new CropMutation(ExtraCrops.ArgonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowflower).machineOnly()
+            .register();
+
+        // The off-world gases.
+        new CropMutation(ExtraCrops.HeliumBerry, CropsNHCrops.OilBerry, CropsNHCrops.StarWart).machineOnly()
+            .register();
+        new CropMutation(ExtraCrops.KryptonBerry, CropsNHCrops.OilBerry, CropsNHCrops.SpaceFlower).machineOnly()
+            .register();
+
+        // The ionising end of the chemistry.
+        new CropMutation(ExtraCrops.RadonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowshroom).machineOnly()
+            .register();
+        new CropMutation(ExtraCrops.NeonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Cinderpearl).machineOnly()
+            .register();
+        new CropMutation(ExtraCrops.XenonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Shimmerleaf).machineOnly()
+            .register();
+
+        // The synthetic one.
+        new CropMutation(ExtraCrops.OganessonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Transformium).machineOnly()
             .register();
     }
 }

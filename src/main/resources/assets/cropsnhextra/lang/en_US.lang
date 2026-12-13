@@ -38,6 +38,16 @@ cropsnhextra_crops.magnesium=Magnesium
 cropsnhextra_crops.oxygenBerry=Oxygen Berry
 cropsnhextra_crops.hydrogenBerry=Hydrogen Berry
 cropsnhextra_crops.chlorineBerry=Chlorine Berry
+cropsnhextra_crops.naturalGasBerry=Natural Gas Berry
+cropsnhextra_crops.benzeneBerry=Benzene Berry
+cropsnhextra_crops.nitrogenBerry=Nitrogen Berry
+cropsnhextra_crops.heliumBerry=Helium Berry
+cropsnhextra_crops.argonBerry=Argon Berry
+cropsnhextra_crops.radonBerry=Radon Berry
+cropsnhextra_crops.neonBerry=Neon Berry
+cropsnhextra_crops.kryptonBerry=Krypton Berry
+cropsnhextra_crops.xenonBerry=Xenon Berry
+cropsnhextra_crops.oganessonBerry=Oganesson Berry
 
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
@@ -45,10 +55,30 @@ cropsnhextra_crops.chlorineBerry=Chlorine Berry
 item.cropsnh:materialLeaf.oxygenBerry.name=Oxygen Berry
 item.cropsnh:materialLeaf.hydrogenBerry.name=Hydrogen Berry
 item.cropsnh:materialLeaf.chlorineBerry.name=Chlorine Berry
+item.cropsnh:materialLeaf.naturalGasBerry.name=Natural Gas Berry
+item.cropsnh:materialLeaf.benzeneBerry.name=Benzene Berry
+item.cropsnh:materialLeaf.nitrogenBerry.name=Nitrogen Berry
+item.cropsnh:materialLeaf.heliumBerry.name=Helium Berry
+item.cropsnh:materialLeaf.argonBerry.name=Argon Berry
+item.cropsnh:materialLeaf.radonBerry.name=Radon Berry
+item.cropsnh:materialLeaf.neonBerry.name=Neon Berry
+item.cropsnh:materialLeaf.kryptonBerry.name=Krypton Berry
+item.cropsnh:materialLeaf.xenonBerry.name=Xenon Berry
+item.cropsnh:materialLeaf.oganessonBerry.name=Oganesson Berry
 
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
 cropsnh_tooltip.leaf.chlorine=A source of chlorine
+cropsnh_tooltip.leaf.naturalGas=A source of natural gas
+cropsnh_tooltip.leaf.benzene=A source of benzene
+cropsnh_tooltip.leaf.nitrogen=A source of nitrogen
+cropsnh_tooltip.leaf.helium=A source of helium
+cropsnh_tooltip.leaf.argon=A source of argon
+cropsnh_tooltip.leaf.radon=A source of radon
+cropsnh_tooltip.leaf.neon=A source of neon
+cropsnh_tooltip.leaf.krypton=A source of krypton
+cropsnh_tooltip.leaf.xenon=A source of xenon
+cropsnh_tooltip.leaf.oganesson=A source of oganesson
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon

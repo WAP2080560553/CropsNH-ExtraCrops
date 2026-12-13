@@ -2,8 +2,6 @@ package com.cropsnhextra.crops.abstracts;
 
 import java.awt.Color;
 
-import net.minecraftforge.common.BiomeDictionary;
-
 import com.cropsnhextra.crops.ExtraCropCard;
 import com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes;
 import com.gtnewhorizon.cropsnh.api.ISoilList;
@@ -17,14 +15,19 @@ import gregtech.api.enums.VoltageIndex;
  * <p>
  * CropsNH's own {@code CropOilBerry} is the model: a tier 8 crop that only grows on the oil soil list, matures in 1200
  * ticks, drops two of its berry at full chance, and is obtainable through the crop breeder rather than through ordinary
- * crossbreeding. Copying those numbers instead of inventing new ones keeps the three gases in the same cost bracket as
- * the oil berry they descend from, so a player who has already built the breeder does not have to build a second,
- * harder chain for them.
+ * crossbreeding. Copying those numbers instead of inventing new ones keeps the gases in the same cost bracket as the oil
+ * berry they descend from, so a player who has already built the breeder does not have to build a second, harder chain
+ * for them.
  *
  * <p>
  * The one thing this class cannot copy is the drop itself. {@code CropOilBerry} hard codes
  * {@code CropsNHItemList.oilBerry}, a field the base mod fills in during its own {@code preInit}; the gas berries are
  * new meta values on the same item, so they are passed in by the subclass instead.
+ *
+ * <p>
+ * Unlike the oil berry, none of these crops declares a liked biome. The oil berry restricts itself to hot, barren biomes
+ * because that is where the base mod's oil line lives; the gas berries are meant to be growable wherever a player has
+ * built the oil soil they need, so the biome preference is deliberately left empty.
  */
 public abstract class ExtraCropBaseBerry extends ExtraCropCard {
 
@@ -38,10 +41,6 @@ public abstract class ExtraCropBaseBerry extends ExtraCropCard {
         super(id, color1, color2);
 
         this.addDrop(berry.get(DROP_AMOUNT), DROP_CHANCE);
-
-        // Oil berries only spawn in hot, barren places, because that is where the base mod's oil crops live. The gases
-        // are children of that line, so they inherit the same biome preference rather than getting one of their own.
-        this.addLikedBiomes(BiomeDictionary.Type.HOT, BiomeDictionary.Type.WASTELAND);
     }
 
     @Override

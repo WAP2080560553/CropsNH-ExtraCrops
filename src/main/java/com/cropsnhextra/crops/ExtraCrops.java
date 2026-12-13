@@ -1,8 +1,18 @@
 package com.cropsnhextra.crops;
 
+import com.cropsnhextra.crops.berries.CropArgonBerry;
+import com.cropsnhextra.crops.berries.CropBenzeneBerry;
 import com.cropsnhextra.crops.berries.CropChlorineBerry;
+import com.cropsnhextra.crops.berries.CropHeliumBerry;
 import com.cropsnhextra.crops.berries.CropHydrogenBerry;
+import com.cropsnhextra.crops.berries.CropKryptonBerry;
+import com.cropsnhextra.crops.berries.CropNaturalGasBerry;
+import com.cropsnhextra.crops.berries.CropNeonBerry;
+import com.cropsnhextra.crops.berries.CropNitrogenBerry;
+import com.cropsnhextra.crops.berries.CropOganessonBerry;
 import com.cropsnhextra.crops.berries.CropOxygenBerry;
+import com.cropsnhextra.crops.berries.CropRadonBerry;
+import com.cropsnhextra.crops.berries.CropXenonBerry;
 import com.cropsnhextra.crops.gems.CropAmber;
 import com.cropsnhextra.crops.gems.CropAmethyst;
 import com.cropsnhextra.crops.gems.CropBlueTopaz;
@@ -61,6 +71,16 @@ public final class ExtraCrops {
     public static ExtraCropCard OxygenBerry;
     public static ExtraCropCard HydrogenBerry;
     public static ExtraCropCard ChlorineBerry;
+    public static ExtraCropCard NaturalGasBerry;
+    public static ExtraCropCard BenzeneBerry;
+    public static ExtraCropCard NitrogenBerry;
+    public static ExtraCropCard HeliumBerry;
+    public static ExtraCropCard ArgonBerry;
+    public static ExtraCropCard RadonBerry;
+    public static ExtraCropCard NeonBerry;
+    public static ExtraCropCard KryptonBerry;
+    public static ExtraCropCard XenonBerry;
+    public static ExtraCropCard OganessonBerry;
 
     /**
      * Instantiates every crop above.
@@ -91,5 +111,15 @@ public final class ExtraCrops {
         OxygenBerry = new CropOxygenBerry();
         HydrogenBerry = new CropHydrogenBerry();
         ChlorineBerry = new CropChlorineBerry();
+        NaturalGasBerry = new CropNaturalGasBerry();
+        BenzeneBerry = new CropBenzeneBerry();
+        NitrogenBerry = new CropNitrogenBerry();
+        HeliumBerry = new CropHeliumBerry();
+        ArgonBerry = new CropArgonBerry();
+        RadonBerry = new CropRadonBerry();
+        NeonBerry = new CropNeonBerry();
+        KryptonBerry = new CropKryptonBerry();
+        XenonBerry = new CropXenonBerry();
+        OganessonBerry = new CropOganessonBerry();
     }
 }
