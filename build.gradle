@@ -70,9 +70,10 @@ dependencies {
     compileOnly('com.github.GTNewHorizons:NotEnoughItems:2.8.160-GTNH:dev') { transitive = false }
     compileOnly('com.github.GTNewHorizons:waila:1.19.34:dev') { transitive = false }
 
-    // The same three jars at runtime, so `gradlew runClient` boots with them.
-    // A local GTNH instance can be pointed at instead of the Maven copies with
-    // -PgtnhModsDir=<path to the mods folder>.
+    // Runtime only, for `gradlew runClient`. The three mods above are compileOnly, so the
+    // dev client has no CropsNH to load into unless a real GTNH instance is pointed at with
+    // -PgtnhModsDir=<path to that instance's mods folder>. CI does not pass it: CI only
+    // builds, and the published jars have to be provided by the launcher anyway.
     def gtnhModsDir = providers.gradleProperty('gtnhModsDir').getOrElse('')
     if (gtnhModsDir) {
         runtimeOnly(fileTree(dir: gtnhModsDir, include: ['*.jar']))
