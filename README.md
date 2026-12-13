@@ -22,6 +22,10 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
+![作物贴图预览](docs/crop-textures-preview.png)
+
+每种作物四个生长阶段的贴图。15 种作物各自用了基础模组里不同的那张原图当底稿，所以田间一眼就能靠轮廓分辨，不用等长熟看花。
+
 ### 需要什么
 
 | | |
@@ -69,6 +73,10 @@ This addon adds 15 more:
 | Metals | Chrome, Magnesium | 2 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
+
+![Crop texture preview](docs/crop-textures-preview.png)
+
+Four growth stages per crop. Each of the 15 is drawn from a different base mod sprite, so the crops are distinguishable by silhouette in the field, not only by flower colour once they mature.
 
 ### Requirements
 
