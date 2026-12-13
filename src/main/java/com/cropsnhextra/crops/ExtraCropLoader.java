@@ -64,7 +64,17 @@ public final class ExtraCropLoader {
         register(ExtraCrops.XenonBerry);
         register(ExtraCrops.OganessonBerry);
 
-        LogHelper.debug("Registered " + CROP_COUNT + " extra crops under " + ExtraReference.MOD_ID);
+        // Logged at info rather than debug: this line is the only cheap way for a user (or a bug report) to confirm
+        // that every crop below actually made it into the registry, since CropsNH's debug flag is off by default and
+        // CropRegistry.register is silent on success.
+        LogHelper.info(
+            "Registered " + CROP_COUNT + " extra crops under " + ExtraReference.MOD_ID
+                + ": "
+                + CropRegistry.instance.getAllInRegistrationOrder()
+                    .stream()
+                    .map(ICropCard::getId)
+                    .filter(id -> id.startsWith(ExtraReference.MOD_ID + ":"))
+                    .collect(java.util.stream.Collectors.joining(", ")));
     }
 
     private static void register(ICropCard crop) {
