@@ -28,8 +28,9 @@ import com.gtnewhorizon.cropsnh.farming.registries.MutationRegistry;
  *
  * <p>
  * Every crop gets both: a pool membership so it can appear from ordinary crossbreeding, and a deterministic mutation so a
- * player who knows the recipe can build it in a breeder. The parents are always base mod crops, so this addon never
- * depends on its own crops being found in a specific order.
+ * player who knows the recipe can build it in a breeder. The parents are base mod crops except for blue topaz, which
+ * takes this addon's own topaz as a parent; that is safe because {@link com.cropsnhextra.crops.ExtraCropLoader} registers
+ * every crop before this class runs, so the parent is already in the registry.
  */
 public final class ExtraMutationLoader {
 
