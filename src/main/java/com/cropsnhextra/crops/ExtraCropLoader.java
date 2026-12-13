@@ -24,9 +24,6 @@ public final class ExtraCropLoader {
 
     private ExtraCropLoader() {}
 
-    /** Number of crops registered below, kept as a constant so the log line cannot drift from the list. */
-    private static final int CROP_COUNT = 28;
-
     /**
      * Set once {@link #postInit()} has run.
      *
@@ -46,37 +43,9 @@ public final class ExtraCropLoader {
         ExtraMaterialLeafVariants.register();
         ExtraCrops.init();
 
-        register(ExtraCrops.Amethyst);
-        register(ExtraCrops.Topaz);
-        register(ExtraCrops.Opal);
-        register(ExtraCrops.Jade);
-        register(ExtraCrops.Amber);
-        register(ExtraCrops.BlueTopaz);
-        register(ExtraCrops.Grossular);
-
-        register(ExtraCrops.Borax);
-        register(ExtraCrops.Cryolite);
-        register(ExtraCrops.Spodumene);
-        register(ExtraCrops.Lepidolite);
-        register(ExtraCrops.Zeolite);
-        register(ExtraCrops.Talc);
-
-        register(ExtraCrops.Chrome);
-        register(ExtraCrops.Magnesium);
-
-        register(ExtraCrops.OxygenBerry);
-        register(ExtraCrops.HydrogenBerry);
-        register(ExtraCrops.ChlorineBerry);
-        register(ExtraCrops.NaturalGasBerry);
-        register(ExtraCrops.BenzeneBerry);
-        register(ExtraCrops.NitrogenBerry);
-        register(ExtraCrops.HeliumBerry);
-        register(ExtraCrops.ArgonBerry);
-        register(ExtraCrops.RadonBerry);
-        register(ExtraCrops.NeonBerry);
-        register(ExtraCrops.KryptonBerry);
-        register(ExtraCrops.XenonBerry);
-        register(ExtraCrops.OganessonBerry);
+        for (ExtraCropCard crop : ExtraCrops.all()) {
+            CropRegistry.instance.register(crop);
+        }
 
         registered = true;
 
@@ -84,16 +53,13 @@ public final class ExtraCropLoader {
         // that every crop below actually made it into the registry, since CropsNH's debug flag is off by default and
         // CropRegistry.register is silent on success.
         LogHelper.info(
-            "Registered " + CROP_COUNT + " extra crops under " + ExtraReference.MOD_ID
+            "Registered " + ExtraCrops.all()
+                .size() + " extra crops under " + ExtraReference.MOD_ID
                 + ": "
                 + CropRegistry.instance.getAllInRegistrationOrder()
                     .stream()
                     .map(ICropCard::getId)
                     .filter(id -> id.startsWith(ExtraReference.MOD_ID + ":"))
                     .collect(java.util.stream.Collectors.joining(", ")));
-    }
-
-    private static void register(ICropCard crop) {
-        CropRegistry.instance.register(crop);
     }
 }

@@ -55,36 +55,7 @@ public final class ExtraFakeRecipeLoader {
 
     /** Every crop this addon registers, in registration order. */
     private static List<ICropCard> ownCrops() {
-        List<ICropCard> crops = new ArrayList<>();
-        crops.add(ExtraCrops.Amethyst);
-        crops.add(ExtraCrops.Topaz);
-        crops.add(ExtraCrops.Opal);
-        crops.add(ExtraCrops.Jade);
-        crops.add(ExtraCrops.Amber);
-        crops.add(ExtraCrops.BlueTopaz);
-        crops.add(ExtraCrops.Grossular);
-        crops.add(ExtraCrops.Borax);
-        crops.add(ExtraCrops.Cryolite);
-        crops.add(ExtraCrops.Spodumene);
-        crops.add(ExtraCrops.Lepidolite);
-        crops.add(ExtraCrops.Zeolite);
-        crops.add(ExtraCrops.Talc);
-        crops.add(ExtraCrops.Chrome);
-        crops.add(ExtraCrops.Magnesium);
-        crops.add(ExtraCrops.OxygenBerry);
-        crops.add(ExtraCrops.HydrogenBerry);
-        crops.add(ExtraCrops.ChlorineBerry);
-        crops.add(ExtraCrops.NaturalGasBerry);
-        crops.add(ExtraCrops.BenzeneBerry);
-        crops.add(ExtraCrops.NitrogenBerry);
-        crops.add(ExtraCrops.HeliumBerry);
-        crops.add(ExtraCrops.ArgonBerry);
-        crops.add(ExtraCrops.RadonBerry);
-        crops.add(ExtraCrops.NeonBerry);
-        crops.add(ExtraCrops.KryptonBerry);
-        crops.add(ExtraCrops.XenonBerry);
-        crops.add(ExtraCrops.OganessonBerry);
-        return crops;
+        return new ArrayList<ICropCard>(ExtraCrops.all());
     }
 
     /**

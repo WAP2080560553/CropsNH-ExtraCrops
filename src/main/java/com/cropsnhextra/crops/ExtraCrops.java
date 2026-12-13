@@ -1,5 +1,8 @@
 package com.cropsnhextra.crops;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.cropsnhextra.crops.berries.CropArgonBerry;
 import com.cropsnhextra.crops.berries.CropBenzeneBerry;
 import com.cropsnhextra.crops.berries.CropChlorineBerry;
@@ -121,5 +124,49 @@ public final class ExtraCrops {
         KryptonBerry = new CropKryptonBerry();
         XenonBerry = new CropXenonBerry();
         OganessonBerry = new CropOganessonBerry();
+    }
+
+    /**
+     * Every crop, in registration order.
+     *
+     * <p>
+     * Registration, the mutation loader and the fake recipe loader all need the full list, and keeping three
+     * hand-maintained copies of it means every new crop is a chance to add it to two of them and forget the third. The
+     * symptom of forgetting here is silent: the crop still exists, it just never shows up in the crop machines.
+     */
+    public static List<ExtraCropCard> all() {
+        List<ExtraCropCard> crops = new ArrayList<>();
+        crops.add(Amethyst);
+        crops.add(Topaz);
+        crops.add(Opal);
+        crops.add(Jade);
+        crops.add(Amber);
+        crops.add(BlueTopaz);
+        crops.add(Grossular);
+
+        crops.add(Borax);
+        crops.add(Cryolite);
+        crops.add(Spodumene);
+        crops.add(Lepidolite);
+        crops.add(Zeolite);
+        crops.add(Talc);
+
+        crops.add(Chrome);
+        crops.add(Magnesium);
+
+        crops.add(OxygenBerry);
+        crops.add(HydrogenBerry);
+        crops.add(ChlorineBerry);
+        crops.add(NaturalGasBerry);
+        crops.add(BenzeneBerry);
+        crops.add(NitrogenBerry);
+        crops.add(HeliumBerry);
+        crops.add(ArgonBerry);
+        crops.add(RadonBerry);
+        crops.add(NeonBerry);
+        crops.add(KryptonBerry);
+        crops.add(XenonBerry);
+        crops.add(OganessonBerry);
+        return crops;
     }
 }
