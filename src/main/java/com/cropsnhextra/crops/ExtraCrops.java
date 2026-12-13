@@ -1,0 +1,83 @@
+package com.cropsnhextra.crops;
+
+import com.cropsnhextra.crops.gems.CropAmber;
+import com.cropsnhextra.crops.gems.CropAmethyst;
+import com.cropsnhextra.crops.gems.CropBlueTopaz;
+import com.cropsnhextra.crops.gems.CropGrossular;
+import com.cropsnhextra.crops.gems.CropJade;
+import com.cropsnhextra.crops.gems.CropOpal;
+import com.cropsnhextra.crops.gems.CropTopaz;
+import com.cropsnhextra.crops.minerals.CropBorax;
+import com.cropsnhextra.crops.minerals.CropChrome;
+import com.cropsnhextra.crops.minerals.CropCryolite;
+import com.cropsnhextra.crops.minerals.CropLepidolite;
+import com.cropsnhextra.crops.minerals.CropMagnesium;
+import com.cropsnhextra.crops.minerals.CropSpodumene;
+import com.cropsnhextra.crops.minerals.CropTalc;
+import com.cropsnhextra.crops.minerals.CropZeolite;
+
+/**
+ * Holds one instance of every crop this addon registers.
+ *
+ * <p>
+ * CropsNH exposes its own crops through {@code CropsNHCrops}, a class of public static fields that the mutation loader
+ * reads when it wires up breeding chains. This addon needs the same thing for the same reason: mutations reference crop
+ * instances directly, so they have to be reachable after registration rather than rebuilt from an id.
+ *
+ * <p>
+ * The fields are deliberately non-final: they are assigned by {@link ExtraCropLoader} during {@code postInit}, and
+ * anything that reads them before that point would see null. Nothing outside the loader and the mutation loader should
+ * touch them.
+ */
+public final class ExtraCrops {
+
+    private ExtraCrops() {}
+
+    // gems
+    public static ExtraCropCard Amethyst;
+    public static ExtraCropCard Topaz;
+    public static ExtraCropCard Opal;
+    public static ExtraCropCard Jade;
+    public static ExtraCropCard Amber;
+    public static ExtraCropCard BlueTopaz;
+    public static ExtraCropCard Grossular;
+
+    // industrial minerals
+    public static ExtraCropCard Borax;
+    public static ExtraCropCard Cryolite;
+    public static ExtraCropCard Spodumene;
+    public static ExtraCropCard Lepidolite;
+    public static ExtraCropCard Zeolite;
+    public static ExtraCropCard Talc;
+
+    // metals that the base mod leaves unused
+    public static ExtraCropCard Chrome;
+    public static ExtraCropCard Magnesium;
+
+    /**
+     * Instantiates every crop above.
+     *
+     * <p>
+     * Only constructs them; registration is {@link ExtraCropLoader}'s job. Splitting the two keeps the mutation loader
+     * able to reference {@code ExtraCrops.X} regardless of registration order.
+     */
+    public static void init() {
+        Amethyst = new CropAmethyst();
+        Topaz = new CropTopaz();
+        Opal = new CropOpal();
+        Jade = new CropJade();
+        Amber = new CropAmber();
+        BlueTopaz = new CropBlueTopaz();
+        Grossular = new CropGrossular();
+
+        Borax = new CropBorax();
+        Cryolite = new CropCryolite();
+        Spodumene = new CropSpodumene();
+        Lepidolite = new CropLepidolite();
+        Zeolite = new CropZeolite();
+        Talc = new CropTalc();
+
+        Chrome = new CropChrome();
+        Magnesium = new CropMagnesium();
+    }
+}

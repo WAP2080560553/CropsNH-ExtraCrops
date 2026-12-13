@@ -1,0 +1,56 @@
+package com.cropsnhextra.crops;
+
+import com.cropsnhextra.reference.ExtraReference;
+import com.gtnewhorizon.cropsnh.api.ICropCard;
+import com.gtnewhorizon.cropsnh.farming.registries.CropRegistry;
+import com.gtnewhorizon.cropsnh.utility.LogHelper;
+
+/**
+ * Registers this addon's crops with CropsNH's registry.
+ *
+ * <p>
+ * Runs from {@code FMLPostInitializationEvent}, after CropsNH's own {@code CropLoader}, which is what the
+ * {@code required-after:cropsnh} dependency guarantees. That ordering matters for two reasons: CropsNH's
+ * {@code SubSoilRequirementLoader} has to have filled in the base mod sub-soils this addon reuses, and the crop stick
+ * block only walks the registry while stitching its texture atlas, so a crop registered during {@code postInit} still
+ * gets its sprites bound.
+ *
+ * <p>
+ * {@code CropRegistry.register} itself registers the seed under the {@code listAllSeed} ore dictionary and assigns the
+ * numeric id used for NBT persistence, so nothing else has to be done per crop here.
+ */
+public final class ExtraCropLoader {
+
+    private ExtraCropLoader() {}
+
+    /** Number of crops registered below, kept as a constant so the log line cannot drift from the list. */
+    private static final int CROP_COUNT = 15;
+
+    public static void postInit() {
+        ExtraCrops.init();
+
+        register(ExtraCrops.Amethyst);
+        register(ExtraCrops.Topaz);
+        register(ExtraCrops.Opal);
+        register(ExtraCrops.Jade);
+        register(ExtraCrops.Amber);
+        register(ExtraCrops.BlueTopaz);
+        register(ExtraCrops.Grossular);
+
+        register(ExtraCrops.Borax);
+        register(ExtraCrops.Cryolite);
+        register(ExtraCrops.Spodumene);
+        register(ExtraCrops.Lepidolite);
+        register(ExtraCrops.Zeolite);
+        register(ExtraCrops.Talc);
+
+        register(ExtraCrops.Chrome);
+        register(ExtraCrops.Magnesium);
+
+        LogHelper.debug("Registered " + CROP_COUNT + " extra crops under " + ExtraReference.MOD_ID);
+    }
+
+    private static void register(ICropCard crop) {
+        CropRegistry.instance.register(crop);
+    }
+}

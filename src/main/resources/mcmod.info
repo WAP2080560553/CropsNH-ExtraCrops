@@ -1,0 +1,18 @@
+[
+{
+  "modid": "cropsnhextra",
+  "name": "CropsNH Extra Crops",
+  "description": "Adds gem, mineral and metal crops to CropsNH. CropsNH额外作物：为 CropsNH 补充宝石、矿物与金属作物。",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "https://github.com/WAP2080560553/CropsNH-ExtraCrops",
+  "updateUrl": "",
+  "authorList": ["WAP2080560553"],
+  "credits": "Built on CropsNH by the GTNewHorizons team. All crop rendering, growth and machine logic belongs to the base mod; this addon only supplies crop definitions, mutations and NEI recipes.",
+  "logoFile": "",
+  "screenshots": [],
+  "parent": "",
+  "useDependencyInformation": true,
+  "dependencies": ["cropsnh", "gregtech", "gtnhlib"]
+}
+]
