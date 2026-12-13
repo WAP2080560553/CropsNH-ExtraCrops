@@ -7,8 +7,11 @@
 #
 # The second group is deliberately namespaced to the base mod ("cropsnh_"), not to this addon. The tooltip key is
 # built by CropsNH's own SubSoilRequirement#getUnlocalizedDescription() and is a global translation key, so the prefix
-# is fixed by the base mod and this file simply supplies the missing entries. Two of them (chrome, magnesium) already
-# exist in CropsNH's own lang file and are not repeated here.
+# is fixed by the base mod and this file simply supplies the missing entries.
+#
+# Two of the requirements this addon uses are inherited from CropsNH rather than created here: chrome and magnesium.
+# Magnesium already has a tooltip in CropsNH's own lang file; chrome does not, so its entry is supplied below. If a
+# future CropsNH adds one too, these lines become a same-wording duplicate and stay harmless.
 
 # --------------------------------------------------------------------------- #
 # Crops
@@ -52,6 +55,9 @@ cropsnh_growthReq.subSoil.spodumene=Needs a block of spodumene under it to grow
 cropsnh_growthReq.subSoil.lepidolite=Needs a block of lepidolite under it to grow
 cropsnh_growthReq.subSoil.zeolite=Needs a block of zeolite under it to grow
 cropsnh_growthReq.subSoil.talc=Needs a block of talc under it to grow
+
+# Inherited from the base mod, whose lang file does not translate it yet.
+cropsnh_growthReq.subSoil.chrome=Needs a block of chrome under it to grow
 
 # --------------------------------------------------------------------------- #
 # NEI
