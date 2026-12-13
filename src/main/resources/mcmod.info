@@ -2,7 +2,7 @@
 {
   "modid": "cropsnhextra",
   "name": "CropsNH Extra Crops",
-  "description": "Adds gem, mineral and metal crops to CropsNH. CropsNH额外作物：为 CropsNH 补充宝石、矿物与金属作物。",
+  "description": "Adds gem, mineral and metal crops to CropsNH: 15 new crops, 12 new sub soils and their mutations and machine recipes.",
   "version": "${version}",
   "mcversion": "${mcversion}",
   "url": "https://github.com/WAP2080560553/CropsNH-ExtraCrops",
