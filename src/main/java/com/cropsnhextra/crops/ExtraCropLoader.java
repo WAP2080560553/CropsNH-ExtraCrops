@@ -27,6 +27,20 @@ public final class ExtraCropLoader {
     /** Number of crops registered below, kept as a constant so the log line cannot drift from the list. */
     private static final int CROP_COUNT = 28;
 
+    /**
+     * Set once {@link #postInit()} has run.
+     *
+     * <p>
+     * The client stitches its block atlas at least once before {@code postInit} (the early resource reload during
+     * startup), and the sprite check in {@code ClientProxy} would otherwise report an empty registry as a packaging
+     * error on every launch. Anything that walks this addon's crops from a texture event has to wait for this flag.
+     */
+    private static boolean registered = false;
+
+    public static boolean isRegistered() {
+        return registered;
+    }
+
     public static void postInit() {
         // The berry crops build their drop table out of the material leaf variants, so those have to exist first.
         ExtraMaterialLeafVariants.register();
@@ -63,6 +77,8 @@ public final class ExtraCropLoader {
         register(ExtraCrops.KryptonBerry);
         register(ExtraCrops.XenonBerry);
         register(ExtraCrops.OganessonBerry);
+
+        registered = true;
 
         // Logged at info rather than debug: this line is the only cheap way for a user (or a bug report) to confirm
         // that every crop below actually made it into the registry, since CropsNH's debug flag is off by default and
