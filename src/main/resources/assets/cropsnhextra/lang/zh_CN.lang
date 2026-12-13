@@ -35,6 +35,17 @@ cropsnhextra_crops.oxygenBerry=氧气浆果
 cropsnhextra_crops.hydrogenBerry=氢气浆果
 cropsnhextra_crops.chlorineBerry=氯气浆果
 
+cropsnhextra_crops.naturalGasBerry=天然气浆果
+cropsnhextra_crops.benzeneBerry=苯浆果
+cropsnhextra_crops.nitrogenBerry=氮气浆果
+cropsnhextra_crops.heliumBerry=氦气浆果
+cropsnhextra_crops.argonBerry=氩气浆果
+cropsnhextra_crops.radonBerry=氡气浆果
+cropsnhextra_crops.neonBerry=氖气浆果
+cropsnhextra_crops.kryptonBerry=氪气浆果
+cropsnhextra_crops.xenonBerry=氙气浆果
+cropsnhextra_crops.oganessonBerry=奥加涅松浆果
+
 # 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
 # 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
 # 拼成，两处 MOD_ID 都写死在基础模组代码里。这里只是补上缺失的翻译。
@@ -42,9 +53,31 @@ item.cropsnh:materialLeaf.oxygenBerry.name=氧气浆果
 item.cropsnh:materialLeaf.hydrogenBerry.name=氢气浆果
 item.cropsnh:materialLeaf.chlorineBerry.name=氯气浆果
 
+item.cropsnh:materialLeaf.naturalGasBerry.name=天然气浆果
+item.cropsnh:materialLeaf.benzeneBerry.name=苯浆果
+item.cropsnh:materialLeaf.nitrogenBerry.name=氮气浆果
+item.cropsnh:materialLeaf.heliumBerry.name=氦气浆果
+item.cropsnh:materialLeaf.argonBerry.name=氩气浆果
+item.cropsnh:materialLeaf.radonBerry.name=氡气浆果
+item.cropsnh:materialLeaf.neonBerry.name=氖气浆果
+item.cropsnh:materialLeaf.kryptonBerry.name=氪气浆果
+item.cropsnh:materialLeaf.xenonBerry.name=氙气浆果
+item.cropsnh:materialLeaf.oganessonBerry.name=奥加涅松浆果
+
 cropsnh_tooltip.leaf.oxygen=氧气来源
 cropsnh_tooltip.leaf.hydrogen=氢气来源
 cropsnh_tooltip.leaf.chlorine=氯气来源
+
+cropsnh_tooltip.leaf.naturalGas=天然气来源
+cropsnh_tooltip.leaf.benzene=苯来源
+cropsnh_tooltip.leaf.nitrogen=氮气来源
+cropsnh_tooltip.leaf.helium=氦气来源
+cropsnh_tooltip.leaf.argon=氩气来源
+cropsnh_tooltip.leaf.radon=氡气来源
+cropsnh_tooltip.leaf.neon=氖气来源
+cropsnh_tooltip.leaf.krypton=氪气来源
+cropsnh_tooltip.leaf.xenon=氙气来源
+cropsnh_tooltip.leaf.oganesson=奥加涅松来源
 
 # --------------------------------------------------------------------------- #
 # 底土需求

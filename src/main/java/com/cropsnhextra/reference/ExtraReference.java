@@ -22,7 +22,7 @@ public final class ExtraReference {
     public static final String MOD_NAME_CN = "CropsNH额外作物";
 
     /** Mod version, mirrored from {@code modVersion} in {@code gradle.properties}. */
-    public static final String VERSION = "0.0.1-GTNH";
+    public static final String VERSION = "0.0.3-GTNH";
 
     /** Base package, used to build the proxy class names below. */
     public static final String MOD_GROUP = "com.cropsnhextra";

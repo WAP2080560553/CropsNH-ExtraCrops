@@ -10,9 +10,9 @@ import gregtech.api.enums.Materials;
  * Resolves the {@link FluidStack} a gas berry yields.
  *
  * <p>
- * Nine of the ten gases this addon grows are ordinary GregTech materials, so {@code Materials.getGas(amount)} is enough.
- * Neon, krypton, xenon and oganesson are not: GregTech never defines them as {@code Materials} constants, they live in
- * BartWorks' {@code WerkstoffLoader} instead. {@code Werkstoff.getFluidOrGas} reads the fluid out of
+ * Nine of the thirteen gases this addon grows are ordinary GregTech materials, so {@code Materials.getGas(amount)} is
+ * enough. Neon, krypton, xenon and oganesson are not: GregTech never defines them as {@code Materials} constants, they
+ * live in BartWorks' {@code WerkstoffLoader} instead. {@code Werkstoff.getFluidOrGas} reads the fluid out of
  * {@code WerkstoffLoader.fluids}, which the same mod fills during its own pre-init, so by {@code postInit} (when this
  * addon's recipes are built) every entry is present.
  *
