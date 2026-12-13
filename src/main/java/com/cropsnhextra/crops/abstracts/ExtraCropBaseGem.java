@@ -6,7 +6,9 @@ import com.cropsnhextra.crops.ExtraCropCard;
 import com.cropsnhextra.reference.ExtraReference;
 import com.cropsnhextra.utility.ExtraCropUtils;
 import com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes;
+import com.gtnewhorizon.cropsnh.api.IPlantRenderShape;
 import com.gtnewhorizon.cropsnh.api.ISoilList;
+import com.gtnewhorizon.cropsnh.api.PlantRenderShape;
 import com.gtnewhorizon.cropsnh.farming.requirements.SubSoilRequirement;
 import com.gtnewhorizon.cropsnh.utility.LogHelper;
 
@@ -60,5 +62,18 @@ public abstract class ExtraCropBaseGem extends ExtraCropCard {
     @Override
     public ISoilList getSoilTypes() {
         return CropsNHSoilTypes.stone;
+    }
+
+    /**
+     * Diagonal cross, matching the crop these sprites are recoloured from.
+     *
+     * <p>
+     * The render shape is not cosmetic: {@code PlantRenderer} draws the sprite on either two diagonal planes (X) or four
+     * axis-aligned ones (Hash), and the base mod's gem crops are all X. The sprites in this addon are derived from
+     * {@code rubyne}'s, which is an X crop, so declaring Hash here would show the art edge-on from the sides.
+     */
+    @Override
+    public IPlantRenderShape getRenderShape() {
+        return PlantRenderShape.X;
     }
 }
