@@ -91,9 +91,11 @@ public final class ExtraMutationLoader {
         MutationRegistry.instance.register(ExtraCrops.Zeolite, STONE, WHITE);
         new CropMutation(ExtraCrops.Zeolite, CropsNHCrops.ClayLily, CropsNHCrops.SaltyRoot).register();
 
-        // Talc: a soft mineral, so it comes out of the clay line.
+        // Talc: a soft mineral, so it comes out of the clay line. The base mod already spends
+        // ClayLily + StoneLily on AndesiteLily, and a parent pair can only name one output, so the
+        // second parent is the sand line instead of stone.
         MutationRegistry.instance.register(ExtraCrops.Talc, STONE, WHITE);
-        new CropMutation(ExtraCrops.Talc, CropsNHCrops.ClayLily, CropsNHCrops.StoneLily).register();
+        new CropMutation(ExtraCrops.Talc, CropsNHCrops.ClayLily, CropsNHCrops.SandLily).register();
 
         // Chrome: a stainless steel input, so it needs the iron and the redstone lines together.
         MutationRegistry.instance.register(ExtraCrops.Chrome, STONE, METALLIC);
