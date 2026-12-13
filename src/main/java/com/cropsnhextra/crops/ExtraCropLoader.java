@@ -1,6 +1,7 @@
 package com.cropsnhextra.crops;
 
 import com.cropsnhextra.reference.ExtraReference;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 import com.gtnewhorizon.cropsnh.api.ICropCard;
 import com.gtnewhorizon.cropsnh.farming.registries.CropRegistry;
 import com.gtnewhorizon.cropsnh.utility.LogHelper;
@@ -24,9 +25,11 @@ public final class ExtraCropLoader {
     private ExtraCropLoader() {}
 
     /** Number of crops registered below, kept as a constant so the log line cannot drift from the list. */
-    private static final int CROP_COUNT = 15;
+    private static final int CROP_COUNT = 18;
 
     public static void postInit() {
+        // The berry crops build their drop table out of the material leaf variants, so those have to exist first.
+        ExtraMaterialLeafVariants.register();
         ExtraCrops.init();
 
         register(ExtraCrops.Amethyst);
@@ -46,6 +49,10 @@ public final class ExtraCropLoader {
 
         register(ExtraCrops.Chrome);
         register(ExtraCrops.Magnesium);
+
+        register(ExtraCrops.OxygenBerry);
+        register(ExtraCrops.HydrogenBerry);
+        register(ExtraCrops.ChlorineBerry);
 
         LogHelper.debug("Registered " + CROP_COUNT + " extra crops under " + ExtraReference.MOD_ID);
     }

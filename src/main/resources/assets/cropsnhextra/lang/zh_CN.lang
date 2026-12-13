@@ -31,6 +31,21 @@ cropsnhextra_crops.talc=滑石
 cropsnhextra_crops.chrome=铬
 cropsnhextra_crops.magnesium=镁
 
+cropsnhextra_crops.oxygenBerry=氧气浆果
+cropsnhextra_crops.hydrogenBerry=氢气浆果
+cropsnhextra_crops.chlorineBerry=氯气浆果
+
+# 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
+# 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
+# 拼成，两处 MOD_ID 都写死在基础模组代码里。这里只是补上缺失的翻译。
+item.cropsnh:materialLeaf.oxygenBerry.name=氧气浆果
+item.cropsnh:materialLeaf.hydrogenBerry.name=氢气浆果
+item.cropsnh:materialLeaf.chlorineBerry.name=氯气浆果
+
+cropsnh_tooltip.leaf.oxygen=氧气来源
+cropsnh_tooltip.leaf.hydrogen=氢气来源
+cropsnh_tooltip.leaf.chlorine=氯气来源
+
 # --------------------------------------------------------------------------- #
 # 底土需求
 # --------------------------------------------------------------------------- #

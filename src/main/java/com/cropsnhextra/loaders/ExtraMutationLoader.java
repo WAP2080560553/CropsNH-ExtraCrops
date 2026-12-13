@@ -39,6 +39,7 @@ public final class ExtraMutationLoader {
     public static void postInit() {
         registerGemMutations();
         registerMineralMutations();
+        registerGasBerryMutations();
     }
 
     private static void registerGemMutations() {
@@ -105,5 +106,42 @@ public final class ExtraMutationLoader {
         // Magnesium: an aluminium chain input, bred from bauxite and the salt line.
         MutationRegistry.instance.register(ExtraCrops.Magnesium, STONE, METALLIC);
         new CropMutation(ExtraCrops.Magnesium, CropsNHCrops.Bauxia, CropsNHCrops.SaltyRoot).register();
+    }
+
+    /**
+     * The three gas berries.
+     *
+     * <p>
+     * These are handled differently from the fifteen mineral crops above on purpose, because CropsNH's own oil berry
+     * is the model and it does two things the minerals do not:
+     *
+     * <ul>
+     * <li>It is <b>not</b> registered to any mutation pool. Random crossbreeding between two plants only ever produces
+     * crops from a shared pool, so keeping the berries out of every pool means a player cannot stumble onto a gas berry
+     * by accident; the only way in is the deterministic recipe.</li>
+     * <li>That recipe is {@code machineOnly()}, which attaches a breeding requirement whose {@code canBreed} always
+     * returns false. In-world breeding of the pairing is therefore impossible, and only the crop breeder machine can
+     * run it.</li>
+     * </ul>
+     *
+     * <p>
+     * The oil berry itself is bred from soul sand lily + withereed. All three gases descend from the oil berry instead,
+     * each borrowing one base mod plant that stands for the chemistry that separates it from the others: water for
+     * oxygen, heat for hydrogen, salt for chlorine. The pairs are new (no base mod or addon mutation uses them), so no
+     * two recipes compete for the same parents.
+     */
+    private static void registerGasBerryMutations() {
+        // Oxygen: oil plus water. The oil berry is the parent that is already in the breeder, so this is the cheapest
+        // of the three to reach.
+        new CropMutation(ExtraCrops.OxygenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Waterlily).machineOnly()
+            .register();
+
+        // Hydrogen: oil plus heat, standing in for steam reforming.
+        new CropMutation(ExtraCrops.HydrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowheat).machineOnly()
+            .register();
+
+        // Chlorine: oil plus salt, standing in for brine electrolysis.
+        new CropMutation(ExtraCrops.ChlorineBerry, CropsNHCrops.OilBerry, CropsNHCrops.SaltyRoot).machineOnly()
+            .register();
     }
 }

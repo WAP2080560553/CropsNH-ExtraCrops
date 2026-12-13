@@ -3,6 +3,7 @@ package com.cropsnhextra;
 import com.cropsnhextra.crops.ExtraCropLoader;
 import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.loaders.ExtraFakeRecipeLoader;
+import com.cropsnhextra.loaders.ExtraGTRecipeLoader;
 import com.cropsnhextra.loaders.ExtraMutationLoader;
 import com.cropsnhextra.proxy.CommonProxy;
 import com.cropsnhextra.reference.ExtraReference;
@@ -29,12 +30,14 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
  * <li>CropsNH's {@code postInit} runs first and fills in its soil lists, its sub-soil requirements, its own crops, its
  * mutations and the fake NEI recipes for its machines.</li>
  * <li>This addon's {@code postInit} then creates its sub-soil requirements, instantiates and registers its crops, adds
- * its mutations, and finally rebuilds the fake recipes so the new crops appear in the four crop machines.</li>
+ * its mutations, rebuilds the fake recipes so the new crops appear in the four crop machines, and finally registers the
+ * GregTech processing recipes for the crops that have one.</li>
  * </ol>
  *
  * <p>
  * The mutation step has to sit between crop registration and recipe generation: a mutation can only reference crops
- * that are already registered, and the breeder recipe loader reads the mutation registry.
+ * that are already registered, and the breeder recipe loader reads the mutation registry. The GregTech recipes come last
+ * because they consume the berry items, which only exist once the material leaf variants have been registered.
  */
 @Mod(
     modid = ExtraReference.MOD_ID,
@@ -77,6 +80,7 @@ public class CropsNHExtra {
         ExtraCropLoader.postInit();
         ExtraMutationLoader.postInit();
         ExtraFakeRecipeLoader.postInit();
+        ExtraGTRecipeLoader.postInit();
     }
 
     @Mod.EventHandler

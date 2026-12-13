@@ -1,5 +1,8 @@
 package com.cropsnhextra.crops;
 
+import com.cropsnhextra.crops.berries.CropChlorineBerry;
+import com.cropsnhextra.crops.berries.CropHydrogenBerry;
+import com.cropsnhextra.crops.berries.CropOxygenBerry;
 import com.cropsnhextra.crops.gems.CropAmber;
 import com.cropsnhextra.crops.gems.CropAmethyst;
 import com.cropsnhextra.crops.gems.CropBlueTopaz;
@@ -54,6 +57,11 @@ public final class ExtraCrops {
     public static ExtraCropCard Chrome;
     public static ExtraCropCard Magnesium;
 
+    // gas berries, mirroring the base mod's oil berry
+    public static ExtraCropCard OxygenBerry;
+    public static ExtraCropCard HydrogenBerry;
+    public static ExtraCropCard ChlorineBerry;
+
     /**
      * Instantiates every crop above.
      *
@@ -79,5 +87,9 @@ public final class ExtraCrops {
 
         Chrome = new CropChrome();
         Magnesium = new CropMagnesium();
+
+        OxygenBerry = new CropOxygenBerry();
+        HydrogenBerry = new CropHydrogenBerry();
+        ChlorineBerry = new CropChlorineBerry();
     }
 }

@@ -71,6 +71,9 @@ public final class ExtraFakeRecipeLoader {
         crops.add(ExtraCrops.Talc);
         crops.add(ExtraCrops.Chrome);
         crops.add(ExtraCrops.Magnesium);
+        crops.add(ExtraCrops.OxygenBerry);
+        crops.add(ExtraCrops.HydrogenBerry);
+        crops.add(ExtraCrops.ChlorineBerry);
         return crops;
     }
 

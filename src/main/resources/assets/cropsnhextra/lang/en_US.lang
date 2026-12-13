@@ -35,6 +35,21 @@ cropsnhextra_crops.talc=Talc
 cropsnhextra_crops.chrome=Chrome
 cropsnhextra_crops.magnesium=Magnesium
 
+cropsnhextra_crops.oxygenBerry=Oxygen Berry
+cropsnhextra_crops.hydrogenBerry=Hydrogen Berry
+cropsnhextra_crops.chlorineBerry=Chlorine Berry
+
+# The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
+# unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
+# material type, with both MOD_IDs written in the base mod's code. These entries only fill in the missing translations.
+item.cropsnh:materialLeaf.oxygenBerry.name=Oxygen Berry
+item.cropsnh:materialLeaf.hydrogenBerry.name=Hydrogen Berry
+item.cropsnh:materialLeaf.chlorineBerry.name=Chlorine Berry
+
+cropsnh_tooltip.leaf.oxygen=A source of oxygen
+cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
+cropsnh_tooltip.leaf.chlorine=A source of chlorine
+
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon
 #
