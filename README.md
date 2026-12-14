@@ -71,7 +71,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 氙气浆果 | 石油浆果 | 微光叶（Shimmerleaf） | 氙灯的靛蓝 |
 | 奥加涅松浆果 | 石油浆果 | 转化金属（Transformium） | 合成元素配合成作物 |
 
-种植条件照抄石油浆果：tier 8、1200 tick 成熟、需要石油底土（`oil`，即沙子、砂砾、灵魂沙、油砂的复合底土）、每次收获两个浆果。唯一不同的是**不限生物群系**：石油浆果只长在炎热贫瘠的地方，因为那是基础模组石油线的产地；气体浆果只要玩家铺好了石油底土，在哪儿都该能种。
+种植条件照抄石油浆果：tier 8、1200 tick 成熟、需要石油底土（`oil`，即沙子、砂砾、灵魂沙、油砂的复合底土）。氧气、氢气、氯气三种浆果每次收获 8 个，其余气体浆果每次收获 2 个。唯一不同的是**不限生物群系**：石油浆果只长在炎热贫瘠的地方，因为那是基础模组石油线的产地；气体浆果只要玩家铺好了石油底土，在哪儿都该能种。
 
 ![气体浆果贴图预览](docs/berry-textures-preview.png)
 
@@ -153,7 +153,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
+`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
 
 ### 许可
 
@@ -226,7 +226,7 @@ The first parent is always the oil berry; the second one is what encodes the dif
 | Xenon Berry | Oil Berry | Shimmerleaf | The indigo of a xenon lamp |
 | Oganesson Berry | Oil Berry | Transformium | The synthetic element gets the synthetic crop |
 
-Growing conditions are copied from the oil berry: tier 8, 1200 ticks to mature, the oil sub-soil (the compound of sand, gravel, soul sand and oil sands), two berries per harvest. The one thing not copied is the biome restriction: the oil berry is limited to hot, barren biomes because that is where the base mod's oil line lives, while the gas berries grow anywhere a player has laid down the oil sub-soil.
+Growing conditions are copied from the oil berry: tier 8, 1200 ticks to mature, the oil sub-soil (the compound of sand, gravel, soul sand and oil sands). The oxygen, hydrogen and chlorine berries drop 8 berries per harvest; the other gas berries drop 2. The one thing not copied is the biome restriction: the oil berry is limited to hot, barren biomes because that is where the base mod's oil line lives, while the gas berries grow anywhere a player has laid down the oil sub-soil.
 
 ![Gas berry texture preview](docs/berry-textures-preview.png)
 
@@ -308,7 +308,7 @@ All eight are machine-only and join no mutation pool. The nitric acid berry need
 
 ### Versioning
 
-`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
+`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
 
 ### License
 

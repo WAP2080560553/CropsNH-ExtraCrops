@@ -21,6 +21,6 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropOxygenBerry extends ExtraCropBaseBerry {
 
     public CropOxygenBerry() {
-        super("oxygenBerry", ExtraMaterialLeafVariants.oxygenBerry, new Color(0xF2F2F2), new Color(0xFFFFFF));
+        super("oxygenBerry", ExtraMaterialLeafVariants.oxygenBerry, new Color(0xF2F2F2), new Color(0xFFFFFF), 8);
     }
 }

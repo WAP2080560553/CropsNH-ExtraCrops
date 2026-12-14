@@ -19,6 +19,6 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropHydrogenBerry extends ExtraCropBaseBerry {
 
     public CropHydrogenBerry() {
-        super("hydrogenBerry", ExtraMaterialLeafVariants.hydrogenBerry, new Color(0x1E3FA8), new Color(0x4C7BE0));
+        super("hydrogenBerry", ExtraMaterialLeafVariants.hydrogenBerry, new Color(0x1E3FA8), new Color(0x4C7BE0), 8);
     }
 }

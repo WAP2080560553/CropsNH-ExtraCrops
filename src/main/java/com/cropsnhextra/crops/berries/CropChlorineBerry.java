@@ -19,6 +19,6 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropChlorineBerry extends ExtraCropBaseBerry {
 
     public CropChlorineBerry() {
-        super("chlorineBerry", ExtraMaterialLeafVariants.chlorineBerry, new Color(0x0E7A7A), new Color(0x2BB5B5));
+        super("chlorineBerry", ExtraMaterialLeafVariants.chlorineBerry, new Color(0x0E7A7A), new Color(0x2BB5B5), 8);
     }
 }
