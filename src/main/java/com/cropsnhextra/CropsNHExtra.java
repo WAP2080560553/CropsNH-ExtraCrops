@@ -1,7 +1,6 @@
 package com.cropsnhextra;
 
 import com.cropsnhextra.crops.ExtraCropLoader;
-import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.loaders.ExtraFakeRecipeLoader;
 import com.cropsnhextra.loaders.ExtraGTRecipeLoader;
 import com.cropsnhextra.loaders.ExtraMutationLoader;
@@ -29,10 +28,14 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
  * <ol>
  * <li>CropsNH's {@code postInit} runs first and fills in its soil lists, its sub-soil requirements, its own crops, its
  * mutations and the fake NEI recipes for its machines.</li>
- * <li>This addon's {@code postInit} then creates its sub-soil requirements, instantiates and registers its crops, adds
- * its mutations, rebuilds the fake recipes so the new crops appear in the four crop machines, and finally registers the
- * GregTech processing recipes for the crops that have one.</li>
+ * <li>This addon's {@code postInit} then instantiates and registers its crops, adds their mutations, rebuilds the fake
+ * recipes so the new crops appear in the four crop machines, and finally registers the GregTech processing recipes that
+ * turn the berries into gases.</li>
  * </ol>
+ *
+ * <p>
+ * There is no sub-soil step any more: the addon only ships gas berries, and those grow on CropsNH's own {@code oil} soil
+ * list, so no sub-soil requirement has to be created here.
  *
  * <p>
  * The mutation step has to sit between crop registration and recipe generation: a mutation can only reference crops
@@ -60,9 +63,7 @@ public class CropsNHExtra {
      * Nothing to do here beyond the client renderer hook.
      *
      * <p>
-     * Sub-soil requirements are created in {@code postInit} rather than here on purpose: their ore dictionary entries
-     * only exist once every mod has registered its items, and {@code SubSoilRequirement.addBlockAndOreDict} resolves
-     * those entries immediately.
+     * Everything else the addon does needs the base mod to be fully loaded, so it all waits for {@code postInit}.
      */
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
@@ -76,7 +77,6 @@ public class CropsNHExtra {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
-        ExtraSubSoils.init();
         ExtraCropLoader.postInit();
         ExtraMutationLoader.postInit();
         ExtraFakeRecipeLoader.postInit();
@@ -86,8 +86,8 @@ public class CropsNHExtra {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
         // CropsNH prunes mutation pools with fewer than two members on server start, so a pool that only this addon
-        // populates would be discarded before any player could use it. Every pool joined above is shared with the base
-        // mod and already has members, so no hook is needed; this handler is kept as the place to do it if a pool of
-        // our own is ever added.
+        // populates would be discarded before any player could use it. The gas berries are deliberately kept out of
+        // every pool (see ExtraMutationLoader), so nothing here needs a hook; this handler is kept as the place to do it
+        // if a pool of our own is ever added.
     }
 }

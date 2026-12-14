@@ -11,10 +11,10 @@ import com.gtnewhorizon.cropsnh.utility.LogHelper;
  *
  * <p>
  * Runs from {@code FMLPostInitializationEvent}, after CropsNH's own {@code CropLoader}, which is what the
- * {@code required-after:cropsnh} dependency guarantees. That ordering matters for two reasons: CropsNH's
- * {@code SubSoilRequirementLoader} has to have filled in the base mod sub-soils this addon reuses, and the crop stick
- * block only walks the registry while stitching its texture atlas, so a crop registered during {@code postInit} still
- * gets its sprites bound.
+ * {@code required-after:cropsnh} dependency guarantees. That ordering matters for two reasons: CropsNH has to have
+ * registered the base mod soil lists and the oil berry the gas berries descend from, and the crop stick block only
+ * walks the registry while stitching its texture atlas, so a crop registered during {@code postInit} still gets its
+ * sprites bound.
  *
  * <p>
  * {@code CropRegistry.register} itself registers the seed under the {@code listAllSeed} ore dictionary and assigns the

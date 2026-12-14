@@ -3,33 +3,15 @@
 # 与 en_US.lang 保持同一套键：
 #
 #   cropsnhextra_crops.*        作物显示名
-#   cropsnh_growthReq.subSoil.* 底土需求提示
+#   item.cropsnh:materialLeaf.* 浆果物品名（属于基础模组）
+#   cropsnh_tooltip.leaf.*      浆果物品提示（属于基础模组）
 #
-# 第二组键前缀是基础模组的 "cropsnh_"，不是本模组的 "cropsnhextra_"。提示文本由
-# CropsNH 的 SubSoilRequirement#getUnlocalizedDescription() 拼出，前缀写死在基础模组里，
-# 这里只是补上缺失的条目。
+# 中间两组键前缀是基础模组的 "cropsnh"，不是本模组的 "cropsnhextra"：浆果复用 CropsNH 的
+# materialLeaf 物品，未本地化名和提示都由基础模组代码拼出，这里只是补上缺失的翻译。
 
 # --------------------------------------------------------------------------- #
 # 作物
 # --------------------------------------------------------------------------- #
-
-cropsnhextra_crops.amethyst=紫水晶
-cropsnhextra_crops.topaz=黄玉
-cropsnhextra_crops.opal=蛋白石
-cropsnhextra_crops.jade=翡翠
-cropsnhextra_crops.amber=琥珀
-cropsnhextra_crops.blueTopaz=蓝黄玉
-cropsnhextra_crops.grossular=钙铝榴石
-
-cropsnhextra_crops.borax=硼砂
-cropsnhextra_crops.cryolite=冰晶石
-cropsnhextra_crops.spodumene=锂辉石
-cropsnhextra_crops.lepidolite=锂云母
-cropsnhextra_crops.zeolite=沸石
-cropsnhextra_crops.talc=滑石
-
-cropsnhextra_crops.chrome=铬
-cropsnhextra_crops.magnesium=镁
 
 cropsnhextra_crops.oxygenBerry=氧气浆果
 cropsnhextra_crops.hydrogenBerry=氢气浆果
@@ -78,25 +60,3 @@ cropsnh_tooltip.leaf.neon=氖气来源
 cropsnh_tooltip.leaf.krypton=氪气来源
 cropsnh_tooltip.leaf.xenon=氙气来源
 cropsnh_tooltip.leaf.oganesson=奥加涅松来源
-
-# --------------------------------------------------------------------------- #
-# 底土需求
-# --------------------------------------------------------------------------- #
-
-cropsnh_growthReq.subSoil.amethyst=下方需要紫水晶块才能生长
-cropsnh_growthReq.subSoil.topaz=下方需要黄玉块才能生长
-cropsnh_growthReq.subSoil.opal=下方需要蛋白石块才能生长
-cropsnh_growthReq.subSoil.jade=下方需要翡翠块才能生长
-cropsnh_growthReq.subSoil.amber=下方需要琥珀块才能生长
-cropsnh_growthReq.subSoil.blueTopaz=下方需要蓝黄玉块才能生长
-cropsnh_growthReq.subSoil.grossular=下方需要钙铝榴石块才能生长
-
-cropsnh_growthReq.subSoil.borax=下方需要硼砂块才能生长
-cropsnh_growthReq.subSoil.cryolite=下方需要冰晶石块才能生长
-cropsnh_growthReq.subSoil.spodumene=下方需要锂辉石块才能生长
-cropsnh_growthReq.subSoil.lepidolite=下方需要锂云母块才能生长
-cropsnh_growthReq.subSoil.zeolite=下方需要沸石块才能生长
-cropsnh_growthReq.subSoil.talc=下方需要滑石块才能生长
-
-# 继承自基础模组，其语言文件尚未翻译这一条
-cropsnh_growthReq.subSoil.chrome=下方需要铬块才能生长
