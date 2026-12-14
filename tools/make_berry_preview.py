@@ -43,6 +43,14 @@ BERRIES = [
     "oganessonBerry",
     "lightFuelBerry",
     "heavyFuelBerry",
+    "dieselBerry",
+    "nitricAcidBerry",
+    "aceticAcidBerry",
+    "hydricSulfideBerry",
+    "sulfuricAcidBerry",
+    "ethenoneBerry",
+    "tetranitromethaneBerry",
+    "highCetaneDieselBerry",
 ]
 
 STAGES = (1, 2, 3, 4)

@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 30 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果，以及两种燃油浆果。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 38 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果，以及八种化学浆果。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@
 
 CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 30 种：
+这个附属模组补上 38 种：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
@@ -21,10 +21,11 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 金属 | 铬、镁 | 2 |
 | 气体浆果 | 氧、氢、氯、天然气、苯、氮、氦、氩、氡、氖、氪、氙、奥加涅松 | 13 |
 | 燃油浆果 | 轻燃油、重燃油 | 2 |
+| 化学浆果 | 柴油、硝酸、乙酸、硫化氢、硫酸、乙烯酮、四硝基甲烷、高十六烷值柴油 | 8 |
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
-其中 **12 种作物（除钙铝榴石外的 6 种宝石和 6 种工业矿物）目前只是占位**：作物卡片照常注册，NEI 的作物页里能看到，但没有任何配方，也无法通过杂交或繁殖机获得种子，等以后需要时再加配方与作用。钙铝榴石的配方上一版已重做：父母是铝矿莓与尸骨草，可以靠普通杂交（成瘾物池）得到，底土改为石头，成熟固定掉 2 个粉碎钙铝榴石矿。铬、镁和 13 种气体浆果的配方不变；本轮新增的是 2 种燃油浆果。
+其中 **12 种作物（除钙铝榴石外的 6 种宝石和 6 种工业矿物）目前只是占位**：作物卡片照常注册，NEI 的作物页里能看到，但没有任何配方，也无法通过杂交或繁殖机获得种子，等以后需要时再加配方与作用。钙铝榴石的配方上一版已重做：父母是铝矿莓与尸骨草，可以靠普通杂交（成瘾物池）得到，底土改为石头，成熟固定掉 2 个粉碎钙铝榴石矿。铬、镁、13 种气体浆果和 2 种燃油浆果的配方不变；本轮新增的是 8 种化学浆果。
 
 ![作物贴图预览](docs/crop-textures-preview.png)
 
@@ -74,7 +75,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ![气体浆果贴图预览](docs/berry-textures-preview.png)
 
-每行一种浆果，前四格是四个生长阶段，最后一格是浆果物品。十五种浆果（13 种气体 + 2 种燃油）直接沿用石油浆果的像素，只把褐色的果肉换成对应产物的颜色，轮廓、叶片和每一格的明暗都原样保留，所以它们看起来是同一个植株的不同变种，而不是十五种不相干的植物。
+每行一种浆果，前四格是四个生长阶段，最后一格是浆果物品。二十三种浆果（13 种气体 + 2 种燃油 + 8 种化学）直接沿用石油浆果的像素，只把褐色的果肉换成对应产物的颜色，轮廓、叶片和每一格的明暗都原样保留，所以它们看起来是同一个植株的不同变种，而不是二十三种不相干的植物。
 
 氙和奥加涅松在 BartWorks 里是同一个 RGBA 值，贴图色相被刻意拉开了一点——两种浆果长得一模一样的话，种子分析仪的预览里根本分不出来。
 
@@ -98,6 +99,36 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 三亲本变异在基础模组里本来就存在（比如苦力怕草自己就是三个父母做出来的），繁殖机最低那一档已经有三个输入槽，所以玩家最先造出来的机器就能做。这两种和气体浆果一样**不进任何杂交池**，只能靠机器做。
 
+### 化学浆果
+
+八种化学浆果把气体浆果和燃油浆果接成了一条更深的链：柴油接在轻燃油与重燃油之间，酸类和含硫气体接在氢气/氧气浆果上，乙烯酮和四硝基甲烷再往上搭，最后是高十六烷值柴油（即 GT 里的硝基燃油）。它们仍然是石油浆果的植株，只是果肉换了颜色。
+
+| 浆果 | 提取产物 | 时长 | 每次收获 | 底土 |
+|---|---|---|---|---|
+| 柴油浆果 | 1000 mB 柴油 | 12 秒 | 8 个 | 石油（`oil`） |
+| 硝酸浆果 | 1000 mB 硝酸 | 18 秒 | 8 个 | 石油（`oil`） |
+| 乙酸浆果 | 1000 mB 乙酸 | 14 秒 | 2 个 | 石油（`oil`） |
+| 硫化氢浆果 | 1000 mB 硫化氢 | 8 秒 | 2 个 | 石油（`oil`） |
+| 硫酸浆果 | 1000 mB 硫酸 | 20 秒 | 8 个 | 石油（`oil`） |
+| 乙烯酮浆果 | 1000 mB 乙烯酮 | 24 秒 | 8 个 | 石油（`oil`） |
+| 四硝基甲烷浆果 | 1000 mB 四硝基甲烷 | 28 秒 | 8 个 | 石油（`oil`） |
+| 高十六烷值柴油浆果 | 1000 mB 高十六烷值柴油（硝基燃油） | 35 秒 | 8 个 | 石油（`oil`） |
+
+提取配方仍在流体提取机里，LV，一个浆果换一桶；种植条件照抄石油浆果（tier 8、1200 tick、石油底土、不限生物群系），只有上面表中的收获数量不同。
+
+八种浆果都只走机器繁殖，不进任何杂交池。硝酸浆果的繁殖需要 **HV** 电压——它的三个气体父本只有 HV 繁殖机放得下；乙酸浆果除了氢气和氧气浆果这两个父本，还需要一份**碳粉**作为繁殖机催化剂。
+
+| 浆果 | 父本 | 父本 | 父本 / 催化剂 |
+|---|---|---|---|
+| 柴油浆果 | 轻燃油浆果 | 重燃油浆果 | — |
+| 硝酸浆果 | 氢气浆果 | 氮气浆果 | 氧气浆果（需 HV） |
+| 乙酸浆果 | 氢气浆果 | 氧气浆果 | 碳粉（催化剂） |
+| 硫化氢浆果 | 硫质花（Thiosulfine） | 氢气浆果 | — |
+| 硫酸浆果 | 氧气浆果 | 硫化氢浆果 | — |
+| 乙烯酮浆果 | 硫酸浆果 | 乙酸浆果 | — |
+| 四硝基甲烷浆果 | 乙烯酮浆果 | 硝酸浆果 | — |
+| 高十六烷值柴油浆果 | 四硝基甲烷浆果 | 柴油浆果 | — |
+
 ### 需要什么
 
 | | |
@@ -117,12 +148,12 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 - **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。
 - **杂交**：钙铝榴石进了成瘾物池（`ADDICTIVE`），铬、镁分别在矿物池和金属池里，可以靠普通杂交碰出来。其余 12 种宝石/工业矿物作物（紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、硼砂、冰晶石、锂辉石、锂云母、沸石、滑石）目前没有任何配方，也不进任何杂交池，玩家无法获得，只在 NEI 的作物页里显示。
-- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）。十三种气体浆果和两种燃油浆果**只有**这条机器路线，燃油浆果是其中唯一的三亲本配方。
-- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（钙铝榴石、铬、镁、13 种气体浆果和 2 种燃油浆果），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。
+- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）。十三种气体浆果、两种燃油浆果和八种化学浆果**只有**这条机器路线；燃油浆果和硝酸浆果是三亲本配方，硝酸浆果需要 HV 繁殖机，乙酸浆果需要碳粉作催化剂。
+- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（钙铝榴石、铬、镁、13 种气体浆果、2 种燃油浆果和 8 种化学浆果），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。
 
 ### 版本号
 
-`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
+`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
 
 ### 许可
 
@@ -136,7 +167,7 @@ LGPL-3.0，和 CropsNH 一致。这个模组只调用 CropsNH 的公开 API，�
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 30 more:
+This addon adds 38 more:
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -145,10 +176,11 @@ This addon adds 30 more:
 | Metals | Chrome, Magnesium | 2 |
 | Gas berries | Oxygen, Hydrogen, Chlorine, Natural Gas, Benzene, Nitrogen, Helium, Argon, Radon, Neon, Krypton, Xenon, Oganesson | 13 |
 | Fuel berries | Light Fuel, Heavy Fuel | 2 |
+| Chemical berries | Diesel, Nitric Acid, Acetic Acid, Hydric Sulfide, Sulfuric Acid, Ethenone, Tetranitromethane, High Cetane Diesel | 8 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
 
-Twelve of these **are placeholders for now**: the 6 gems other than grossular and the 6 industrial minerals still register their crop cards and show up on NEI's crop pages, but they have no recipes and no way to obtain a seed (no mutation pool, no deterministic mutation) until recipes are added later. Grossular was reworked in the previous version: parents are the aluminium ore berry and the corpseplant, it crossbreeds normally through the addictive pool, it grows on stone, and it always drops two crushed grossular ore. Chrome, magnesium and the thirteen gas berries are unchanged; what this version adds is the two fuel berries.
+Twelve of these **are placeholders for now**: the 6 gems other than grossular and the 6 industrial minerals still register their crop cards and show up on NEI's crop pages, but they have no recipes and no way to obtain a seed (no mutation pool, no deterministic mutation) until recipes are added later. Grossular was reworked in the previous version: parents are the aluminium ore berry and the corpseplant, it crossbreeds normally through the addictive pool, it grows on stone, and it always drops two crushed grossular ore. Chrome, magnesium, the thirteen gas berries and the two fuel berries are unchanged; what this version adds is the eight chemical berries.
 
 ![Crop texture preview](docs/crop-textures-preview.png)
 
@@ -198,7 +230,7 @@ Growing conditions are copied from the oil berry: tier 8, 1200 ticks to mature, 
 
 ![Gas berry texture preview](docs/berry-textures-preview.png)
 
-One berry per row: four growth stages, then the berry item. All fifteen (13 gases and 2 fuels) reuse the oil berry's pixels exactly, re-colouring only its brown flesh to the product's own colour; the outline, the foliage and each pixel's own shading are kept, so they read as variants of one plant rather than fifteen unrelated crops.
+One berry per row: four growth stages, then the berry item. All twenty-three (13 gases, 2 fuels and 8 chemicals) reuse the oil berry's pixels exactly, re-colouring only its brown flesh to the product's own colour; the outline, the foliage and each pixel's own shading are kept, so they read as variants of one plant rather than twenty-three unrelated crops.
 
 Xenon and oganesson share one RGBA triple in BartWorks, so their berry hues are pulled apart on purpose: two berries drawn identically would be indistinguishable in a seed analyzer's preview.
 
@@ -222,6 +254,36 @@ The mutations differ from the gas berries': these take **three** parents, becaus
 
 Three-parent mutations already exist in the base mod (creeperweed itself is built from three), and even the cheapest crop breeder has three input slots, so a player can make these in the first breeder they build. Like the gas berries, neither fuel berry joins a mutation pool; the machine is the only way in.
 
+### Chemical berries
+
+Eight chemical berries extend the chain the fuel berries started: diesel sits between light and heavy fuel, the acids and the sulphur gas hang off the hydrogen and oxygen berries, ethenone and tetranitromethane build on those, and the chain ends at high cetane diesel (GregTech's nitro fuel). They are still the oil berry's plant with different fruit.
+
+| Berry | Extracts | Time | Per harvest | Sub-soil |
+|---|---|---|---|---|
+| Diesel Berry | 1000 mB diesel | 12 s | 8 | Oil (`oil`) |
+| Nitric Acid Berry | 1000 mB nitric acid | 18 s | 8 | Oil (`oil`) |
+| Acetic Acid Berry | 1000 mB acetic acid | 14 s | 2 | Oil (`oil`) |
+| Hydric Sulfide Berry | 1000 mB hydric sulfide | 8 s | 2 | Oil (`oil`) |
+| Sulfuric Acid Berry | 1000 mB sulfuric acid | 20 s | 8 | Oil (`oil`) |
+| Ethenone Berry | 1000 mB ethenone | 24 s | 8 | Oil (`oil`) |
+| Tetranitromethane Berry | 1000 mB tetranitromethane | 28 s | 8 | Oil (`oil`) |
+| High Cetane Diesel Berry | 1000 mB high cetane diesel (nitro fuel) | 35 s | 8 | Oil (`oil`) |
+
+The recipe is again one LV fluid extraction per berry, and the growing conditions are the oil berry's (tier 8, 1200 ticks, oil sub-soil, no biome restriction); only the harvest counts in the table differ.
+
+All eight are machine-only and join no mutation pool. The nitric acid berry needs an **HV** breeder — it takes three gas parents and the base breeder tier cannot hold them — and the acetic acid berry needs a **dust of carbon** as its breeding catalyst on top of its hydrogen and oxygen parents.
+
+| Berry | Parent | Parent | Third parent / catalyst |
+|---|---|---|---|
+| Diesel Berry | Light Fuel Berry | Heavy Fuel Berry | — |
+| Nitric Acid Berry | Hydrogen Berry | Nitrogen Berry | Oxygen Berry (HV) |
+| Acetic Acid Berry | Hydrogen Berry | Oxygen Berry | Carbon dust (catalyst) |
+| Hydric Sulfide Berry | Thiosulfine | Hydrogen Berry | — |
+| Sulfuric Acid Berry | Oxygen Berry | Hydric Sulfide Berry | — |
+| Ethenone Berry | Sulfuric Acid Berry | Acetic Acid Berry | — |
+| Tetranitromethane Berry | Ethenone Berry | Nitric Acid Berry | — |
+| High Cetane Diesel Berry | Tetranitromethane Berry | Diesel Berry | — |
+
 ### Requirements
 
 | | |
@@ -241,12 +303,12 @@ Three-parent mutations already exist in the base mod (creeperweed itself is buil
 
 - **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too.
 - **Crossbreeding**: grossular sits in the addictive pool (`ADDICTIVE`), chrome and magnesium in the mineral and metal pools, so those three can be crossbred in world. The other twelve gem and industrial-mineral crops (amethyst, topaz, opal, jade, amber, blue topaz, borax, cryolite, spodumene, lepidolite, zeolite, talc) have no recipes and join no pool right now: they are unobtainable and only appear on NEI's crop pages.
-- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant. For the thirteen gas berries and the two fuel berries the breeder is the only way in, and the fuel berries are the only three-parent recipes in the set.
-- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (grossular, chrome, magnesium, the 13 gas berries and the 2 fuel berries), with full NEI recipes; the twelve placeholder crops never appear in machine recipes.
+- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant. For the thirteen gas berries, the two fuel berries and the eight chemical berries the breeder is the only way in; the fuel berries and the nitric acid berry are three-parent recipes, the nitric acid berry needs an HV breeder, and the acetic acid berry needs carbon dust as a catalyst.
+- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (grossular, chrome, magnesium, the 13 gas berries, the 2 fuel berries and the 8 chemical berries), with full NEI recipes; the twelve placeholder crops never appear in machine recipes.
 
 ### Versioning
 
-`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
+`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
 
 ### License
 
@@ -261,6 +323,6 @@ LGPL-3.0, matching CropsNH. This addon calls the base mod's public API only; no 
 
 Gradle itself needs Java 25; the mod compiles for Java 8 through the toolchain block in `build.gradle`.
 
-Textures are generated from the base mod's own sprites by two scripts (both need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, and `tools/make_berry_textures.py` for the thirteen gas berries and two fuel berries. `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
+Textures are generated from the base mod's own sprites by two scripts (both need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, and `tools/make_berry_textures.py` for the twenty-three berry crops (13 gas, 2 fuel, 8 chemical). `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
 
-Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart the fifteen berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.
+Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart the twenty-three berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.

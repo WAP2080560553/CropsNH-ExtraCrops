@@ -50,6 +50,14 @@ cropsnhextra_crops.xenonBerry=Xenon Berry
 cropsnhextra_crops.oganessonBerry=Oganesson Berry
 cropsnhextra_crops.lightFuelBerry=Light Fuel Berry
 cropsnhextra_crops.heavyFuelBerry=Heavy Fuel Berry
+cropsnhextra_crops.dieselBerry=Diesel Berry
+cropsnhextra_crops.nitricAcidBerry=Nitric Acid Berry
+cropsnhextra_crops.aceticAcidBerry=Acetic Acid Berry
+cropsnhextra_crops.hydricSulfideBerry=Hydric Sulfide Berry
+cropsnhextra_crops.sulfuricAcidBerry=Sulfuric Acid Berry
+cropsnhextra_crops.ethenoneBerry=Ethenone Berry
+cropsnhextra_crops.tetranitromethaneBerry=Tetranitromethane Berry
+cropsnhextra_crops.highCetaneDieselBerry=High Cetane Diesel Berry
 
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
@@ -69,6 +77,14 @@ item.cropsnh:materialLeaf.xenonBerry.name=Xenon Berry
 item.cropsnh:materialLeaf.oganessonBerry.name=Oganesson Berry
 item.cropsnh:materialLeaf.lightFuelBerry.name=Light Fuel Berry
 item.cropsnh:materialLeaf.heavyFuelBerry.name=Heavy Fuel Berry
+item.cropsnh:materialLeaf.dieselBerry.name=Diesel Berry
+item.cropsnh:materialLeaf.nitricAcidBerry.name=Nitric Acid Berry
+item.cropsnh:materialLeaf.aceticAcidBerry.name=Acetic Acid Berry
+item.cropsnh:materialLeaf.hydricSulfideBerry.name=Hydric Sulfide Berry
+item.cropsnh:materialLeaf.sulfuricAcidBerry.name=Sulfuric Acid Berry
+item.cropsnh:materialLeaf.ethenoneBerry.name=Ethenone Berry
+item.cropsnh:materialLeaf.tetranitromethaneBerry.name=Tetranitromethane Berry
+item.cropsnh:materialLeaf.highCetaneDieselBerry.name=High Cetane Diesel Berry
 
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
@@ -85,6 +101,14 @@ cropsnh_tooltip.leaf.xenon=A source of xenon
 cropsnh_tooltip.leaf.oganesson=A source of oganesson
 cropsnh_tooltip.leaf.lightFuel=A source of light fuel
 cropsnh_tooltip.leaf.heavyFuel=A source of heavy fuel
+cropsnh_tooltip.leaf.diesel=A source of diesel
+cropsnh_tooltip.leaf.nitricAcid=A source of nitric acid
+cropsnh_tooltip.leaf.aceticAcid=A source of acetic acid
+cropsnh_tooltip.leaf.hydricSulfide=A source of hydric sulfide
+cropsnh_tooltip.leaf.sulfuricAcid=A source of sulfuric acid
+cropsnh_tooltip.leaf.ethenone=A source of ethenone
+cropsnh_tooltip.leaf.tetranitromethane=A source of tetranitromethane
+cropsnh_tooltip.leaf.nitroFuel=A source of high cetane diesel
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon

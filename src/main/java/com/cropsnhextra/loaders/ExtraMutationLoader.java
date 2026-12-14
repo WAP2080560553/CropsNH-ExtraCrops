@@ -11,7 +11,12 @@ import com.cropsnhextra.crops.ExtraCropCard;
 import com.cropsnhextra.crops.ExtraCrops;
 import com.gtnewhorizon.cropsnh.api.CropsNHCrops;
 import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
+import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCatalystRequirement;
 import com.gtnewhorizon.cropsnh.farming.registries.MutationRegistry;
+
+import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
+import gregtech.api.util.GTOreDictUnificator;
 
 /**
  * Wires this addon's crops into CropsNH's breeding system.
@@ -244,5 +249,46 @@ public final class ExtraMutationLoader {
                 CropsNHCrops.OilBerry,
                 ExtraCrops.HydrogenBerry,
                 CropsNHCrops.Creeperweed).machineOnly());
+
+        // The eight chemical berries. They continue the chain the two refinery fuel berries opened: each
+        // takes two of the berries already above it as parents, so the whole set is reachable from the
+        // same breeder the player already built for the gas berries. None of them join a pool, and all
+        // are machine-only like the rest of the berry set.
+        registerMutation(
+            new CropMutation(ExtraCrops.DieselBerry, ExtraCrops.LightFuelBerry, ExtraCrops.HeavyFuelBerry)
+                .machineOnly());
+        registerMutation(
+            new CropMutation(
+                ExtraCrops.NitricAcidBerry,
+                ExtraCrops.HydrogenBerry,
+                ExtraCrops.NitrogenBerry,
+                ExtraCrops.OxygenBerry).machineOnly());
+        // Acetic acid needs a carbon source as well as hydrogen and oxygen; the two gas berries give
+        // the water part, and a dust of carbon stands in for the carbon chain of the acid.
+        registerMutation(
+            new CropMutation(ExtraCrops.AceticAcidBerry, ExtraCrops.HydrogenBerry, ExtraCrops.OxygenBerry)
+                .machineOnly()
+                .addRequirement(
+                    new MachineBreedingCatalystRequirement()
+                        .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Carbon, 1))));
+        registerMutation(
+            new CropMutation(ExtraCrops.HydricSulfideBerry, CropsNHCrops.Thiosulfine, ExtraCrops.HydrogenBerry)
+                .machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.SulfuricAcidBerry, ExtraCrops.OxygenBerry, ExtraCrops.HydricSulfideBerry)
+                .machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.EthenoneBerry, ExtraCrops.SulfuricAcidBerry, ExtraCrops.AceticAcidBerry)
+                .machineOnly());
+        registerMutation(
+            new CropMutation(
+                ExtraCrops.TetranitromethaneBerry,
+                ExtraCrops.EthenoneBerry,
+                ExtraCrops.NitricAcidBerry).machineOnly());
+        registerMutation(
+            new CropMutation(
+                ExtraCrops.HighCetaneDieselBerry,
+                ExtraCrops.TetranitromethaneBerry,
+                ExtraCrops.DieselBerry).machineOnly());
     }
 }

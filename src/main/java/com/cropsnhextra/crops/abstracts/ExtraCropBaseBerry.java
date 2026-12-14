@@ -31,16 +31,25 @@ import gregtech.api.enums.VoltageIndex;
  */
 public abstract class ExtraCropBaseBerry extends ExtraCropCard {
 
-    /** How many berries a harvest yields. Matches {@code CropOilBerry}. */
-    private static final int DROP_AMOUNT = 2;
+    /** How many berries a harvest yields. Matches {@code CropOilBerry} unless the crop asks for more. */
+    private static final int DEFAULT_DROP_AMOUNT = 2;
 
     /** Drop chance in ten-thousandths; 100_00 is guaranteed. */
     private static final int DROP_CHANCE = 100_00;
 
     protected ExtraCropBaseBerry(String id, MaterialLeafVariant berry, Color color1, Color color2) {
+        this(id, berry, color1, color2, DEFAULT_DROP_AMOUNT);
+    }
+
+    protected ExtraCropBaseBerry(
+        String id,
+        MaterialLeafVariant berry,
+        Color color1,
+        Color color2,
+        int dropAmount) {
         super(id, color1, color2);
 
-        this.addDrop(berry.get(DROP_AMOUNT), DROP_CHANCE);
+        this.addDrop(berry.get(dropAmount), DROP_CHANCE);
     }
 
     @Override

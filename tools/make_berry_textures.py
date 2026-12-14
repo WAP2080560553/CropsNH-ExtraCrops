@@ -137,6 +137,29 @@ GASES = {
     # fuel's amber in hue but well below either in lightness.
     "lightFuelBerry": (34.0, 0.85, 0.30, 0.78),
     "heavyFuelBerry": (12.0, 0.60, 0.18, 0.44),
+
+    # --- the chemical berries ---
+    # These are acids, gases and refined fuels built from the berries above. Each was picked to sit
+    # clear of every other berry in the set (check_berry_contrast.py: closest pair 58 apart, minimum
+    # 50) rather than to imitate a GT fluid colour exactly - the point is that the seed analyzer can
+    # tell them apart.
+    # diesel is the middle cut of the oil line: a muted warm brown, darker than light fuel and
+    # browner than heavy fuel's red.
+    "dieselBerry":           ( 42.0, 0.40, 0.30, 0.65),
+    # nitric acid is an olive-yellow gas: dark olive up to a bright yellow-green.
+    "nitricAcidBerry":       ( 75.0, 0.70, 0.15, 0.35),
+    # acetic acid is a vivid vinegar magenta, its brightness pushed up to clear neon and heavy fuel.
+    "aceticAcidBerry":       (335.3, 0.80, 0.19, 0.52),
+    # hydric sulfide is a pale mint green, the only green in the set with this lightness.
+    "hydricSulfideBerry":    (165.0, 0.70, 0.58, 0.73),
+    # sulfuric acid is a vivid violet.
+    "sulfuricAcidBerry":     (285.0, 0.80, 0.58, 0.78),
+    # ethenone is a bright pink, the only magenta-leaning berry.
+    "ethenoneBerry":         (325.0, 0.90, 0.58, 0.93),
+    # tetranitromethane is the explosive one: a dark olive to bright yellow ramp.
+    "tetranitromethaneBerry": (55.0, 0.90, 0.15, 0.50),
+    # high cetane diesel is a bright orange, pushed away from light fuel's amber by its lightness.
+    "highCetaneDieselBerry": ( 20.0, 0.80, 0.58, 0.83),
 }
 
 
@@ -298,3 +321,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

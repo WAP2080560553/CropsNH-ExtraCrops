@@ -2,7 +2,7 @@
 {
   "modid": "cropsnhextra",
   "name": "CropsNH Extra Crops",
-  "description": "Adds crops to CropsNH: 15 gem, mineral and metal crops on their own sub soils (12 of them NEI-only placeholders with no recipes yet, while grossular grows on stone and drops two crushed grossular ore), plus 13 gas berries and 2 refinery fuel berries that extract GregTech gases and fuels.",
+  "description": "Adds crops to CropsNH: 15 gem, mineral and metal crops on their own sub soils (12 of them NEI-only placeholders with no recipes yet, while grossular grows on stone and drops two crushed grossular ore), plus 13 gas berries, 2 refinery fuel berries and 8 chemical berries that extract GregTech gases, fuels and chemicals.",
   "version": "${version}",
   "mcversion": "${mcversion}",
   "url": "https://github.com/WAP2080560553/CropsNH-ExtraCrops",

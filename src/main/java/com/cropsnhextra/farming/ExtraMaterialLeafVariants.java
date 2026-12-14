@@ -49,6 +49,17 @@ public final class ExtraMaterialLeafVariants {
     // renumber every berry after them and turn existing players' stored berries into the wrong item.
     public static final ExtraMaterialLeafVariant lightFuelBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 13, "lightFuelBerry",  "lightFuel");
     public static final ExtraMaterialLeafVariant heavyFuelBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 14, "heavyFuelBerry",  "heavyFuel");
+
+    // The eight chemical berries were appended after the fuel berries. Their meta ids continue at 50, and they
+    // are frozen here for the same reason as the entries above.
+    public static final ExtraMaterialLeafVariant dieselBerry          = new ExtraMaterialLeafVariant(FIRST_ID + 15, "dieselBerry",          "diesel");
+    public static final ExtraMaterialLeafVariant nitricAcidBerry      = new ExtraMaterialLeafVariant(FIRST_ID + 16, "nitricAcidBerry",      "nitricAcid");
+    public static final ExtraMaterialLeafVariant aceticAcidBerry      = new ExtraMaterialLeafVariant(FIRST_ID + 17, "aceticAcidBerry",      "aceticAcid");
+    public static final ExtraMaterialLeafVariant hydricSulfideBerry   = new ExtraMaterialLeafVariant(FIRST_ID + 18, "hydricSulfideBerry",   "hydricSulfide");
+    public static final ExtraMaterialLeafVariant sulfuricAcidBerry    = new ExtraMaterialLeafVariant(FIRST_ID + 19, "sulfuricAcidBerry",    "sulfuricAcid");
+    public static final ExtraMaterialLeafVariant ethenoneBerry        = new ExtraMaterialLeafVariant(FIRST_ID + 20, "ethenoneBerry",        "ethenone");
+    public static final ExtraMaterialLeafVariant tetranitromethaneBerry = new ExtraMaterialLeafVariant(FIRST_ID + 21, "tetranitromethaneBerry", "tetranitromethane");
+    public static final ExtraMaterialLeafVariant highCetaneDieselBerry = new ExtraMaterialLeafVariant(FIRST_ID + 22, "highCetaneDieselBerry", "nitroFuel");
     // spotless:on
 
     /**
@@ -77,5 +88,14 @@ public final class ExtraMaterialLeafVariants {
 
         ItemMaterialLeaf.registerVariant(lightFuelBerry);
         ItemMaterialLeaf.registerVariant(heavyFuelBerry);
+
+        ItemMaterialLeaf.registerVariant(dieselBerry);
+        ItemMaterialLeaf.registerVariant(nitricAcidBerry);
+        ItemMaterialLeaf.registerVariant(aceticAcidBerry);
+        ItemMaterialLeaf.registerVariant(hydricSulfideBerry);
+        ItemMaterialLeaf.registerVariant(sulfuricAcidBerry);
+        ItemMaterialLeaf.registerVariant(ethenoneBerry);
+        ItemMaterialLeaf.registerVariant(tetranitromethaneBerry);
+        ItemMaterialLeaf.registerVariant(highCetaneDieselBerry);
     }
 }

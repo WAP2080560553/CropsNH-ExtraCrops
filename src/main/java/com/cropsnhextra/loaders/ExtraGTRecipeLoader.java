@@ -102,5 +102,28 @@ public final class ExtraGTRecipeLoader {
         // which is what makes this work without a second code path.
         extraction(ExtraMaterialLeafVariants.lightFuelBerry, ExtraGasFluids.of(Materials.LightFuel, 1000), 10);
         extraction(ExtraMaterialLeafVariants.heavyFuelBerry, ExtraGasFluids.of(Materials.HeavyFuel, 1000), 7);
+
+        // The eight chemical berries, appended after the fuel berries. Their durations follow the
+        // depth of the breeding chain: the further down the chemistry, the longer the extraction.
+        extraction(ExtraMaterialLeafVariants.dieselBerry, ExtraGasFluids.of(Materials.Diesel, 1000), 12);
+        extraction(ExtraMaterialLeafVariants.nitricAcidBerry, ExtraGasFluids.of(Materials.NitricAcid, 1000), 18);
+        extraction(ExtraMaterialLeafVariants.aceticAcidBerry, ExtraGasFluids.of(Materials.AceticAcid, 1000), 14);
+        extraction(
+            ExtraMaterialLeafVariants.hydricSulfideBerry,
+            ExtraGasFluids.of(Materials.HydricSulfide, 1000),
+            8);
+        extraction(
+            ExtraMaterialLeafVariants.sulfuricAcidBerry,
+            ExtraGasFluids.of(Materials.SulfuricAcid, 1000),
+            20);
+        extraction(ExtraMaterialLeafVariants.ethenoneBerry, ExtraGasFluids.of(Materials.Ethenone, 1000), 24);
+        extraction(
+            ExtraMaterialLeafVariants.tetranitromethaneBerry,
+            ExtraGasFluids.of(Materials.Tetranitromethane, 1000),
+            28);
+        extraction(
+            ExtraMaterialLeafVariants.highCetaneDieselBerry,
+            ExtraGasFluids.of(Materials.NitroFuel, 1000),
+            35);
     }
 }

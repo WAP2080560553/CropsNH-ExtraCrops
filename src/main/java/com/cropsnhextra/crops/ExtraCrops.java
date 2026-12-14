@@ -8,19 +8,27 @@ import java.util.List;
 import java.util.Set;
 
 import com.cropsnhextra.crops.berries.CropArgonBerry;
+import com.cropsnhextra.crops.berries.CropAceticAcidBerry;
 import com.cropsnhextra.crops.berries.CropBenzeneBerry;
 import com.cropsnhextra.crops.berries.CropChlorineBerry;
+import com.cropsnhextra.crops.berries.CropDieselBerry;
+import com.cropsnhextra.crops.berries.CropEthenoneBerry;
 import com.cropsnhextra.crops.berries.CropHeavyFuelBerry;
 import com.cropsnhextra.crops.berries.CropHeliumBerry;
+import com.cropsnhextra.crops.berries.CropHighCetaneDieselBerry;
 import com.cropsnhextra.crops.berries.CropHydrogenBerry;
+import com.cropsnhextra.crops.berries.CropHydricSulfideBerry;
 import com.cropsnhextra.crops.berries.CropKryptonBerry;
 import com.cropsnhextra.crops.berries.CropLightFuelBerry;
 import com.cropsnhextra.crops.berries.CropNaturalGasBerry;
 import com.cropsnhextra.crops.berries.CropNeonBerry;
+import com.cropsnhextra.crops.berries.CropNitricAcidBerry;
 import com.cropsnhextra.crops.berries.CropNitrogenBerry;
 import com.cropsnhextra.crops.berries.CropOganessonBerry;
 import com.cropsnhextra.crops.berries.CropOxygenBerry;
 import com.cropsnhextra.crops.berries.CropRadonBerry;
+import com.cropsnhextra.crops.berries.CropSulfuricAcidBerry;
+import com.cropsnhextra.crops.berries.CropTetranitromethaneBerry;
 import com.cropsnhextra.crops.berries.CropXenonBerry;
 import com.cropsnhextra.crops.gems.CropAmber;
 import com.cropsnhextra.crops.gems.CropAmethyst;
@@ -111,6 +119,16 @@ public final class ExtraCrops {
     public static ExtraCropCard LightFuelBerry;
     public static ExtraCropCard HeavyFuelBerry;
 
+    // the eight chemical berries built on the gas and fuel berries
+    public static ExtraCropCard DieselBerry;
+    public static ExtraCropCard NitricAcidBerry;
+    public static ExtraCropCard AceticAcidBerry;
+    public static ExtraCropCard HydricSulfideBerry;
+    public static ExtraCropCard SulfuricAcidBerry;
+    public static ExtraCropCard EthenoneBerry;
+    public static ExtraCropCard TetranitromethaneBerry;
+    public static ExtraCropCard HighCetaneDieselBerry;
+
     /**
      * Instantiates every crop above.
      *
@@ -153,6 +171,15 @@ public final class ExtraCrops {
 
         LightFuelBerry = new CropLightFuelBerry();
         HeavyFuelBerry = new CropHeavyFuelBerry();
+
+        DieselBerry = new CropDieselBerry();
+        NitricAcidBerry = new CropNitricAcidBerry();
+        AceticAcidBerry = new CropAceticAcidBerry();
+        HydricSulfideBerry = new CropHydricSulfideBerry();
+        SulfuricAcidBerry = new CropSulfuricAcidBerry();
+        EthenoneBerry = new CropEthenoneBerry();
+        TetranitromethaneBerry = new CropTetranitromethaneBerry();
+        HighCetaneDieselBerry = new CropHighCetaneDieselBerry();
 
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
@@ -227,6 +254,15 @@ public final class ExtraCrops {
 
         crops.add(LightFuelBerry);
         crops.add(HeavyFuelBerry);
+
+        crops.add(DieselBerry);
+        crops.add(NitricAcidBerry);
+        crops.add(AceticAcidBerry);
+        crops.add(HydricSulfideBerry);
+        crops.add(SulfuricAcidBerry);
+        crops.add(EthenoneBerry);
+        crops.add(TetranitromethaneBerry);
+        crops.add(HighCetaneDieselBerry);
         return crops;
     }
 }
