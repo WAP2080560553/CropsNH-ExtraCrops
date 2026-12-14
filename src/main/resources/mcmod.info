@@ -2,7 +2,7 @@
 {
   "modid": "cropsnhextra",
   "name": "CropsNH Extra Crops",
-  "description": "Adds 13 gas berries to CropsNH. Each one extracts a GregTech gas in the fluid extractor and is bred in the crop breeder from the base mod's oil berry.",
+  "description": "Adds crops to CropsNH: 15 gem, mineral and metal crops on their own sub soils, plus 13 gas berries that extract GregTech gases.",
   "version": "${version}",
   "mcversion": "${mcversion}",
   "url": "https://github.com/WAP2080560553/CropsNH-ExtraCrops",

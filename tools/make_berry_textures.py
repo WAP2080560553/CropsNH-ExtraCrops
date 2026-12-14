@@ -21,12 +21,13 @@ there is no hue test to get wrong. An earlier version of this script did classif
 rule backwards: it re-coloured the brown stem and preserved the grey fruit, which produced a white
 stalk carrying black berries. Anything that reintroduces a hue test here will make the same mistake.
 
-The fruit cannot be re-coloured by swapping the hue of an existing colour: it carries no colour at all.
-It is drawn as near-black greys, and swapping the hue of a grey leaves a grey. The lightness ramp has
-to be *replaced* instead of modulated - each berry is redrawn in its gas's own hue and saturation, and
-the donor's six grey steps are stretched across a lightness range chosen per gas so the fruit reads as
-that gas. That is why the table below carries an explicit lightness range rather than a lightness
-function.
+The fruit cannot be re-coloured the way the ore crops are. Those take a coloured accent and swap its
+hue while keeping its lightness, which works because the accent already carries a visible colour. The
+berries carry no colour at all: they are near-black greys, and swapping the hue of a grey leaves a
+grey. Their lightness ramp has to be *replaced* instead of modulated - each berry is redrawn in its
+gas's own hue and saturation, and the donor's six grey steps are stretched across a lightness range
+chosen per gas so the fruit reads as that gas. That is why the table below carries an explicit
+lightness range rather than a lightness function.
 
 A consequence worth knowing: stages 1 to 3 of oilBerry hold no fruit pixels at all (the berries only
 appear in stage 4), so those three stages come out identical to the donor for every gas. The plants
@@ -78,8 +79,9 @@ BERRY_L_MAX = 0.20
 # id -> (target hue, target saturation, lightness at the darkest fruit pixel, lightness at the
 #        brightest)
 #
-# Saturation is absolute here, not a multiplier, because the donor's fruit has no saturation to
-# multiply: it is grey. 0.00 therefore means a pure white-to-grey ramp, which is what oxygen wants.
+# Saturation is absolute here, not a multiplier as in make_textures.py, because the donor's fruit has
+# no saturation to multiply: it is grey. 0.00 therefore means a pure white-to-grey ramp, which is
+# what oxygen wants.
 #
 # The hues follow the colour GT draws each gas in, so a berry matches the gas it yields. Where two
 # gases share a GT colour (xenon and oganesson are the same RGBA triple in BartWorks) the berry hues

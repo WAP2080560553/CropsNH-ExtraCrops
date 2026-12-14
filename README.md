@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补上十三种气体浆果：氧气、氢气、氯气、天然气、苯、氮气、氦气、氩气、氡气、氖气、氪气、氙气和奥加涅松。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 28 种作物：宝石、工业矿物、基础模组里两个没人用的金属，以及十三种气体浆果。
 
 [English](#english) | [中文](#中文)
 
@@ -10,15 +10,22 @@
 
 ### 这是什么
 
-CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但气体这一块是空的：氩、氦、氪、氙这类空气分离副产，玩家要么建一整座低温分离装置，要么干脆放弃。
+CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 13 种气体浆果：
+这个附属模组补上 28 种：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
+| 宝石 | 紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、钙铝榴石 | 7 |
+| 工业矿物 | 硼砂、冰晶石、锂辉石、锂云母、沸石、滑石 | 6 |
+| 金属 | 铬、镁 | 2 |
 | 气体浆果 | 氧、氢、氯、天然气、苯、氮、氦、氩、氡、氖、氪、氙、奥加涅松 | 13 |
 
-早期版本还带过 7 种宝石、6 种工业矿物和 2 种金属作物，现在全部移除了。这个模组的存在理由就是气体浆果，别的东西只是多一条要维护的产线。
+铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
+
+![作物贴图预览](docs/crop-textures-preview.png)
+
+每种作物四个生长阶段的贴图。15 种作物各自用了基础模组里不同的那张原图当底稿，所以田间一眼就能靠轮廓分辨，不用等长熟看花。
 
 ### 气体浆果
 
@@ -85,13 +92,14 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 怎么玩
 
-- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，底下铺石油底土。不需要额外的底土方块。
-- **确定性变异**：每种浆果都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。这是**唯一**的获取途径，普通杂交碰不出来。
+- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块。
+- **杂交**：15 种宝石/矿物/金属作物都进了对应的杂交池（宝石池、矿物池等），可以靠普通杂交碰出来。
+- **确定性变异**：每种作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。十三种气体浆果**只有**这条路。
 - **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器都认这些新作物，NEI 里能查到完整配方。
 
 ### 版本号
 
-`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
+`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
 
 ### 许可
 
@@ -103,15 +111,22 @@ LGPL-3.0，和 CropsNH 一致。这个模组只调用 CropsNH 的公开 API，�
 
 ### What this is
 
-CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but it has no way to farm gases: argon, helium, krypton and xenon are air-separation by-products, so a player either builds a whole cryogenic plant or goes without.
+CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 13 gas berries:
+This addon adds 28 more:
 
 | Kind | Crops | Count |
 |---|---|---|
+| Gems | Amethyst, Topaz, Opal, Jade, Amber, Blue Topaz, Grossular | 7 |
+| Industrial minerals | Borax, Cryolite, Spodumene, Lepidolite, Zeolite, Talc | 6 |
+| Metals | Chrome, Magnesium | 2 |
 | Gas berries | Oxygen, Hydrogen, Chlorine, Natural Gas, Benzene, Nitrogen, Helium, Argon, Radon, Neon, Krypton, Xenon, Oganesson | 13 |
 
-Earlier versions also registered seven gem crops, six industrial minerals and two metals. All of them are gone: the gas berries are the reason this addon exists, and everything else was one more chain to maintain.
+Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
+
+![Crop texture preview](docs/crop-textures-preview.png)
+
+Four growth stages per crop. Each of the 15 is drawn from a different base mod sprite, so the crops are distinguishable by silhouette in the field, not only by flower colour once they mature.
 
 ### Gas berries
 
@@ -133,7 +148,7 @@ Thirteen gases each get a berry. They are not new plants: they are variants of t
 | Xenon Berry | 1000 mB xenon | 22 s | Same, and the scarcest of that group |
 | Oganesson Berry | 1000 mB oganesson | 30 s | A synthetic superheavy with no natural source at all |
 
-The recipe is a single fluid extraction: one berry in, one bucket of gas out, LV. None of the thirteen go into any of the shared mutation pools: they are only obtainable through deterministic parent pairs in the crop breeder, which is how the oil berry itself is handled. Random crossbreeding in the pools should not hand a player a gas berry they never aimed for.
+The recipe is a single fluid extraction: one berry in, one bucket of gas out, LV. None of the thirteen go into any of the shared mutation pools — they are only obtainable through deterministic parent pairs in the crop breeder, which is how the oil berry itself is handled. Random crossbreeding in the pools should not hand a player a gas berry they never aimed for.
 
 The first parent is always the oil berry; the second one is what encodes the difficulty.
 
@@ -178,13 +193,14 @@ Xenon and oganesson share one RGBA triple in BartWorks, so their berry hues are 
 
 ### How it plays
 
-- **Planting** follows CropsNH: the seeds go on crop sticks with the oil sub-soil underneath. There is no extra sub-soil block to place.
-- **Deterministic mutations** exist for every berry, so a player who knows the recipe can build it directly in the crop breeder. It is the only way in; ordinary crossbreeding cannot produce one.
-- **All four crop machines** (seed generator, crop breeder, gene extractor and synthesizer) accept the new crops, with full NEI recipes.
+- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath.
+- **Crossbreeding** works through the shared mutation pools for the 15 gem, mineral and metal crops.
+- **Deterministic mutations** exist for every crop, so a player who knows the recipe can build it directly in the crop breeder. For the thirteen gas berries it is the only way in.
+- **All four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the new crops, with full NEI recipes.
 
 ### Versioning
 
-`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, ... The patch digit goes up by one for every change; the jar name and the release tag always match.
+`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
 
 ### License
 
@@ -199,6 +215,6 @@ LGPL-3.0, matching CropsNH. This addon calls the base mod's public API only; no 
 
 Gradle itself needs Java 25; the mod compiles for Java 8 through the toolchain block in `build.gradle`.
 
-Textures are generated from the base mod's own sprites by `tools/make_berry_textures.py`, which needs Pillow. `docs/berry-textures-preview.png` is a preview sheet, not a shipped asset.
+Textures are generated from the base mod's own sprites by two scripts (both need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, and `tools/make_berry_textures.py` for the thirteen gas berries. `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets.
 
 Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart the thirteen berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.

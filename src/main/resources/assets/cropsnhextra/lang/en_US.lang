@@ -1,16 +1,39 @@
 # CropsNH Extra Crops - English localisation
 #
-# One group of keys lives here:
+# Two groups of keys live here:
 #
 #   cropsnhextra_crops.*        crop display names, derived from ExtraCropCard#getUnlocalizedName()
+#   cropsnh_growthReq.subSoil.* sub-soil tooltips
 #
-# The berry item keys that follow are namespaced to the base mod ("cropsnh"), not to this addon: the berries reuse
-# CropsNH's shared materialLeaf item, so both its unlocalized name and its tooltip are built by base mod code with the
-# base mod's id written in. This file only supplies the missing translations.
+# The second group is deliberately namespaced to the base mod ("cropsnh_"), not to this addon. The tooltip key is
+# built by CropsNH's own SubSoilRequirement#getUnlocalizedDescription() and is a global translation key, so the prefix
+# is fixed by the base mod and this file simply supplies the missing entries.
+#
+# Two of the requirements this addon uses are inherited from CropsNH rather than created here: chrome and magnesium.
+# Magnesium already has a tooltip in CropsNH's own lang file; chrome does not, so its entry is supplied below. If a
+# future CropsNH adds one too, these lines become a same-wording duplicate and stay harmless.
 
 # --------------------------------------------------------------------------- #
 # Crops
 # --------------------------------------------------------------------------- #
+
+cropsnhextra_crops.amethyst=Amethyst
+cropsnhextra_crops.topaz=Topaz
+cropsnhextra_crops.opal=Opal
+cropsnhextra_crops.jade=Jade
+cropsnhextra_crops.amber=Amber
+cropsnhextra_crops.blueTopaz=Blue Topaz
+cropsnhextra_crops.grossular=Grossular
+
+cropsnhextra_crops.borax=Borax
+cropsnhextra_crops.cryolite=Cryolite
+cropsnhextra_crops.spodumene=Spodumene
+cropsnhextra_crops.lepidolite=Lepidolite
+cropsnhextra_crops.zeolite=Zeolite
+cropsnhextra_crops.talc=Talc
+
+cropsnhextra_crops.chrome=Chrome
+cropsnhextra_crops.magnesium=Magnesium
 
 cropsnhextra_crops.oxygenBerry=Oxygen Berry
 cropsnhextra_crops.hydrogenBerry=Hydrogen Berry
@@ -56,3 +79,27 @@ cropsnh_tooltip.leaf.neon=A source of neon
 cropsnh_tooltip.leaf.krypton=A source of krypton
 cropsnh_tooltip.leaf.xenon=A source of xenon
 cropsnh_tooltip.leaf.oganesson=A source of oganesson
+
+# --------------------------------------------------------------------------- #
+# Sub-soil requirements added by this addon
+#
+# Same wording as the base mod's own entries so the tooltips stay consistent.
+# --------------------------------------------------------------------------- #
+
+cropsnh_growthReq.subSoil.amethyst=Needs a block of amethyst under it to grow
+cropsnh_growthReq.subSoil.topaz=Needs a block of topaz under it to grow
+cropsnh_growthReq.subSoil.opal=Needs a block of opal under it to grow
+cropsnh_growthReq.subSoil.jade=Needs a block of jade under it to grow
+cropsnh_growthReq.subSoil.amber=Needs a block of amber under it to grow
+cropsnh_growthReq.subSoil.blueTopaz=Needs a block of blue topaz under it to grow
+cropsnh_growthReq.subSoil.grossular=Needs a block of grossular under it to grow
+
+cropsnh_growthReq.subSoil.borax=Needs a block of borax under it to grow
+cropsnh_growthReq.subSoil.cryolite=Needs a block of cryolite under it to grow
+cropsnh_growthReq.subSoil.spodumene=Needs a block of spodumene under it to grow
+cropsnh_growthReq.subSoil.lepidolite=Needs a block of lepidolite under it to grow
+cropsnh_growthReq.subSoil.zeolite=Needs a block of zeolite under it to grow
+cropsnh_growthReq.subSoil.talc=Needs a block of talc under it to grow
+
+# Inherited from the base mod, whose lang file does not translate it yet.
+cropsnh_growthReq.subSoil.chrome=Needs a block of chrome under it to grow

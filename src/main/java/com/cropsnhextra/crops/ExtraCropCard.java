@@ -82,6 +82,12 @@ public abstract class ExtraCropCard extends CropCard {
         return CropsNHSoilTypes.farmland;
     }
 
+    /** Convenience alias so subclasses read the same as the base mod's crops. */
+    public CropCard addSubSoilRequirement(SubSoilRequirement req) {
+        this.growthRequirements.add(req);
+        return this;
+    }
+
     // endregion defaults
 
     // region seeds
@@ -200,15 +206,6 @@ public abstract class ExtraCropCard extends CropCard {
         return this.cachedSoils = stacks;
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * <p>
-     * Every crop in this addon is a gas berry, and those grow on the base mod's oil soil without a sub-soil of their
-     * own, so this normally returns nothing. The generic loop is kept rather than hardcoding an empty list: the base
-     * mod's {@code CropCard} leaves this method abstract, and a future crop here that does need a sub-soil would then
-     * report it without anyone having to remember to re-implement this.
-     */
     @Override
     public List<ItemStack> getSubSoilsForNEI(boolean useCache) {
         if (useCache && this.cachedSubSoils != null) return this.cachedSubSoils;
@@ -217,6 +214,7 @@ public abstract class ExtraCropCard extends CropCard {
             if (!(req instanceof SubSoilRequirement)) continue;
             stacks.addAll(((SubSoilRequirement) req).getItemsForNEI());
         }
+        CropsNHUtils.deduplicateItemList(stacks);
         return this.cachedSubSoils = stacks;
     }
 
