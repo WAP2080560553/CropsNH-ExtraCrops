@@ -1,28 +1,43 @@
 """Generates the textures for the gas berry crops this addon adds.
 
-Unlike the ore and metal crops in make_textures.py, the berries are meant to sit next to the base
-mod's own oilBerry: same plant, same fruit, only the juice inside differs. So instead of picking a
-different donor per crop - which is what make_textures.py does to keep fifteen crops from sharing
-two silhouettes - every berry copies oilBerry pixel for pixel and re-colours only its brown flesh.
-Nothing else moves: the alpha channel, the leaf structure, the grey outline and the shading of each
-individual pixel all come straight from the donor.
+The berries are meant to sit next to the base mod's own oilBerry: same plant, same fruit, only the
+juice inside differs. So every berry copies oilBerry pixel for pixel and re-colours only the fruit,
+leaving the stem and the foliage exactly as the donor drew them.
 
-The re-colour is per pixel rather than per image on purpose. oilBerry's flesh is drawn in three
-browns that differ only in lightness (l = 0.19 / 0.21 / 0.28), so keeping each pixel's own l while
-swapping the hue is what preserves the highlight-to-shadow ramp. Flattening them to one colour
-would have produced a silhouette-shaped blob with no shading at all.
+Which pixels are the fruit is decided by saturation. oilBerry's sprite is drawn in three separate
+materials and each has its own saturation band, so no hue guesswork is needed:
 
-Which pixels to touch is decided by hue, since the berries carry no other channel to go by:
+  - saturation <= 0.15 : the fruit. oilBerry draws its berries as pure greys - six lightness steps
+                         from 0.00 to 0.20 - because they are black oil berries. This is the only
+                         desaturated material in the sprite.
+  - saturation ~0.6    : the stem and the twigs, a brown. Left alone, so every berry keeps oilBerry's
+                         own brown stalk.
+  - saturation ~0.35   : the foliage, a green. Foliage is shared across the base mod's crops, so
+                         keeping it identical is what makes these read as oilBerry variants rather
+                         than as unrelated plants.
 
-  - saturation <= 0.15 : the black and grey outline/shading, left alone.
-  - hue 0..60          : the brown flesh, re-coloured to the gas's hue.
-  - hue above 60       : the green foliage, left alone. Foliage is shared across the base mod's
-                         crops, so keeping it identical is what makes these read as oilBerry
-                         variants rather than as unrelated plants.
+Stem and foliage are both well above the fruit's saturation, so one threshold separates them and
+there is no hue test to get wrong. An earlier version of this script did classify by hue and had the
+rule backwards: it re-coloured the brown stem and preserved the grey fruit, which produced a white
+stalk carrying black berries. Anything that reintroduces a hue test here will make the same mistake.
 
-The gases themselves need different treatments, see GASES. The three original berries (oxygen,
-hydrogen, chlorine) are frozen: their parameters must not change, because those textures have
-already shipped. New berries are appended below them.
+The fruit cannot be re-coloured the way the ore crops are. Those take a coloured accent and swap its
+hue while keeping its lightness, which works because the accent already carries a visible colour. The
+berries carry no colour at all: they are near-black greys, and swapping the hue of a grey leaves a
+grey. Their lightness ramp has to be *replaced* instead of modulated - each berry is redrawn in its
+gas's own hue and saturation, and the donor's six grey steps are stretched across a lightness range
+chosen per gas so the fruit reads as that gas. That is why the table below carries an explicit
+lightness range rather than a lightness function.
+
+A consequence worth knowing: stages 1 to 3 of oilBerry hold no fruit pixels at all (the berries only
+appear in stage 4), so those three stages come out identical to the donor for every gas. The plants
+are meant to be told apart by their fruit, which is also the only stage a player harvests.
+
+The gases themselves need different treatments, see GASES. The table was tuned so that no two
+berries are easy to confuse: check_berry_contrast.py measures the fruit colours actually written and
+fails when the closest pair drops below 50 in RGB distance. The first table written here had
+hydrogen and xenon only 27 apart - the same berry in two shades of blue - which is what that check
+exists to catch. Re-run it after touching GASES.
 
 Run with the bundled Python (needs Pillow):
     python make_berry_textures.py
@@ -51,124 +66,89 @@ OUT_ITEMS = os.path.join(HERE, "..", "src", "main", "resources", "assets", "crop
 DONOR = "oilBerry"
 STAGES = (1, 2, 3, 4)
 
-# Pixels at or below this saturation are the outline and shading, drawn in pure greys by the donor.
-GREY_MAX_SAT = 0.15
-# Upper bound of the flesh hue window. oilBerry's flesh sits at 30..41, its foliage at 130..145.
-FLESH_MAX_HUE = 60.0
+# Pixels at or below this saturation are the fruit. It is the only desaturated material in oilBerry:
+# the stem sits at ~0.6 and the foliage at ~0.35, so the gap is wide and no tuning is needed.
+BERRY_MAX_SAT = 0.15
+
+# The lightness range the donor's fruit pixels occupy: six steps, 0.00 to 0.20. check_donor() fails
+# loudly if oilBerry ever stops matching this, because the stretch below assumes it.
+BERRY_L_MIN = 0.00
+BERRY_L_MAX = 0.20
 
 
-def light_unchanged(l):
-    """Keeps the donor's own shading."""
-    return l
-
-
-def light_oxygen(l):
-    """Lifts the flesh towards white without letting it saturate.
-
-    oxygen's saturation is already crushed to ~0.09, so at the donor's native lightness the
-    berries would come out as mid-grey. Scaling about 0.5 keeps the three donor browns in the same
-    order (the darkest stays visibly darker than the brightest) while the added offset moves the
-    whole ramp up into the white range.
-    """
-    return 0.5 + (l - 0.5) * 0.85 + 0.32
-
-
-def light_chlorine(l):
-    """Pulls the flesh down a little.
-
-    Cyan at the donor's lightness reads as a flat, saturated plastic green; dimming it slightly is
-    what makes it look like gas rather than paint.
-    """
-    return l * 0.92
-
-
-def light_benzene(l):
-    """Squeezes the ramp into the dark end.
-
-    Benzene is nearly black. A straight multiply would have collapsed the three flesh browns onto
-    each other and lost the shading, so the range is compressed around the darkest flesh value
-    instead of scaled: the brightest berry still reads as a highlight, the darkest as a shadow.
-    """
-    return 0.14 + (l - 0.19) * 1.2
-
-
-def light_lift(offset, scale=0.9):
-    """Brightens about mid-grey, the same shape as light_oxygen with tunable strength."""
-
-    def apply(l):
-        return 0.5 + (l - 0.5) * scale + offset
-
-    return apply
-
-
-def light_dim(factor):
-    """Darkens in place, keeping the relative order of the three flesh values."""
-
-    def apply(l):
-        return l * factor
-
-    return apply
-
-
-# id -> (target hue, saturation multiplier, lightness transform)
+# id -> (target hue, target saturation, lightness at the darkest fruit pixel, lightness at the
+#        brightest)
+#
+# Saturation is absolute here, not a multiplier as in make_textures.py, because the donor's fruit has
+# no saturation to multiply: it is grey. 0.00 therefore means a pure white-to-grey ramp, which is
+# what oxygen wants.
 #
 # The hues follow the colour GT draws each gas in, so a berry matches the gas it yields. Where two
 # gases share a GT colour (xenon and oganesson are the same RGBA triple in BartWorks) the berry hues
 # are pulled apart, because two crops with identical berries would be indistinguishable in a seed
 # analyzer preview.
 #
-# oxygen is desaturated to near-zero on purpose: a hue at 0 degrees that kept its saturation would
-# have come out blood red, which is the one thing a gas called oxygen must not be.
+# Two gases sit at hue 0 and are told apart by saturation alone: oxygen is desaturated to zero
+# (a hue at 0 degrees that kept its saturation would have come out blood red, the one thing a gas
+# called oxygen must not be) while neon keeps 0.80, because the red of a neon discharge tube is
+# exactly what it should look like.
+#
+# The lightness pair is where the gas's own brightness lives. Benzene is nearly black, so its ramp
+# stays low; oxygen is white, so its ramp stays high. Both ends are kept clear of 0 and 1 so the
+# darkest step still reads as a shadow rather than a hole, and the brightest as a highlight rather
+# than a flat white.
 GASES = {
-    # --- shipped with the first release; do not retune ---
-    "oxygenBerry":   (0.0,   0.15, light_oxygen),
-    "hydrogenBerry": (225.0, 1.25, light_unchanged),
-    "chlorineBerry": (180.0, 1.20, light_chlorine),
+    # --- shipped with the first release ---
+    "oxygenBerry":   (  0.0, 0.00, 0.74, 1.00),
+    "hydrogenBerry": (222.0, 0.85, 0.34, 0.72),
+    "chlorineBerry": (180.0, 0.78, 0.14, 0.52),
 
     # --- fuel gases ---
     # natural gas burns with a pale warm flame, so it gets a cream rather than oxygen's neutral
-    # white; the extra saturation is what keeps the two apart at 16x16.
-    "naturalGasBerry": (50.0, 0.30, light_lift(0.28, 0.85)),
-    "benzeneBerry":    (280.0, 0.35, light_benzene),
+    # white; the low saturation is what keeps the two apart at 16x16.
+    "naturalGasBerry": (45.0, 0.42, 0.54, 0.94),
+    # benzene is the dark one. Its ramp tops out at 0.22 so the fruit stays near-black at every
+    # step, which is what the gas looks like in a tank.
+    "benzeneBerry":    (300.0, 0.25, 0.02, 0.22),
 
     # --- atmospheric gases ---
-    "nitrogenBerry": (195.0, 0.45, light_lift(0.10)),
-    "heliumBerry":   (55.0,  0.85, light_lift(0.15)),
-    "argonBerry":    (135.0, 0.55, light_unchanged),
-    "radonBerry":    (320.0, 0.55, light_lift(0.08)),
+    # nitrogen is the pale blue of a liquid nitrogen dewar, so it is desaturated on purpose: at full
+    # saturation it collided with hydrogen, which is the one berry it must not be mistaken for.
+    "nitrogenBerry": (200.0, 0.26, 0.50, 0.90),
+    "heliumBerry":   (58.0,  0.82, 0.44, 0.86),
+    "argonBerry":    (130.0, 0.52, 0.22, 0.62),
+    "radonBerry":    (315.0, 0.58, 0.24, 0.62),
 
     # --- the noble gases only BartWorks defines ---
     # neon is the bright red of a discharge tube; krypton the yellow-green of its own emission line;
     # xenon the indigo of a xenon lamp; oganesson is the synthetic one, so it is the dullest of the
-    # four rather than the brightest.
-    "neonBerry":     (350.0, 0.75, light_lift(0.05)),
-    "kryptonBerry":  (80.0,  0.70, light_lift(0.10)),
-    "xenonBerry":    (240.0, 0.65, light_dim(0.95)),
-    "oganessonBerry": (270.0, 0.45, light_dim(0.85)),
+    # four rather than the brightest - and it is kept a mid violet rather than a dark one, because
+    # a dark violet sat right on top of xenon's indigo.
+    "neonBerry":      (  0.0, 0.80, 0.32, 0.70),
+    "kryptonBerry":   ( 92.0, 0.62, 0.32, 0.74),
+    "xenonBerry":     (238.0, 0.65, 0.16, 0.44),
+    "oganessonBerry": (270.0, 0.30, 0.38, 0.74),
 }
 
 
-def rehue(pixel, hue, sat_mul, light):
-    """Returns pixel with its flesh hue replaced, keeping the donor's shading and foliage."""
+def recolour(pixel, hue, sat, l_lo, l_hi):
+    """Returns pixel with its fruit redrawn in the gas's colour, stem and foliage untouched."""
     r, g, b, a = pixel
     if a == 0:
         return pixel
 
     h, l, s = colorsys.rgb_to_hls(r / 255.0, g / 255.0, b / 255.0)
-    h *= 360.0
 
-    # Outline, shadow and foliage are all shared with oilBerry, so they stay exactly as drawn.
-    if s <= GREY_MAX_SAT:
-        return pixel
-    if h > FLESH_MAX_HUE:
-        return pixel
-    if h < 0.0:  # colorsys never returns negative, but the window is one-sided; keep it explicit.
+    # Stem, twigs and foliage all carry real saturation, so they keep the donor's own colours.
+    if s > BERRY_MAX_SAT:
         return pixel
 
-    s = min(1.0, s * sat_mul)
-    l = min(1.0, max(0.0, light(l)))
+    # Stretch the donor's grey ramp onto the gas's lightness range, keeping each step's position.
+    t = (l - BERRY_L_MIN) / (BERRY_L_MAX - BERRY_L_MIN)
+    t = min(1.0, max(0.0, t))
+    new_l = l_lo + t * (l_hi - l_lo)
 
-    nr, ng, nb = colorsys.hls_to_rgb(hue / 360.0, l, s)
+    nr, ng, nb = colorsys.hls_to_rgb(hue / 360.0, new_l, sat)
     return (int(round(nr * 255)), int(round(ng * 255)), int(round(nb * 255)), a)
 
 
@@ -178,21 +158,68 @@ def pixels_of(img):
     return list(getter() if getter else img.getdata())
 
 
-def recolour(src_path, dst_path, hue, sat_mul, light):
+def check_donor(path, pixels):
+    """Fails if the donor's fruit pixels no longer sit in the lightness band the stretch assumes."""
+    for r, g, b, a in pixels:
+        if a == 0:
+            continue
+        _, l, s = colorsys.rgb_to_hls(r / 255.0, g / 255.0, b / 255.0)
+        if s <= BERRY_MAX_SAT and not (BERRY_L_MIN <= l <= BERRY_L_MAX + 1e-9):
+            raise SystemExit(
+                "%s: fruit pixel with lightness %.4f outside %.2f..%.2f; the donor changed, so "
+                "BERRY_L_MIN/BERRY_L_MAX and the GASES ranges need to be revisited"
+                % (path, l, BERRY_L_MIN, BERRY_L_MAX)
+            )
+
+
+def save_indexed(img, path):
+    """Writes img as a palette PNG without changing a single colour.
+
+    The base mod ships palette PNGs, and these sprites have at most a couple of dozen distinct
+    colours, so an indexed file is both smaller and in keeping. Pillow's ADAPTIVE quantiser is not
+    used: it is lossy even when the image holds fewer colours than the palette has slots, and it
+    merged two of oilBerry's foliage greens into one, which would have made the leaves differ
+    slightly from the donor for no reason. The palette is therefore built from the image's own
+    colours, so the round trip is exact.
+
+    Index 0 is reserved for fully transparent pixels and is marked as the transparent entry; an
+    opaque black pixel gets its own index, so the two never collide.
+    """
+    pixels = pixels_of(img)
+    palette = [(0, 0, 0)]
+    lookup = {}
+    indices = []
+    for r, g, b, a in pixels:
+        if a == 0:
+            indices.append(0)
+            continue
+        key = (r, g, b)
+        if key not in lookup:
+            lookup[key] = len(palette)
+            palette.append(key)
+        indices.append(lookup[key])
+
+    out = Image.new("P", img.size)
+    out.putpalette([channel for colour in palette for channel in colour])
+    out.putdata(indices)
+
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    out.save(path, optimize=True, transparency=0)
+
+
+def recolour_file(src_path, dst_path, hue, sat, l_lo, l_hi):
     """Re-colours one 16x16 donor texture and writes it out; returns the donor's pixels."""
     img = Image.open(src_path).convert("RGBA")
     if img.size != (16, 16):
         raise SystemExit("%s is %s, expected 16x16" % (src_path, img.size))
 
     source = pixels_of(img)
-    out = Image.new("RGBA", (16, 16))
-    out.putdata([rehue(px, hue, sat_mul, light) for px in source])
+    check_donor(src_path, source)
 
-    # The base mod ships palette PNGs; convert keeps the file small and matches that. Converting
-    # from RGBA (not RGB) is what makes Pillow carry the transparent pixels into the transparency
-    # chunk instead of painting them black.
-    os.makedirs(os.path.dirname(dst_path), exist_ok=True)
-    out.convert("P", palette=Image.ADAPTIVE, colors=32).save(dst_path, optimize=True)
+    out = Image.new("RGBA", (16, 16))
+    out.putdata([recolour(px, hue, sat, l_lo, l_hi) for px in source])
+
+    save_indexed(out, dst_path)
 
     return source
 
@@ -215,32 +242,47 @@ def report(src_path, dst_path, source):
     opaque_src = sum(1 for px in source if px[3] != 0)
     opaque_out = sum(1 for px in got if px[3] != 0)
 
+    # The stem and the foliage must survive untouched: every saturated pixel of the donor has to come
+    # back bit for bit, or the "same plant as oilBerry" premise is broken. This also catches a lossy
+    # palette round trip, which is how it was found in the first place.
+    kept = sum(1 for a, b in zip(source, got) if a[3] != 0 and a == b)
+    saturated = sum(
+        1 for px in source
+        if px[3] != 0 and colorsys.rgb_to_hls(px[0] / 255.0, px[1] / 255.0, px[2] / 255.0)[2] > BERRY_MAX_SAT
+    )
+
     print("%s  %s  %dx%d" % (
         os.path.basename(os.path.dirname(dst_path)),
         os.path.basename(dst_path),
         written.size[0], written.size[1],
     ))
-    print("    opaque %d (donor %d)  alpha diffs %d" % (opaque_out, opaque_src, alpha_diff))
+    print("    opaque %d (donor %d)  alpha diffs %d  stem+foliage kept %d/%d" % (
+        opaque_out, opaque_src, alpha_diff, kept, saturated))
     for colour, count in Counter(px for px in got if px[3] != 0).most_common():
         print("    %3dx rgb(%3d,%3d,%3d)  %s" % (count, colour[0], colour[1], colour[2],
                                                  describe(colour)))
 
     if alpha_diff or opaque_out != opaque_src:
         raise SystemExit("%s does not match the donor's alpha channel" % dst_path)
+    if kept != saturated:
+        raise SystemExit(
+            "%s changed %d of the donor's %d stem/foliage pixels; only the fruit may be recoloured"
+            % (dst_path, saturated - kept, saturated)
+        )
 
     return alpha_diff
 
 
 def main():
-    for berry_id, (hue, sat_mul, light) in GASES.items():
+    for berry_id, (hue, sat, l_lo, l_hi) in GASES.items():
         for stage in STAGES:
             src = os.path.join(REF_CROPS, DONOR, "%d.png" % stage)
             dst = os.path.join(OUT_CROPS, berry_id, "%d.png" % stage)
-            report(src, dst, recolour(src, dst, hue, sat_mul, light))
+            report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
 
         src = os.path.join(REF_ITEMS, "%s.png" % DONOR)
         dst = os.path.join(OUT_ITEMS, "%s.png" % berry_id)
-        report(src, dst, recolour(src, dst, hue, sat_mul, light))
+        report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
 
         print("wrote %s" % berry_id)
 
