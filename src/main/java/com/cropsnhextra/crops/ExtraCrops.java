@@ -1,7 +1,11 @@
 package com.cropsnhextra.crops;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 import com.cropsnhextra.crops.berries.CropArgonBerry;
 import com.cropsnhextra.crops.berries.CropBenzeneBerry;
@@ -31,6 +35,7 @@ import com.cropsnhextra.crops.minerals.CropMagnesium;
 import com.cropsnhextra.crops.minerals.CropSpodumene;
 import com.cropsnhextra.crops.minerals.CropTalc;
 import com.cropsnhextra.crops.minerals.CropZeolite;
+import com.gtnewhorizon.cropsnh.api.ICropCard;
 
 /**
  * Holds one instance of every crop this addon registers.
@@ -48,6 +53,21 @@ import com.cropsnhextra.crops.minerals.CropZeolite;
 public final class ExtraCrops {
 
     private ExtraCrops() {}
+
+    /**
+     * Crops that stay registered and visible in NEI's crop pages but have no recipes.
+     *
+     * <p>
+     * Membership here removes every machine recipe (seed generator, breeder, gene extractor and synthesizer) and both
+     * ways of obtaining a seed (mutation pools and deterministic mutations), so a player cannot make these crops. The
+     * crop cards themselves are still registered, which is what keeps them listed in NEI. Entries are keyed by object
+     * identity on purpose: {@code CropCard} has no id-based {@code equals}.
+     *
+     * <p>
+     * Keeping the list in one place makes re-enabling a crop later a one-line change: drop it from this set and its
+     * recipes come back on the next launch.
+     */
+    private static final Set<ICropCard> NO_RECIPE_CROPS = Collections.newSetFromMap(new IdentityHashMap<>());
 
     // gems
     public static ExtraCropCard Amethyst;
@@ -124,6 +144,34 @@ public final class ExtraCrops {
         KryptonBerry = new CropKryptonBerry();
         XenonBerry = new CropXenonBerry();
         OganessonBerry = new CropOganessonBerry();
+
+        // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
+        NO_RECIPE_CROPS.clear();
+        NO_RECIPE_CROPS.addAll(
+            Arrays.asList(
+                Amethyst,
+                Topaz,
+                Opal,
+                Jade,
+                Amber,
+                BlueTopaz,
+                Borax,
+                Cryolite,
+                Spodumene,
+                Lepidolite,
+                Zeolite,
+                Talc));
+    }
+
+    /**
+     * True when {@code crop} should get recipes.
+     *
+     * <p>
+     * Crops that are not ours (base mod crops, or anything else) always answer true: this set only ever names crops
+     * from this addon.
+     */
+    public static boolean hasRecipes(ICropCard crop) {
+        return !NO_RECIPE_CROPS.contains(crop);
     }
 
     /**

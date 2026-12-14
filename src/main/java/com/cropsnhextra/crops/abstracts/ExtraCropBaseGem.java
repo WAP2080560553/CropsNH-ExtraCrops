@@ -29,13 +29,23 @@ public abstract class ExtraCropBaseGem extends ExtraCropCard {
     protected final Materials material;
 
     protected ExtraCropBaseGem(String id, Materials material, SubSoilRequirement subSoil, Color color1, Color color2) {
+        this(id, material, subSoil, color1, color2, true);
+    }
+
+    /**
+     * @param defaultDrops when false, the usual dust/gem drops are left out and the subclass adds its own drops.
+     */
+    protected ExtraCropBaseGem(String id, Materials material, SubSoilRequirement subSoil, Color color1, Color color2,
+        boolean defaultDrops) {
         super(id, color1, color2);
         this.material = material;
 
-        // CropsNH reads drop chances in ten-thousandths, so 75_00 is 75 %.
-        boolean dust = ExtraCropUtils.addDrop(this, GTOreDictUnificator.get(OrePrefixes.dust, material, 1L), 75_00);
-        boolean gem = ExtraCropUtils.addDrop(this, GTOreDictUnificator.get(OrePrefixes.gem, material, 1L), 25_00);
-        warnIfNoDrops(id, dust || gem);
+        if (defaultDrops) {
+            // CropsNH reads drop chances in ten-thousandths, so 75_00 is 75 %.
+            boolean dust = ExtraCropUtils.addDrop(this, GTOreDictUnificator.get(OrePrefixes.dust, material, 1L), 75_00);
+            boolean gem = ExtraCropUtils.addDrop(this, GTOreDictUnificator.get(OrePrefixes.gem, material, 1L), 25_00);
+            warnIfNoDrops(id, dust || gem);
+        }
 
         this.addSubSoilRequirement(subSoil);
         ExtraCropUtils.addMaterialCatalysts(this, material);
@@ -49,7 +59,7 @@ public abstract class ExtraCropBaseGem extends ExtraCropCard {
      * a dust nor a gem variant would harvest nothing at all. That is a silent failure otherwise, because the crop still
      * registers and still grows; this makes it visible in the log instead.
      */
-    static void warnIfNoDrops(String id, boolean anyDropAdded) {
+    protected static void warnIfNoDrops(String id, boolean anyDropAdded) {
         if (!anyDropAdded) {
             LogHelper.warn(
                 "Crop " + ExtraReference.MOD_ID

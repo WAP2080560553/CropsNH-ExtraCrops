@@ -30,7 +30,6 @@ public final class ExtraSubSoils {
     public static final SubSoilRequirement jade = SubSoilRequirement.get("jade");
     public static final SubSoilRequirement amber = SubSoilRequirement.get("amber");
     public static final SubSoilRequirement blueTopaz = SubSoilRequirement.get("blueTopaz");
-    public static final SubSoilRequirement grossular = SubSoilRequirement.get("grossular");
 
     // industrial minerals
     public static final SubSoilRequirement borax = SubSoilRequirement.get("borax");
@@ -61,7 +60,6 @@ public final class ExtraSubSoils {
         jade.addBlockAndOreDict("Jade").addMaterial(Materials.Jade);
         amber.addBlockAndOreDict("Amber").addMaterial(Materials.Amber);
         blueTopaz.addBlockAndOreDict("BlueTopaz").addMaterial(Materials.BlueTopaz);
-        grossular.addBlockAndOreDict("Grossular").addMaterial(Materials.Grossular, Materials.GarnetRed, Materials.GarnetYellow);
 
         borax.addBlockAndOreDict("Borax").addMaterial(Materials.Borax);
         cryolite.addBlockAndOreDict("Cryolite").addMaterial(Materials.Cryolite);

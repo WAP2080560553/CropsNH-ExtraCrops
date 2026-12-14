@@ -23,6 +23,8 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
+其中 **12 种作物（除钙铝榴石外的 6 种宝石和 6 种工业矿物）目前只是占位**：作物卡片照常注册，NEI 的作物页里能看到，但没有任何配方，也无法通过杂交或繁殖机获得种子，等以后需要时再加配方与作用。钙铝榴石的配方本轮重做：父母是铝矿莓与尸骨草，可以靠普通杂交（成瘾物池）得到，底土改为石头，成熟固定掉 2 个粉碎钙铝榴石矿。铬、镁和 13 种气体浆果的配方不变。
+
 ![作物贴图预览](docs/crop-textures-preview.png)
 
 每种作物四个生长阶段的贴图。15 种作物各自用了基础模组里不同的那张原图当底稿，所以田间一眼就能靠轮廓分辨，不用等长熟看花。
@@ -92,10 +94,10 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 怎么玩
 
-- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块。
-- **杂交**：15 种宝石/矿物/金属作物都进了对应的杂交池（宝石池、矿物池等），可以靠普通杂交碰出来。
-- **确定性变异**：每种作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。十三种气体浆果**只有**这条路。
-- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器都认这些新作物，NEI 里能查到完整配方。
+- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。
+- **杂交**：钙铝榴石进了成瘾物池（`ADDICTIVE`），铬、镁分别在矿物池和金属池里，可以靠普通杂交碰出来。其余 12 种宝石/工业矿物作物（紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、硼砂、冰晶石、锂辉石、锂云母、沸石、滑石）目前没有任何配方，也不进任何杂交池，玩家无法获得，只在 NEI 的作物页里显示。
+- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）。十三种气体浆果**只有**这条机器路线。
+- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（钙铝榴石、铬、镁和 13 种气体浆果），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。
 
 ### 版本号
 
@@ -123,6 +125,8 @@ This addon adds 28 more:
 | Gas berries | Oxygen, Hydrogen, Chlorine, Natural Gas, Benzene, Nitrogen, Helium, Argon, Radon, Neon, Krypton, Xenon, Oganesson | 13 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
+
+Twelve of these **are placeholders for now**: the 6 gems other than grossular and the 6 industrial minerals still register their crop cards and show up on NEI's crop pages, but they have no recipes and no way to obtain a seed (no mutation pool, no deterministic mutation) until recipes are added later. Grossular was reworked in this version: parents are the aluminium ore berry and the corpseplant, it crossbreeds normally through the addictive pool, it grows on stone, and it always drops two crushed grossular ore. Chrome, magnesium and the thirteen gas berries are unchanged.
 
 ![Crop texture preview](docs/crop-textures-preview.png)
 
@@ -193,10 +197,10 @@ Xenon and oganesson share one RGBA triple in BartWorks, so their berry hues are 
 
 ### How it plays
 
-- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath.
-- **Crossbreeding** works through the shared mutation pools for the 15 gem, mineral and metal crops.
-- **Deterministic mutations** exist for every crop, so a player who knows the recipe can build it directly in the crop breeder. For the thirteen gas berries it is the only way in.
-- **All four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the new crops, with full NEI recipes.
+- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too.
+- **Crossbreeding**: grossular sits in the addictive pool (`ADDICTIVE`), chrome and magnesium in the mineral and metal pools, so those three can be crossbred in world. The other twelve gem and industrial-mineral crops (amethyst, topaz, opal, jade, amber, blue topaz, borax, cryolite, spodumene, lepidolite, zeolite, talc) have no recipes and join no pool right now: they are unobtainable and only appear on NEI's crop pages.
+- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant. For the thirteen gas berries the breeder is the only way in.
+- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (grossular, chrome, magnesium and the 13 gas berries), with full NEI recipes; the twelve placeholder crops never appear in machine recipes.
 
 ### Versioning
 
@@ -215,6 +219,6 @@ LGPL-3.0, matching CropsNH. This addon calls the base mod's public API only; no 
 
 Gradle itself needs Java 25; the mod compiles for Java 8 through the toolchain block in `build.gradle`.
 
-Textures are generated from the base mod's own sprites by two scripts (both need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, and `tools/make_berry_textures.py` for the thirteen gas berries. `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets.
+Textures are generated from the base mod's own sprites by two scripts (both need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, and `tools/make_berry_textures.py` for the thirteen gas berries. `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
 
 Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart the thirteen berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.

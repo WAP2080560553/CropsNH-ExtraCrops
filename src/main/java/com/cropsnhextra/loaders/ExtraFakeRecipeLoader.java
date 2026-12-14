@@ -53,9 +53,19 @@ public final class ExtraFakeRecipeLoader {
 
     private ExtraFakeRecipeLoader() {}
 
-    /** Every crop this addon registers, in registration order. */
+    /**
+     * Every crop this addon registers that still gets machine recipes, in registration order.
+     *
+     * <p>
+     * Crops in the no-recipe set are skipped here, which is what removes them from the seed generator, gene extractor
+     * and synthesizer pages. Their crop cards stay in {@code CropRegistry}, so they still appear in NEI's crop pages.
+     */
     private static List<ICropCard> ownCrops() {
-        return new ArrayList<ICropCard>(ExtraCrops.all());
+        List<ICropCard> crops = new ArrayList<>();
+        for (ICropCard crop : ExtraCrops.all()) {
+            if (ExtraCrops.hasRecipes(crop)) crops.add(crop);
+        }
+        return crops;
     }
 
     /**
@@ -169,6 +179,7 @@ public final class ExtraFakeRecipeLoader {
         for (ICropMutation mutation : MutationRegistry.instance.getDeterministicMutations()) {
             // base mod mutations already have their recipes; only ours need building here
             if (!isOwnCrop(mutation.getOutput())) continue;
+            if (!ExtraCrops.hasRecipes(mutation.getOutput())) continue;
             if (mutation.getOutput()
                 .hideFromNEI()) continue;
 

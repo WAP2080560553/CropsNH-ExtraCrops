@@ -1,11 +1,13 @@
 package com.cropsnhextra.loaders;
 
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.ADDICTIVE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.CRYSTALLINE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.METALLIC;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SHINY;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.STONE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.WHITE;
 
+import com.cropsnhextra.crops.ExtraCropCard;
 import com.cropsnhextra.crops.ExtraCrops;
 import com.gtnewhorizon.cropsnh.api.CropsNHCrops;
 import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
@@ -31,6 +33,11 @@ import com.gtnewhorizon.cropsnh.farming.registries.MutationRegistry;
  * player who knows the recipe can build it in a breeder. The parents are base mod crops except for blue topaz, which
  * takes this addon's own topaz as a parent; that is safe because {@link com.cropsnhextra.crops.ExtraCropLoader} registers
  * every crop before this class runs, so the parent is already in the registry.
+ *
+ * <p>
+ * Crops for which {@link ExtraCrops#hasRecipes(com.gtnewhorizon.cropsnh.api.ICropCard)} answers false are skipped by both
+ * the pool and the deterministic registration below, which is what makes them unobtainable while their crop cards stay
+ * registered and visible in NEI.
  */
 public final class ExtraMutationLoader {
 
@@ -44,68 +51,93 @@ public final class ExtraMutationLoader {
 
     private static void registerGemMutations() {
         // Amethyst: a Nether gem, so it descends from the Nether line rather than from the overworld gems.
-        MutationRegistry.instance.register(ExtraCrops.Amethyst, CRYSTALLINE, SHINY);
-        new CropMutation(ExtraCrops.Amethyst, CropsNHCrops.NetherStoneLily, CropsNHCrops.PurpleTulip).register();
+        registerPool(ExtraCrops.Amethyst, CRYSTALLINE, SHINY);
+        registerMutation(
+            new CropMutation(ExtraCrops.Amethyst, CropsNHCrops.NetherStoneLily, CropsNHCrops.PurpleTulip));
 
         // Topaz: a peer of Rubyne and Sapphirum, bred from the existing red gem line.
-        MutationRegistry.instance.register(ExtraCrops.Topaz, CRYSTALLINE, SHINY);
-        new CropMutation(ExtraCrops.Topaz, CropsNHCrops.Rubyne, CropsNHCrops.MarbleLily).register();
+        registerPool(ExtraCrops.Topaz, CRYSTALLINE, SHINY);
+        registerMutation(new CropMutation(ExtraCrops.Topaz, CropsNHCrops.Rubyne, CropsNHCrops.MarbleLily));
 
         // Opal: iridescent, so it sits behind the shiny gem chain and needs the End line.
-        MutationRegistry.instance.register(ExtraCrops.Opal, CRYSTALLINE, SHINY);
-        new CropMutation(ExtraCrops.Opal, CropsNHCrops.EndStoneLily, CropsNHCrops.Rubyne).register();
+        registerPool(ExtraCrops.Opal, CRYSTALLINE, SHINY);
+        registerMutation(new CropMutation(ExtraCrops.Opal, CropsNHCrops.EndStoneLily, CropsNHCrops.Rubyne));
 
         // Jade: a green gem from the End and Twilight Forest.
-        MutationRegistry.instance.register(ExtraCrops.Jade, CRYSTALLINE, SHINY);
-        new CropMutation(ExtraCrops.Jade, CropsNHCrops.Olivia, CropsNHCrops.EndStoneLily).register();
+        registerPool(ExtraCrops.Jade, CRYSTALLINE, SHINY);
+        registerMutation(new CropMutation(ExtraCrops.Jade, CropsNHCrops.Olivia, CropsNHCrops.EndStoneLily));
 
         // Amber: fossil resin, so it comes out of the tree line instead of the stone line.
-        MutationRegistry.instance.register(ExtraCrops.Amber, CRYSTALLINE, SHINY);
-        new CropMutation(ExtraCrops.Amber, CropsNHCrops.BonsaiOak, CropsNHCrops.StoneLily).register();
+        registerPool(ExtraCrops.Amber, CRYSTALLINE, SHINY);
+        registerMutation(new CropMutation(ExtraCrops.Amber, CropsNHCrops.BonsaiOak, CropsNHCrops.StoneLily));
 
         // Blue topaz: the irradiated topaz, so it needs both topaz and a Nether parent.
-        MutationRegistry.instance.register(ExtraCrops.BlueTopaz, CRYSTALLINE, SHINY);
-        new CropMutation(ExtraCrops.BlueTopaz, ExtraCrops.Topaz, CropsNHCrops.NetherStoneLily).register();
+        registerPool(ExtraCrops.BlueTopaz, CRYSTALLINE, SHINY);
+        registerMutation(
+            new CropMutation(ExtraCrops.BlueTopaz, ExtraCrops.Topaz, CropsNHCrops.NetherStoneLily));
 
-        // Grossular: the green garnet, bred from the base mod's garnet crop.
-        MutationRegistry.instance.register(ExtraCrops.Grossular, CRYSTALLINE, SHINY);
-        new CropMutation(ExtraCrops.Grossular, CropsNHCrops.Garnydinia, CropsNHCrops.MarbleLily).register();
+        // Grossular: the green garnet, bred from the aluminium ore berry and the corpseplant. It sits in the addictive
+        // pool, so in-world crossbreeding with the other addictive crops can also produce it, and it is deliberately not
+        // machine-only so both routes stay open.
+        registerPool(ExtraCrops.Grossular, ADDICTIVE);
+        registerMutation(
+            new CropMutation(ExtraCrops.Grossular, CropsNHCrops.AluminiumOreBerry, CropsNHCrops.Corpseplant));
     }
 
     private static void registerMineralMutations() {
         // Borax: an evaporite, so it comes from the sand line.
-        MutationRegistry.instance.register(ExtraCrops.Borax, STONE, WHITE);
-        new CropMutation(ExtraCrops.Borax, CropsNHCrops.SandLily, CropsNHCrops.SaltyRoot).register();
+        registerPool(ExtraCrops.Borax, STONE, WHITE);
+        registerMutation(new CropMutation(ExtraCrops.Borax, CropsNHCrops.SandLily, CropsNHCrops.SaltyRoot));
 
         // Cryolite: the aluminium flux, so it descends from the bauxite crop.
-        MutationRegistry.instance.register(ExtraCrops.Cryolite, STONE, WHITE);
-        new CropMutation(ExtraCrops.Cryolite, CropsNHCrops.Bauxia, CropsNHCrops.MarbleLily).register();
+        registerPool(ExtraCrops.Cryolite, STONE, WHITE);
+        registerMutation(new CropMutation(ExtraCrops.Cryolite, CropsNHCrops.Bauxia, CropsNHCrops.MarbleLily));
 
         // Spodumene: the lithium ore, bred from the existing metal lines.
-        MutationRegistry.instance.register(ExtraCrops.Spodumene, STONE, METALLIC);
-        new CropMutation(ExtraCrops.Spodumene, CropsNHCrops.Tine, CropsNHCrops.StoneLily).register();
+        registerPool(ExtraCrops.Spodumene, STONE, METALLIC);
+        registerMutation(new CropMutation(ExtraCrops.Spodumene, CropsNHCrops.Tine, CropsNHCrops.StoneLily));
 
         // Lepidolite: the lithium mica, so it descends from the mica crop instead.
-        MutationRegistry.instance.register(ExtraCrops.Lepidolite, STONE, METALLIC);
-        new CropMutation(ExtraCrops.Lepidolite, CropsNHCrops.Micadia, CropsNHCrops.StoneLily).register();
+        registerPool(ExtraCrops.Lepidolite, STONE, METALLIC);
+        registerMutation(new CropMutation(ExtraCrops.Lepidolite, CropsNHCrops.Micadia, CropsNHCrops.StoneLily));
 
         // Zeolite: a catalyst mineral, bred from the salt and clay lines.
-        MutationRegistry.instance.register(ExtraCrops.Zeolite, STONE, WHITE);
-        new CropMutation(ExtraCrops.Zeolite, CropsNHCrops.ClayLily, CropsNHCrops.SaltyRoot).register();
+        registerPool(ExtraCrops.Zeolite, STONE, WHITE);
+        registerMutation(new CropMutation(ExtraCrops.Zeolite, CropsNHCrops.ClayLily, CropsNHCrops.SaltyRoot));
 
         // Talc: a soft mineral, so it comes out of the clay line. The base mod already spends
         // ClayLily + StoneLily on AndesiteLily, and a parent pair can only name one output, so the
         // second parent is the sand line instead of stone.
-        MutationRegistry.instance.register(ExtraCrops.Talc, STONE, WHITE);
-        new CropMutation(ExtraCrops.Talc, CropsNHCrops.ClayLily, CropsNHCrops.SandLily).register();
+        registerPool(ExtraCrops.Talc, STONE, WHITE);
+        registerMutation(new CropMutation(ExtraCrops.Talc, CropsNHCrops.ClayLily, CropsNHCrops.SandLily));
 
         // Chrome: a stainless steel input, so it needs the iron and the redstone lines together.
-        MutationRegistry.instance.register(ExtraCrops.Chrome, STONE, METALLIC);
-        new CropMutation(ExtraCrops.Chrome, CropsNHCrops.Ferrofern, CropsNHCrops.RedStraw).register();
+        registerPool(ExtraCrops.Chrome, STONE, METALLIC);
+        registerMutation(new CropMutation(ExtraCrops.Chrome, CropsNHCrops.Ferrofern, CropsNHCrops.RedStraw));
 
         // Magnesium: an aluminium chain input, bred from bauxite and the salt line.
-        MutationRegistry.instance.register(ExtraCrops.Magnesium, STONE, METALLIC);
-        new CropMutation(ExtraCrops.Magnesium, CropsNHCrops.Bauxia, CropsNHCrops.SaltyRoot).register();
+        registerPool(ExtraCrops.Magnesium, STONE, METALLIC);
+        registerMutation(new CropMutation(ExtraCrops.Magnesium, CropsNHCrops.Bauxia, CropsNHCrops.SaltyRoot));
+    }
+
+    /**
+     * Puts a crop into one or more mutation pools, unless it has no recipes.
+     *
+     * <p>
+     * A pool membership is another way to obtain a seed, so a crop whose recipes are disabled must not be registered to
+     * a pool either.
+     */
+    private static void registerPool(ExtraCropCard crop, String... poolIds) {
+        if (!ExtraCrops.hasRecipes(crop)) return;
+        MutationRegistry.instance.register(crop, poolIds);
+    }
+
+    /**
+     * Registers a deterministic mutation, unless its output has no recipes.
+     */
+    private static void registerMutation(CropMutation mutation) {
+        if (!ExtraCrops.hasRecipes(mutation.getOutput())) return;
+        mutation.register();
     }
 
     /**
@@ -147,41 +179,43 @@ public final class ExtraMutationLoader {
      */
     private static void registerGasBerryMutations() {
         // The original three: oil plus the agent that separates the gas out.
-        new CropMutation(ExtraCrops.OxygenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Waterlily).machineOnly()
-            .register();
-        new CropMutation(ExtraCrops.HydrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowheat).machineOnly()
-            .register();
-        new CropMutation(ExtraCrops.ChlorineBerry, CropsNHCrops.OilBerry, CropsNHCrops.SaltyRoot).machineOnly()
-            .register();
+        registerMutation(
+            new CropMutation(ExtraCrops.OxygenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Waterlily).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.HydrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowheat).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.ChlorineBerry, CropsNHCrops.OilBerry, CropsNHCrops.SaltyRoot).machineOnly());
 
         // The fuel gases, out of the tree line.
-        new CropMutation(ExtraCrops.NaturalGasBerry, CropsNHCrops.OilBerry, CropsNHCrops.BonsaiSpruce).machineOnly()
-            .register();
-        new CropMutation(ExtraCrops.BenzeneBerry, CropsNHCrops.OilBerry, CropsNHCrops.BonsaiOak).machineOnly()
-            .register();
+        registerMutation(
+            new CropMutation(ExtraCrops.NaturalGasBerry, CropsNHCrops.OilBerry, CropsNHCrops.BonsaiSpruce)
+                .machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.BenzeneBerry, CropsNHCrops.OilBerry, CropsNHCrops.BonsaiOak).machineOnly());
 
         // Air separation.
-        new CropMutation(ExtraCrops.NitrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Moss).machineOnly()
-            .register();
-        new CropMutation(ExtraCrops.ArgonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowflower).machineOnly()
-            .register();
+        registerMutation(
+            new CropMutation(ExtraCrops.NitrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Moss).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.ArgonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowflower).machineOnly());
 
         // The off-world gases.
-        new CropMutation(ExtraCrops.HeliumBerry, CropsNHCrops.OilBerry, CropsNHCrops.StarWart).machineOnly()
-            .register();
-        new CropMutation(ExtraCrops.KryptonBerry, CropsNHCrops.OilBerry, CropsNHCrops.SpaceFlower).machineOnly()
-            .register();
+        registerMutation(
+            new CropMutation(ExtraCrops.HeliumBerry, CropsNHCrops.OilBerry, CropsNHCrops.StarWart).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.KryptonBerry, CropsNHCrops.OilBerry, CropsNHCrops.SpaceFlower).machineOnly());
 
         // The ionising end of the chemistry.
-        new CropMutation(ExtraCrops.RadonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowshroom).machineOnly()
-            .register();
-        new CropMutation(ExtraCrops.NeonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Cinderpearl).machineOnly()
-            .register();
-        new CropMutation(ExtraCrops.XenonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Shimmerleaf).machineOnly()
-            .register();
+        registerMutation(
+            new CropMutation(ExtraCrops.RadonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowshroom).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.NeonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Cinderpearl).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.XenonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Shimmerleaf).machineOnly());
 
         // The synthetic one.
-        new CropMutation(ExtraCrops.OganessonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Transformium).machineOnly()
-            .register();
+        registerMutation(
+            new CropMutation(ExtraCrops.OganessonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Transformium)
+                .machineOnly());
     }
 }
