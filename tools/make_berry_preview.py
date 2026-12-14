@@ -41,6 +41,8 @@ BERRIES = [
     "kryptonBerry",
     "xenonBerry",
     "oganessonBerry",
+    "lightFuelBerry",
+    "heavyFuelBerry",
 ]
 
 STAGES = (1, 2, 3, 4)

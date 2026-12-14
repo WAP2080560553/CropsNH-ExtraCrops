@@ -14,7 +14,7 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 
 /**
- * GregTech recipes for the gas berries.
+ * GregTech recipes for the gas berries and the two fuel berries.
  *
  * <p>
  * The model is CropsNH's own oil berry, whose only processing recipe is a single fluid extraction line: one berry in,
@@ -36,6 +36,10 @@ import gregtech.api.enums.TierEU;
  * with, so the berry is allowed to be the fastest way. Four seconds.</li>
  * <li>Natural gas and benzene are the two fuel gases. Natural gas is drilled or distilled; benzene is a tower product
  * several steps into the oil chain, so it costs more than the raw fuel. Five and eight seconds.</li>
+ * <li>Heavy and light fuel are the two refinery cuts, and they are liquids, not gases. Heavy fuel is the bottom cut and
+ * the cheapest useful fuel in the pack, but it still has to be desulfurated, so it lands just above natural gas. Light
+ * fuel is the higher-grade cut with far more downstream uses, so it costs the most of the four fuels. Seven and ten
+ * seconds.</li>
  * <li>Argon, helium and radon are air-separation and nuclear by-products: each needs a plant the player would not build
  * for a single gas. Ten, twelve and sixteen seconds.</li>
  * <li>Neon, krypton and xenon are the same air separation one tier further in, and oganesson is the superheavy
@@ -92,5 +96,11 @@ public final class ExtraGTRecipeLoader {
         extraction(ExtraMaterialLeafVariants.kryptonBerry, ExtraGasFluids.of(WerkstoffLoader.Krypton, 1000), 20);
         extraction(ExtraMaterialLeafVariants.xenonBerry, ExtraGasFluids.of(WerkstoffLoader.Xenon, 1000), 22);
         extraction(ExtraMaterialLeafVariants.oganessonBerry, ExtraGasFluids.of(WerkstoffLoader.Oganesson, 1000), 30);
+
+        // The two refinery fuels. They are liquids rather than gases, but they come out of the same tower as the fuel
+        // gases above and are handled identically: ExtraGasFluids falls back to getFluid when a material has no gas,
+        // which is what makes this work without a second code path.
+        extraction(ExtraMaterialLeafVariants.lightFuelBerry, ExtraGasFluids.of(Materials.LightFuel, 1000), 10);
+        extraction(ExtraMaterialLeafVariants.heavyFuelBerry, ExtraGasFluids.of(Materials.HeavyFuel, 1000), 7);
     }
 }

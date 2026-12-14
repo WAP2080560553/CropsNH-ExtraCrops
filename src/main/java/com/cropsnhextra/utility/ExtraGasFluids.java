@@ -7,14 +7,14 @@ import bartworks.system.material.WerkstoffLoader;
 import gregtech.api.enums.Materials;
 
 /**
- * Resolves the {@link FluidStack} a gas berry yields.
+ * Resolves the {@link FluidStack} a berry yields.
  *
  * <p>
- * Nine of the thirteen gases this addon grows are ordinary GregTech materials, so {@code Materials.getGas(amount)} is
- * enough. Neon, krypton, xenon and oganesson are not: GregTech never defines them as {@code Materials} constants, they
- * live in BartWorks' {@code WerkstoffLoader} instead. {@code Werkstoff.getFluidOrGas} reads the fluid out of
- * {@code WerkstoffLoader.fluids}, which the same mod fills during its own pre-init, so by {@code postInit} (when this
- * addon's recipes are built) every entry is present.
+ * Eleven of the fifteen products this addon grows are ordinary GregTech materials, so {@code Materials.getGas(amount)}
+ * or {@code getFluid(amount)} is enough. Neon, krypton, xenon and oganesson are not: GregTech never defines them as
+ * {@code Materials} constants, they live in BartWorks' {@code WerkstoffLoader} instead. {@code Werkstoff.getFluidOrGas}
+ * reads the fluid out of {@code WerkstoffLoader.fluids}, which the same mod fills during its own pre-init, so by
+ * {@code postInit} (when this addon's recipes are built) every entry is present.
  *
  * <p>
  * The two paths are kept apart on purpose rather than folded into one "give me a gas by name" helper, because the
@@ -30,10 +30,11 @@ public final class ExtraGasFluids {
      * The fluid a material is stored as, whichever state GregTech registered it in.
      *
      * <p>
-     * Most of the berries' gases are real gases and {@code getGas} finds them, but benzene is not one of them: GregTech
-     * builds it with {@code addFluid()} rather than {@code addGas()}, so it has no {@code mGas} at all and
-     * {@code getGas} returns null. Falling back to {@code getFluid} keeps benzene working without special-casing it at
-     * the call site, and the fallback cannot mask a real mistake, because a material with neither state still throws.
+     * Most of the berries' products are real gases and {@code getGas} finds them, but benzene is not one of them, and
+     * neither are the two refinery fuels: GregTech builds those with {@code addFluid()} rather than {@code addGas()}, so
+     * they have no {@code mGas} at all and {@code getGas} returns null. Falling back to {@code getFluid} keeps them
+     * working without special-casing them at the call site, and the fallback cannot mask a real mistake, because a
+     * material with neither state still throws.
      *
      * @throws IllegalStateException if the material has neither a gas nor a liquid, which means the recipe would be
      *                               empty.

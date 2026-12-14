@@ -10,7 +10,7 @@ import com.gtnewhorizon.cropsnh.farming.materialleaf.MaterialLeafVariant;
 import gregtech.api.enums.VoltageIndex;
 
 /**
- * Shared implementation for the berry crops that yield a GregTech gas.
+ * Shared implementation for the berry crops that yield a GregTech gas or refinery fuel.
  *
  * <p>
  * CropsNH's own {@code CropOilBerry} is the model: a tier 8 crop that only grows on the oil soil list, matures in 1200

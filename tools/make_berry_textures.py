@@ -1,4 +1,4 @@
-"""Generates the textures for the gas berry crops this addon adds.
+"""Generates the textures for the gas berry and fuel berry crops this addon adds.
 
 The berries are meant to sit next to the base mod's own oilBerry: same plant, same fruit, only the
 juice inside differs. So every berry copies oilBerry pixel for pixel and re-colours only the fruit,
@@ -128,6 +128,15 @@ GASES = {
     "kryptonBerry":   ( 92.0, 0.62, 0.32, 0.74),
     "xenonBerry":     (238.0, 0.65, 0.16, 0.44),
     "oganessonBerry": (270.0, 0.30, 0.38, 0.74),
+
+    # --- the two refinery fuels ---
+    # These are liquids, not gases, and they are the pair most at risk of being confused with something
+    # already in the set: fuel is a warm brown-amber and so are natural gas (pale cream), helium (yellow)
+    # and the donor's own stem. Light fuel is therefore pushed to a saturated golden amber that none of
+    # those reach, and heavy fuel to a dark red-brown that sits between benzene's near-black and light
+    # fuel's amber in hue but well below either in lightness.
+    "lightFuelBerry": (34.0, 0.85, 0.30, 0.78),
+    "heavyFuelBerry": (12.0, 0.60, 0.18, 0.44),
 }
 
 

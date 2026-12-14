@@ -45,6 +45,8 @@ cropsnhextra_crops.neonBerry=氖气浆果
 cropsnhextra_crops.kryptonBerry=氪气浆果
 cropsnhextra_crops.xenonBerry=氙气浆果
 cropsnhextra_crops.oganessonBerry=奥加涅松浆果
+cropsnhextra_crops.lightFuelBerry=轻燃油浆果
+cropsnhextra_crops.heavyFuelBerry=重燃油浆果
 
 # 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
 # 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
@@ -63,6 +65,8 @@ item.cropsnh:materialLeaf.neonBerry.name=氖气浆果
 item.cropsnh:materialLeaf.kryptonBerry.name=氪气浆果
 item.cropsnh:materialLeaf.xenonBerry.name=氙气浆果
 item.cropsnh:materialLeaf.oganessonBerry.name=奥加涅松浆果
+item.cropsnh:materialLeaf.lightFuelBerry.name=轻燃油浆果
+item.cropsnh:materialLeaf.heavyFuelBerry.name=重燃油浆果
 
 cropsnh_tooltip.leaf.oxygen=氧气来源
 cropsnh_tooltip.leaf.hydrogen=氢气来源
@@ -78,6 +82,8 @@ cropsnh_tooltip.leaf.neon=氖气来源
 cropsnh_tooltip.leaf.krypton=氪气来源
 cropsnh_tooltip.leaf.xenon=氙气来源
 cropsnh_tooltip.leaf.oganesson=奥加涅松来源
+cropsnh_tooltip.leaf.lightFuel=轻燃油来源
+cropsnh_tooltip.leaf.heavyFuel=重燃油来源
 
 # --------------------------------------------------------------------------- #
 # 底土需求

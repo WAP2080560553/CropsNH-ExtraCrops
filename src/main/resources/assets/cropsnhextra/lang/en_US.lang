@@ -48,6 +48,8 @@ cropsnhextra_crops.neonBerry=Neon Berry
 cropsnhextra_crops.kryptonBerry=Krypton Berry
 cropsnhextra_crops.xenonBerry=Xenon Berry
 cropsnhextra_crops.oganessonBerry=Oganesson Berry
+cropsnhextra_crops.lightFuelBerry=Light Fuel Berry
+cropsnhextra_crops.heavyFuelBerry=Heavy Fuel Berry
 
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
@@ -65,6 +67,8 @@ item.cropsnh:materialLeaf.neonBerry.name=Neon Berry
 item.cropsnh:materialLeaf.kryptonBerry.name=Krypton Berry
 item.cropsnh:materialLeaf.xenonBerry.name=Xenon Berry
 item.cropsnh:materialLeaf.oganessonBerry.name=Oganesson Berry
+item.cropsnh:materialLeaf.lightFuelBerry.name=Light Fuel Berry
+item.cropsnh:materialLeaf.heavyFuelBerry.name=Heavy Fuel Berry
 
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
@@ -79,6 +83,8 @@ cropsnh_tooltip.leaf.neon=A source of neon
 cropsnh_tooltip.leaf.krypton=A source of krypton
 cropsnh_tooltip.leaf.xenon=A source of xenon
 cropsnh_tooltip.leaf.oganesson=A source of oganesson
+cropsnh_tooltip.leaf.lightFuel=A source of light fuel
+cropsnh_tooltip.leaf.heavyFuel=A source of heavy fuel
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon

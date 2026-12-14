@@ -141,7 +141,7 @@ public final class ExtraMutationLoader {
     }
 
     /**
-     * The thirteen gas berries.
+     * The thirteen gas berries and the two refinery fuel berries.
      *
      * <p>
      * These are handled differently from the fifteen mineral crops above on purpose, because CropsNH's own oil berry
@@ -176,6 +176,10 @@ public final class ExtraMutationLoader {
      * <p>
      * Every pair here is new. The base mod's own mutations never pair the oil berry with anything, so no recipe
      * competes for the same parents, and the {@code MutationRegistry} would reject a duplicate outright.
+     *
+     * <p>
+     * The two fuel berries are the exception to the two-parent shape described above: they name three parents, see
+     * the comment at the end of the method.
      */
     private static void registerGasBerryMutations() {
         // The original three: oil plus the agent that separates the gas out.
@@ -217,5 +221,28 @@ public final class ExtraMutationLoader {
         registerMutation(
             new CropMutation(ExtraCrops.OganessonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Transformium)
                 .machineOnly());
+
+        // The two refinery fuels. These are the only three-parent mutations this addon declares: the fuels are the
+        // one place the chain has to show both a source and a separator, and the base mod has no single crop that
+        // stands for "oil plus hydrogen plus the thing that removes the sulfur", which is what the distillation
+        // cut actually is. So the recipe names all three stages: the oil berry, the hydrogen berry for the
+        // hydrogenation step, and a plant that carries the chemistry that makes the cut sour - thiosulfine for the
+        // light cut, creeperweed for the heavy one.
+        //
+        // Three parents need no extra machinery: MutationRegistry sorts and de-duplicates the parents into a lookup
+        // key, and the breeder's smallest tier already has three input slots, so a three-parent mutation still fits
+        // the machine a player builds first.
+        registerMutation(
+            new CropMutation(
+                ExtraCrops.LightFuelBerry,
+                CropsNHCrops.OilBerry,
+                ExtraCrops.HydrogenBerry,
+                CropsNHCrops.Thiosulfine).machineOnly());
+        registerMutation(
+            new CropMutation(
+                ExtraCrops.HeavyFuelBerry,
+                CropsNHCrops.OilBerry,
+                ExtraCrops.HydrogenBerry,
+                CropsNHCrops.Creeperweed).machineOnly());
     }
 }

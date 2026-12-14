@@ -43,6 +43,12 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant kryptonBerry    = new ExtraMaterialLeafVariant(FIRST_ID + 10, "kryptonBerry",    "krypton");
     public static final ExtraMaterialLeafVariant xenonBerry      = new ExtraMaterialLeafVariant(FIRST_ID + 11, "xenonBerry",      "xenon");
     public static final ExtraMaterialLeafVariant oganessonBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 12, "oganessonBerry",  "oganesson");
+
+    // The two refinery fuels were added after the gases. They are appended here rather than grouped with the other
+    // fuel gases above because the meta id order is frozen: inserting them next to natural gas and benzene would
+    // renumber every berry after them and turn existing players' stored berries into the wrong item.
+    public static final ExtraMaterialLeafVariant lightFuelBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 13, "lightFuelBerry",  "lightFuel");
+    public static final ExtraMaterialLeafVariant heavyFuelBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 14, "heavyFuelBerry",  "heavyFuel");
     // spotless:on
 
     /**
@@ -68,5 +74,8 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(kryptonBerry);
         ItemMaterialLeaf.registerVariant(xenonBerry);
         ItemMaterialLeaf.registerVariant(oganessonBerry);
+
+        ItemMaterialLeaf.registerVariant(lightFuelBerry);
+        ItemMaterialLeaf.registerVariant(heavyFuelBerry);
     }
 }

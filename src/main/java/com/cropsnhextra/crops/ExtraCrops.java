@@ -10,9 +10,11 @@ import java.util.Set;
 import com.cropsnhextra.crops.berries.CropArgonBerry;
 import com.cropsnhextra.crops.berries.CropBenzeneBerry;
 import com.cropsnhextra.crops.berries.CropChlorineBerry;
+import com.cropsnhextra.crops.berries.CropHeavyFuelBerry;
 import com.cropsnhextra.crops.berries.CropHeliumBerry;
 import com.cropsnhextra.crops.berries.CropHydrogenBerry;
 import com.cropsnhextra.crops.berries.CropKryptonBerry;
+import com.cropsnhextra.crops.berries.CropLightFuelBerry;
 import com.cropsnhextra.crops.berries.CropNaturalGasBerry;
 import com.cropsnhextra.crops.berries.CropNeonBerry;
 import com.cropsnhextra.crops.berries.CropNitrogenBerry;
@@ -105,6 +107,10 @@ public final class ExtraCrops {
     public static ExtraCropCard XenonBerry;
     public static ExtraCropCard OganessonBerry;
 
+    // the two refinery fuels, which are berries of a liquid rather than of a gas
+    public static ExtraCropCard LightFuelBerry;
+    public static ExtraCropCard HeavyFuelBerry;
+
     /**
      * Instantiates every crop above.
      *
@@ -144,6 +150,9 @@ public final class ExtraCrops {
         KryptonBerry = new CropKryptonBerry();
         XenonBerry = new CropXenonBerry();
         OganessonBerry = new CropOganessonBerry();
+
+        LightFuelBerry = new CropLightFuelBerry();
+        HeavyFuelBerry = new CropHeavyFuelBerry();
 
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
@@ -215,6 +224,9 @@ public final class ExtraCrops {
         crops.add(KryptonBerry);
         crops.add(XenonBerry);
         crops.add(OganessonBerry);
+
+        crops.add(LightFuelBerry);
+        crops.add(HeavyFuelBerry);
         return crops;
     }
 }
