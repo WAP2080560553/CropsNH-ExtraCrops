@@ -160,6 +160,9 @@ GASES = {
     "tetranitromethaneBerry": (55.0, 0.90, 0.15, 0.50),
     # high cetane diesel is a bright orange, pushed away from light fuel's amber by its lightness.
     "highCetaneDieselBerry": ( 20.0, 0.80, 0.58, 0.83),
+    # combustion promoter is the generator additive; a vivid spring green sits clear of argon's
+    # muted green and hydric sulfide's pale mint in both hue and lightness.
+    "combustionPromoterBerry": (150.0, 0.85, 0.34, 0.68),
 }
 
 
@@ -321,4 +324,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

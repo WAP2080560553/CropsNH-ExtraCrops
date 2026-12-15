@@ -11,6 +11,7 @@ import com.cropsnhextra.crops.berries.CropArgonBerry;
 import com.cropsnhextra.crops.berries.CropAceticAcidBerry;
 import com.cropsnhextra.crops.berries.CropBenzeneBerry;
 import com.cropsnhextra.crops.berries.CropChlorineBerry;
+import com.cropsnhextra.crops.berries.CropCombustionPromoterBerry;
 import com.cropsnhextra.crops.berries.CropDieselBerry;
 import com.cropsnhextra.crops.berries.CropEthenoneBerry;
 import com.cropsnhextra.crops.berries.CropHeavyFuelBerry;
@@ -129,6 +130,9 @@ public final class ExtraCrops {
     public static ExtraCropCard TetranitromethaneBerry;
     public static ExtraCropCard HighCetaneDieselBerry;
 
+    // the generator additive brewed from the gas berries
+    public static ExtraCropCard CombustionPromoterBerry;
+
     /**
      * Instantiates every crop above.
      *
@@ -180,6 +184,7 @@ public final class ExtraCrops {
         EthenoneBerry = new CropEthenoneBerry();
         TetranitromethaneBerry = new CropTetranitromethaneBerry();
         HighCetaneDieselBerry = new CropHighCetaneDieselBerry();
+        CombustionPromoterBerry = new CropCombustionPromoterBerry();
 
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
@@ -263,6 +268,7 @@ public final class ExtraCrops {
         crops.add(EthenoneBerry);
         crops.add(TetranitromethaneBerry);
         crops.add(HighCetaneDieselBerry);
+        crops.add(CombustionPromoterBerry);
         return crops;
     }
 }

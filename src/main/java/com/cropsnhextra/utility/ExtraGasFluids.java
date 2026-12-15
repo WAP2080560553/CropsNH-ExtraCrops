@@ -1,5 +1,6 @@
 package com.cropsnhextra.utility;
 
+import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
 import bartworks.system.material.Werkstoff;
@@ -61,5 +62,24 @@ public final class ExtraGasFluids {
      */
     public static FluidStack of(Werkstoff werkstoff, int amount) {
         return werkstoff.getFluidOrGas(amount);
+    }
+
+    /**
+     * Fluid registered by a mod under a plain name rather than as a GregTech material.
+     *
+     * <p>
+     * GoodGenerator's combustion promoter is not a {@code Materials} constant nor a werkstoff; its fluid is only
+     * registered in the fluid registry. Looking it up by name is the only route, and a null result still fails loudly
+     * instead of producing an empty recipe.
+     *
+     * @throws IllegalStateException if no fluid is registered under that name.
+     */
+    public static FluidStack byName(String fluidName, int amount) {
+        FluidStack fluid = FluidRegistry.getFluidStack(fluidName, amount);
+        if (fluid != null) {
+            return fluid;
+        }
+        throw new IllegalStateException(
+            "Fluid " + fluidName + " is not registered; the recipe for its berry would be empty");
     }
 }

@@ -14,6 +14,7 @@ import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
 import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCatalystRequirement;
 import com.gtnewhorizon.cropsnh.farming.registries.MutationRegistry;
 
+import bartworks.system.material.WerkstoffLoader;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTOreDictUnificator;
@@ -290,5 +291,20 @@ public final class ExtraMutationLoader {
                 ExtraCrops.HighCetaneDieselBerry,
                 ExtraCrops.TetranitromethaneBerry,
                 ExtraCrops.DieselBerry).machineOnly());
+
+        // The combustion promoter. The pack brews it in the large chemical reactor from two dusts of a
+        // nitrate, liquid oxygen and nitrogen dioxide. The oxygen and nitrogen feeds reuse the two gas
+        // berries that already exist (so no new recipe is added for them), and the nitrate is supplied
+        // as a breeding catalyst exactly like the carbon dust of the acetic acid berry. Both nitrate
+        // dusts the large chemical reactor accepts are listed, as either one works in the pack's recipe.
+        registerMutation(
+            new CropMutation(
+                ExtraCrops.CombustionPromoterBerry,
+                ExtraCrops.OxygenBerry,
+                ExtraCrops.NitrogenBerry).machineOnly()
+                .addRequirement(
+                    new MachineBreedingCatalystRequirement()
+                        .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Saltpeter, 2))
+                        .addItem(WerkstoffLoader.SodiumNitrate.get(OrePrefixes.dust, 2))));
     }
 }

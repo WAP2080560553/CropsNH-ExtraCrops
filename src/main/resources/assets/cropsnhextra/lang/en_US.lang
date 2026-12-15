@@ -58,6 +58,7 @@ cropsnhextra_crops.sulfuricAcidBerry=Sulfuric Acid Berry
 cropsnhextra_crops.ethenoneBerry=Ethenone Berry
 cropsnhextra_crops.tetranitromethaneBerry=Tetranitromethane Berry
 cropsnhextra_crops.highCetaneDieselBerry=High Cetane Diesel Berry
+cropsnhextra_crops.combustionPromoterBerry=Combustion Promoter Berry
 
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
@@ -85,6 +86,7 @@ item.cropsnh:materialLeaf.sulfuricAcidBerry.name=Sulfuric Acid Berry
 item.cropsnh:materialLeaf.ethenoneBerry.name=Ethenone Berry
 item.cropsnh:materialLeaf.tetranitromethaneBerry.name=Tetranitromethane Berry
 item.cropsnh:materialLeaf.highCetaneDieselBerry.name=High Cetane Diesel Berry
+item.cropsnh:materialLeaf.combustionPromoterBerry.name=Combustion Promoter Berry
 
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
@@ -109,6 +111,7 @@ cropsnh_tooltip.leaf.sulfuricAcid=A source of sulfuric acid
 cropsnh_tooltip.leaf.ethenone=A source of ethenone
 cropsnh_tooltip.leaf.tetranitromethane=A source of tetranitromethane
 cropsnh_tooltip.leaf.nitroFuel=A source of high cetane diesel
+cropsnh_tooltip.leaf.combustionPromoter=A source of combustion promoter
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon

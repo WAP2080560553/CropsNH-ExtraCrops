@@ -60,6 +60,9 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant ethenoneBerry        = new ExtraMaterialLeafVariant(FIRST_ID + 20, "ethenoneBerry",        "ethenone");
     public static final ExtraMaterialLeafVariant tetranitromethaneBerry = new ExtraMaterialLeafVariant(FIRST_ID + 21, "tetranitromethaneBerry", "tetranitromethane");
     public static final ExtraMaterialLeafVariant highCetaneDieselBerry = new ExtraMaterialLeafVariant(FIRST_ID + 22, "highCetaneDieselBerry", "nitroFuel");
+
+    // The combustion promoter was appended after the chemical berries; its meta id continues at 58.
+    public static final ExtraMaterialLeafVariant combustionPromoterBerry = new ExtraMaterialLeafVariant(FIRST_ID + 23, "combustionPromoterBerry", "combustionPromoter");
     // spotless:on
 
     /**
@@ -97,5 +100,6 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(ethenoneBerry);
         ItemMaterialLeaf.registerVariant(tetranitromethaneBerry);
         ItemMaterialLeaf.registerVariant(highCetaneDieselBerry);
+        ItemMaterialLeaf.registerVariant(combustionPromoterBerry);
     }
 }

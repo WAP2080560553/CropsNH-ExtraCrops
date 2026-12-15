@@ -125,5 +125,12 @@ public final class ExtraGTRecipeLoader {
             ExtraMaterialLeafVariants.highCetaneDieselBerry,
             ExtraGasFluids.of(Materials.NitroFuel, 1000),
             35);
+
+        // The combustion promoter is the generator additive brewed in the large chemical reactor. Its
+        // fluid is not a GregTech material, so it is looked up by registry name.
+        extraction(
+            ExtraMaterialLeafVariants.combustionPromoterBerry,
+            ExtraGasFluids.byName("combustionpromotor", 1000),
+            22);
     }
 }
