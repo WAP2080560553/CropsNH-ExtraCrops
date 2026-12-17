@@ -126,6 +126,21 @@ CROPS = {
     "kevlar":          ("fertilia",       55.0, 0.65, 1.10, None),
     "infinityCatalyst":("zomplant",      200.0, 0.20, 1.20, None),
     "infinity":        ("godOfThunder",   50.0, 0.35, 1.35, None),
+
+    # 0.0.16 Thaumcraft wheat crops (donors are 4-stage crops not used as donors before)
+    "attunedWheat":      ("glowshroom",     192.0, 1.00, 1.05, None),
+    "eldritchWheat":     ("trollplant",     273.0, 1.00, 1.05, None),
+    "esotericWheat":     ("creeperweed",     23.0, 1.00, 1.05, None),
+    "mysteriousWheat":   ("purpleTulip",    270.0, 1.00, 1.05, None),
+    "arcaneWheat":       ("grape",          295.0, 1.00, 1.05, None),
+    "charmedWheat":      ("tea",            179.0, 1.00, 1.05, None),
+    "enchantedWheat":    ("moss",           124.0, 1.00, 1.05, 124.0),
+    "supernaturalWheat": ("pumpkin",         23.0, 1.00, 1.05, None),
+    "etherealWheat":     ("redstraw",         0.0, 1.00, 1.05, None),
+    "infernalWheat":     ("redMushroom",      0.0, 1.00, 1.05, None),
+    "visWheat":          ("oilBerry",       210.0, 1.00, 1.05, None),
+    "rejuvenatingWheat": ("spanishMoss",    188.0, 1.00, 1.05, None),
+    "empoweringWheat":   ("weed",           142.0, 1.00, 1.05, 142.0),
 }
 
 

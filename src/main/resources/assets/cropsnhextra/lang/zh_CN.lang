@@ -105,6 +105,21 @@ cropsnhextra_crops.kevlar=凯夫拉
 cropsnhextra_crops.infinityCatalyst=无尽催化剂
 cropsnhextra_crops.infinity=无尽
 
+# 0.0.16 神秘时代小麦作物
+cropsnhextra_crops.attunedWheat=调和小麦
+cropsnhextra_crops.eldritchWheat=诡异小麦
+cropsnhextra_crops.esotericWheat=秘法小麦
+cropsnhextra_crops.mysteriousWheat=神秘小麦
+cropsnhextra_crops.arcaneWheat=奥术小麦
+cropsnhextra_crops.charmedWheat=魅力小麦
+cropsnhextra_crops.enchantedWheat=附魔小麦
+cropsnhextra_crops.supernaturalWheat=超自然小麦
+cropsnhextra_crops.etherealWheat=空灵小麦
+cropsnhextra_crops.infernalWheat=炼狱小麦
+cropsnhextra_crops.visWheat=魔力小麦
+cropsnhextra_crops.rejuvenatingWheat=复兴小麦
+cropsnhextra_crops.empoweringWheat=充能小麦
+
 # 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
 # 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
 # 拼成，两处 MOD_ID 都写死在基础模组代码里。这里只是补上缺失的翻译。
@@ -304,3 +319,17 @@ cropsnh_growthReq.subSoil.naquadria=下方需要超能硅岩块才能生长
 cropsnh_growthReq.subSoil.neutronium=下方需要中子素块才能生长
 cropsnh_growthReq.subSoil.cosmicNeutronium=下方需要宇宙中子态素块才能生长
 cropsnh_growthReq.subSoil.infinityCatalyst=下方需要无尽催化剂块才能生长
+
+# 0.0.16 神秘时代灵气节点与月相需求
+cropsnhextra_growthReq.nodeRange=需要 %s 格内有神秘时代灵气节点
+cropsnhextra_growthReq.nodeRange.nei=%s 格内需要灵气节点
+cropsnhextra_breedingReq.nodeRange=必须在 %s 格内有神秘时代灵气节点的位置杂交
+cropsnhextra_breedingReq.moonPhase=只能在以下月相期间杂交：%s - %s
+cropsnhextra_moonPhase.full=满月
+cropsnhextra_moonPhase.waningGibbous=亏凸月
+cropsnhextra_moonPhase.waningHalf=下弦月
+cropsnhextra_moonPhase.waningCrescent=残月
+cropsnhextra_moonPhase.new=新月
+cropsnhextra_moonPhase.waxingCrescent=娥眉月
+cropsnhextra_moonPhase.waxingHalf=上弦月
+cropsnhextra_moonPhase.waxingGibbous=盈凸月

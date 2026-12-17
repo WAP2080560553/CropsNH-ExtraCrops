@@ -108,6 +108,21 @@ cropsnhextra_crops.kevlar=Kevlar
 cropsnhextra_crops.infinityCatalyst=Infinity Catalyst
 cropsnhextra_crops.infinity=Infinity
 
+# 0.0.16 Thaumcraft wheat crops
+cropsnhextra_crops.attunedWheat=Attuned Wheat
+cropsnhextra_crops.eldritchWheat=Eldritch Wheat
+cropsnhextra_crops.esotericWheat=Esoteric Wheat
+cropsnhextra_crops.mysteriousWheat=Mysterious Wheat
+cropsnhextra_crops.arcaneWheat=Arcane Wheat
+cropsnhextra_crops.charmedWheat=Charmed Wheat
+cropsnhextra_crops.enchantedWheat=Enchanted Wheat
+cropsnhextra_crops.supernaturalWheat=Supernatural Wheat
+cropsnhextra_crops.etherealWheat=Ethereal Wheat
+cropsnhextra_crops.infernalWheat=Infernal Wheat
+cropsnhextra_crops.visWheat=Vis Wheat
+cropsnhextra_crops.rejuvenatingWheat=Rejuvenating Wheat
+cropsnhextra_crops.empoweringWheat=Empowering Wheat
+
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
 # material type, with both MOD_IDs written in the base mod's code. These entries only fill in the missing translations.
@@ -307,3 +322,17 @@ cropsnh_growthReq.subSoil.naquadria=Needs a block of naquadria under it to grow
 cropsnh_growthReq.subSoil.neutronium=Needs a block of neutronium under it to grow
 cropsnh_growthReq.subSoil.cosmicNeutronium=Needs a block of cosmic neutronium under it to grow
 cropsnh_growthReq.subSoil.infinityCatalyst=Needs a block of infinity catalyst under it to grow
+
+# Thaumcraft aura node and moon phase requirements added by this addon (0.0.16)
+cropsnhextra_growthReq.nodeRange=Needs a Thaumcraft aura node within %s blocks
+cropsnhextra_growthReq.nodeRange.nei=Node within %s blocks
+cropsnhextra_breedingReq.nodeRange=Must be bred within %s blocks of a Thaumcraft aura node
+cropsnhextra_breedingReq.moonPhase=Can only be bred during: %s - %s
+cropsnhextra_moonPhase.full=Full Moon
+cropsnhextra_moonPhase.waningGibbous=Waning Gibbous
+cropsnhextra_moonPhase.waningHalf=Waning Half
+cropsnhextra_moonPhase.waningCrescent=Waning Crescent
+cropsnhextra_moonPhase.new=New Moon
+cropsnhextra_moonPhase.waxingCrescent=Waxing Crescent
+cropsnhextra_moonPhase.waxingHalf=Waxing Half
+cropsnhextra_moonPhase.waxingGibbous=Waxing Gibbous

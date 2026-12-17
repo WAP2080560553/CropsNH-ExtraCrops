@@ -18,6 +18,8 @@ import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.WHITE;
 
 import com.cropsnhextra.crops.ExtraCropCard;
 import com.cropsnhextra.crops.ExtraCrops;
+import com.cropsnhextra.farming.requirements.MoonPhaseBreedingRequirement;
+import com.cropsnhextra.farming.requirements.NodeRangeBreedingRequirement;
 import com.gtnewhorizon.cropsnh.api.CropsNHCrops;
 import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
 import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCatalystRequirement;
@@ -65,6 +67,7 @@ public final class ExtraMutationLoader {
         registerBeeMutations();
         registerVoltageMutations();
         registerEndgameMutations();
+        registerWheatMutations();
     }
 
     private static void registerGemMutations() {
@@ -508,5 +511,70 @@ public final class ExtraMutationLoader {
             new CropMutation(ExtraCrops.InfinityCatalyst, ExtraCrops.CosmicNeutronium, CropsNHCrops.Thiosulfine));
         registerMutation(
             new CropMutation(ExtraCrops.Infinity, ExtraCrops.InfinityCatalyst, CropsNHCrops.StarWart));
+    }
+
+    /**
+     * The Thaumcraft wheat crops (0.0.16): the twelve MagicBees species and the Empowering wheat.
+     *
+     * <p>
+     * Like the 0.0.14 and 0.0.15 solids these are deterministic-only; none of them joins a mutation pool. The parent
+     * pairs follow the MagicBees bee mutation tree, with the base mod's wheat standing in for the Cultivated bee:
+     * Attuned opens the line from wheat and mana bean; Eldritch comes from wheat and shimmerleaf; Esoteric and Charmed
+     * share the wheat + Eldritch pair exactly like the bees do; the rest branch from there. Vis can only be bred
+     * around the half moons (waxing half through waning half), and Arcane, Supernatural and Empowering get a second
+     * mutation entry limited to their favourite phase so breeding succeeds twice as often then, the same bonus the
+     * bees get. Rejuvenating additionally needs a node within 25 blocks.
+     */
+    private static void registerWheatMutations() {
+        // Attuned: the entry cross.
+        registerMutation(new CropMutation(ExtraCrops.AttunedWheat, CropsNHCrops.Wheat, CropsNHCrops.ManaBean));
+        // Eldritch: the second entry cross.
+        registerMutation(new CropMutation(ExtraCrops.EldritchWheat, CropsNHCrops.Wheat, CropsNHCrops.Shimmerleaf));
+        // Esoteric and Charmed share the same parents, as the two bee species do.
+        registerMutation(new CropMutation(ExtraCrops.EsotericWheat, CropsNHCrops.Wheat, ExtraCrops.EldritchWheat));
+        registerMutation(new CropMutation(ExtraCrops.CharmedWheat, CropsNHCrops.Wheat, ExtraCrops.EldritchWheat));
+        registerMutation(
+            new CropMutation(ExtraCrops.MysteriousWheat, ExtraCrops.EldritchWheat, ExtraCrops.EsotericWheat));
+
+        // Arcane: gets a moon-phase bonus during the waxing gibbous phase.
+        registerMutation(
+            new CropMutation(ExtraCrops.ArcaneWheat, ExtraCrops.EsotericWheat, ExtraCrops.MysteriousWheat));
+        registerMutation(
+            new CropMutation(ExtraCrops.ArcaneWheat, ExtraCrops.EsotericWheat, ExtraCrops.MysteriousWheat)
+                .addRequirement(new MoonPhaseBreedingRequirement(5, 7)));
+
+        registerMutation(
+            new CropMutation(ExtraCrops.EnchantedWheat, ExtraCrops.EldritchWheat, ExtraCrops.CharmedWheat));
+
+        // Supernatural: gets a moon-phase bonus during the waning phase.
+        registerMutation(
+            new CropMutation(ExtraCrops.SupernaturalWheat, ExtraCrops.CharmedWheat, ExtraCrops.EnchantedWheat));
+        registerMutation(
+            new CropMutation(ExtraCrops.SupernaturalWheat, ExtraCrops.CharmedWheat, ExtraCrops.EnchantedWheat)
+                .addRequirement(new MoonPhaseBreedingRequirement(1, 3)));
+
+        registerMutation(
+            new CropMutation(ExtraCrops.EtherealWheat, ExtraCrops.ArcaneWheat, ExtraCrops.SupernaturalWheat));
+
+        // Infernal: the nether hive species; cinderpearl and blaze reed stand in for the nether.
+        registerMutation(
+            new CropMutation(ExtraCrops.InfernalWheat, CropsNHCrops.Cinderpearl, CropsNHCrops.Blazereed));
+
+        // Vis: only breedable around the half moons.
+        registerMutation(
+            new CropMutation(ExtraCrops.VisWheat, ExtraCrops.EtherealWheat, ExtraCrops.InfernalWheat)
+                .addRequirement(new MoonPhaseBreedingRequirement(6, 2)));
+
+        // Rejuvenating: has to be bred within 25 blocks of a node.
+        registerMutation(
+            new CropMutation(ExtraCrops.RejuvenatingWheat, ExtraCrops.AttunedWheat, ExtraCrops.VisWheat)
+                .addRequirement(new NodeRangeBreedingRequirement(25)));
+
+        // Empowering: gets a moon-phase bonus during the full moon.
+        registerMutation(
+            new CropMutation(ExtraCrops.EmpoweringWheat, ExtraCrops.VisWheat, ExtraCrops.RejuvenatingWheat));
+        registerMutation(
+            new CropMutation(ExtraCrops.EmpoweringWheat, ExtraCrops.VisWheat, ExtraCrops.RejuvenatingWheat)
+                .addRequirement(new MoonPhaseBreedingRequirement(0, 0)));
     }
 }

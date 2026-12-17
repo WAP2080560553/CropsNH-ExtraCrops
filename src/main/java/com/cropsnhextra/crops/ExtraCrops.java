@@ -90,6 +90,19 @@ import com.cropsnhextra.crops.minerals.CropTrinium;
 import com.cropsnhextra.crops.minerals.CropUranium;
 import com.cropsnhextra.crops.minerals.CropVibrantAlloy;
 import com.cropsnhextra.crops.minerals.CropZeolite;
+import com.cropsnhextra.crops.wheat.CropArcaneWheat;
+import com.cropsnhextra.crops.wheat.CropAttunedWheat;
+import com.cropsnhextra.crops.wheat.CropCharmedWheat;
+import com.cropsnhextra.crops.wheat.CropEldritchWheat;
+import com.cropsnhextra.crops.wheat.CropEmpoweringWheat;
+import com.cropsnhextra.crops.wheat.CropEnchantedWheat;
+import com.cropsnhextra.crops.wheat.CropEsotericWheat;
+import com.cropsnhextra.crops.wheat.CropEtherealWheat;
+import com.cropsnhextra.crops.wheat.CropInfernalWheat;
+import com.cropsnhextra.crops.wheat.CropMysteriousWheat;
+import com.cropsnhextra.crops.wheat.CropRejuvenatingWheat;
+import com.cropsnhextra.crops.wheat.CropSupernaturalWheat;
+import com.cropsnhextra.crops.wheat.CropVisWheat;
 import com.gtnewhorizon.cropsnh.api.ICropCard;
 
 /**
@@ -228,6 +241,21 @@ public final class ExtraCrops {
     public static ExtraCropCard InfinityCatalyst;
     public static ExtraCropCard Infinity;
 
+    // the Thaumcraft wheat crops (0.0.16): the twelve MagicBees species and the Empowering wheat
+    public static ExtraCropCard AttunedWheat;
+    public static ExtraCropCard EldritchWheat;
+    public static ExtraCropCard EsotericWheat;
+    public static ExtraCropCard MysteriousWheat;
+    public static ExtraCropCard ArcaneWheat;
+    public static ExtraCropCard CharmedWheat;
+    public static ExtraCropCard EnchantedWheat;
+    public static ExtraCropCard SupernaturalWheat;
+    public static ExtraCropCard EtherealWheat;
+    public static ExtraCropCard InfernalWheat;
+    public static ExtraCropCard VisWheat;
+    public static ExtraCropCard RejuvenatingWheat;
+    public static ExtraCropCard EmpoweringWheat;
+
     /**
      * Instantiates every crop above.
      *
@@ -327,6 +355,20 @@ public final class ExtraCrops {
         Kevlar = new CropKevlar();
         InfinityCatalyst = new CropInfinityCatalyst();
         Infinity = new CropInfinity();
+
+        AttunedWheat = new CropAttunedWheat();
+        EldritchWheat = new CropEldritchWheat();
+        EsotericWheat = new CropEsotericWheat();
+        MysteriousWheat = new CropMysteriousWheat();
+        ArcaneWheat = new CropArcaneWheat();
+        CharmedWheat = new CropCharmedWheat();
+        EnchantedWheat = new CropEnchantedWheat();
+        SupernaturalWheat = new CropSupernaturalWheat();
+        EtherealWheat = new CropEtherealWheat();
+        InfernalWheat = new CropInfernalWheat();
+        VisWheat = new CropVisWheat();
+        RejuvenatingWheat = new CropRejuvenatingWheat();
+        EmpoweringWheat = new CropEmpoweringWheat();
 
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
@@ -458,6 +500,20 @@ public final class ExtraCrops {
         crops.add(Kevlar);
         crops.add(InfinityCatalyst);
         crops.add(Infinity);
+
+        crops.add(AttunedWheat);
+        crops.add(EldritchWheat);
+        crops.add(EsotericWheat);
+        crops.add(MysteriousWheat);
+        crops.add(ArcaneWheat);
+        crops.add(CharmedWheat);
+        crops.add(EnchantedWheat);
+        crops.add(SupernaturalWheat);
+        crops.add(EtherealWheat);
+        crops.add(InfernalWheat);
+        crops.add(VisWheat);
+        crops.add(RejuvenatingWheat);
+        crops.add(EmpoweringWheat);
         return crops;
     }
 }
