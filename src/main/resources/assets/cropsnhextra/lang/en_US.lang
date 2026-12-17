@@ -93,6 +93,21 @@ cropsnhextra_crops.bedrockium=Bedrockium
 cropsnhextra_crops.naquadah=Naquadah
 cropsnhextra_crops.quantium=Quantium
 
+# 0.0.15 LuV~UEV crops
+cropsnhextra_crops.rareEarth=Rare Earth
+cropsnhextra_crops.europium=Europium
+cropsnhextra_crops.trinium=Trinium
+cropsnhextra_crops.oriharukon=Oriharukon
+cropsnhextra_crops.dragonBloodBerry=Dragon Blood Berry
+cropsnhextra_crops.lutetium=Lutetium
+cropsnhextra_crops.americium=Americium
+cropsnhextra_crops.naquadria=Naquadria
+cropsnhextra_crops.neutronium=Neutronium
+cropsnhextra_crops.cosmicNeutronium=Cosmic Neutronium
+cropsnhextra_crops.kevlar=Kevlar
+cropsnhextra_crops.infinityCatalyst=Infinity Catalyst
+cropsnhextra_crops.infinity=Infinity
+
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
 # material type, with both MOD_IDs written in the base mod's code. These entries only fill in the missing translations.
@@ -122,6 +137,7 @@ item.cropsnh:materialLeaf.highCetaneDieselBerry.name=High Cetane Diesel Berry
 item.cropsnh:materialLeaf.combustionPromoterBerry.name=Combustion Promoter Berry
 item.cropsnh:materialLeaf.honeyBerry.name=Honey Berry
 item.cropsnh:materialLeaf.fluorineBerry.name=Fluorine Berry
+item.cropsnh:materialLeaf.dragonBloodBerry.name=Dragon Blood Berry
 
 item.cropsnh:materialLeaf.chromeLeaf.name=Chrome Leaf
 item.cropsnh:materialLeaf.magnesiumLeaf.name=Magnesium Leaf
@@ -157,6 +173,18 @@ item.cropsnh:materialLeaf.enderiumLeaf.name=Enderium Leaf
 item.cropsnh:materialLeaf.bedrockiumLeaf.name=Bedrockium Leaf
 item.cropsnh:materialLeaf.naquadahLeaf.name=Naquadah Leaf
 item.cropsnh:materialLeaf.quantiumLeaf.name=Quantium Leaf
+item.cropsnh:materialLeaf.rareEarthLeaf.name=Rare Earth Leaf
+item.cropsnh:materialLeaf.europiumLeaf.name=Europium Leaf
+item.cropsnh:materialLeaf.triniumLeaf.name=Trinium Leaf
+item.cropsnh:materialLeaf.oriharukonLeaf.name=Oriharukon Leaf
+item.cropsnh:materialLeaf.lutetiumLeaf.name=Lutetium Leaf
+item.cropsnh:materialLeaf.americiumLeaf.name=Americium Leaf
+item.cropsnh:materialLeaf.naquadriaLeaf.name=Naquadria Leaf
+item.cropsnh:materialLeaf.neutroniumLeaf.name=Neutronium Leaf
+item.cropsnh:materialLeaf.cosmicNeutroniumLeaf.name=Cosmic Neutronium Leaf
+item.cropsnh:materialLeaf.kevlarLeaf.name=Kevlar Leaf
+item.cropsnh:materialLeaf.infinityCatalystLeaf.name=Infinity Catalyst Leaf
+item.cropsnh:materialLeaf.infinityLeaf.name=Infinity Leaf
 
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
@@ -218,6 +246,19 @@ cropsnh_tooltip.leaf.enderium=A source of enderium
 cropsnh_tooltip.leaf.bedrockium=A source of bedrockium
 cropsnh_tooltip.leaf.naquadah=A source of naquadah
 cropsnh_tooltip.leaf.quantium=A source of quantium
+cropsnh_tooltip.leaf.dragonBlood=A source of dragon blood
+cropsnh_tooltip.leaf.rareEarth=A source of rare earth
+cropsnh_tooltip.leaf.europium=A source of europium
+cropsnh_tooltip.leaf.trinium=A source of trinium
+cropsnh_tooltip.leaf.oriharukon=A source of oriharukon
+cropsnh_tooltip.leaf.lutetium=A source of lutetium
+cropsnh_tooltip.leaf.americium=A source of americium
+cropsnh_tooltip.leaf.naquadria=A source of naquadria
+cropsnh_tooltip.leaf.neutronium=A source of neutronium
+cropsnh_tooltip.leaf.cosmicNeutronium=A source of cosmic neutronium
+cropsnh_tooltip.leaf.kevlar=A source of kevlar
+cropsnh_tooltip.leaf.infinityCatalyst=A source of infinity catalyst
+cropsnh_tooltip.leaf.infinity=A source of infinity
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon
@@ -257,3 +298,12 @@ cropsnh_growthReq.subSoil.enderium=Needs a block of enderium under it to grow
 cropsnh_growthReq.subSoil.bedrockium=Needs a block of bedrockium under it to grow
 cropsnh_growthReq.subSoil.naquadah=Needs a block of naquadah under it to grow
 cropsnh_growthReq.subSoil.quantium=Needs a block of quantium under it to grow
+cropsnh_growthReq.subSoil.europium=Needs a block of europium under it to grow
+cropsnh_growthReq.subSoil.trinium=Needs a block of trinium under it to grow
+cropsnh_growthReq.subSoil.oriharukon=Needs a block of oriharukon under it to grow
+cropsnh_growthReq.subSoil.lutetium=Needs a block of lutetium under it to grow
+cropsnh_growthReq.subSoil.americium=Needs a block of americium under it to grow
+cropsnh_growthReq.subSoil.naquadria=Needs a block of naquadria under it to grow
+cropsnh_growthReq.subSoil.neutronium=Needs a block of neutronium under it to grow
+cropsnh_growthReq.subSoil.cosmicNeutronium=Needs a block of cosmic neutronium under it to grow
+cropsnh_growthReq.subSoil.infinityCatalyst=Needs a block of infinity catalyst under it to grow

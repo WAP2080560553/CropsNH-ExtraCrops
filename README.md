@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 70 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），以及 0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子）。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 83 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），以及 0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽）。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@
 
 CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 70 种：
+这个附属模组补上 83 种：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
@@ -25,6 +25,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 助燃剂浆果 | 助燃剂 | 1 |
 | 蜜蜂主题（0.0.13） | 蜂蜜浆果；蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶；赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢；神秘碎片、世界盐、蕴魔液滴 | 15 |
 | 矿物/金属主题（0.0.14） | 氟气浆果；炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子 | 16 |
+| 矿物/金属主题（0.0.15） | 稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽 | 13 |
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
@@ -204,6 +205,28 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 氟气浆果是石油浆果的变种，流体提取机 HV、24 秒换 1000 mB 氟，种植条件照抄石油浆果（tier 8、1200 tick、石油底土）。14 种矿物/金属作物掉落 4 个对应材料叶子（离心机 LV、20 秒，1 叶 → 9 粉），兰波顿种在泥土/草方块上并掉落 2 个兰波顿水晶。新增 15 个叶子变体（meta 80–94：氟气浆果叶与 14 个材料叶，贴图沿用白钨叶轮廓、颜色为对应 GT 粉颜色）与 10 种新底土（钕、铀、钚、钍、铟、阳光合金、末影合金、基岩合金、硅岩、量子）；炽焱、凛冰、能量合金、振动合金没有方块形态，因此不要求底土，直接长在石头土上。生长周期：HV 8 级 1600 tick、EV 10 级 1800 tick、IV 12 级 2000 tick。
 
+### 矿物与金属主题作物（0.0.15）
+
+按矿物与金属冶炼的电压（LuV~UEV）新增 13 种作物：1 种浆果（龙血浆果）和 12 种矿物作物。全部走确定性机器繁殖，不进杂交池。
+
+| 作物 | 类型 | 产物 | 繁殖电压 | 父母本 | 基础收获 |
+|---|---|---|---|---|---|
+| 稀土 | 矿物 | 稀土叶 → 离心 9 粉 | LuV | 钕 + 硫代磺酸浆果（Thiosulfine） | 4 叶 |
+| 铕 | 矿物 | 铕叶 → 离心 9 粉 | LuV | 稀土 + 星疮 | 4 叶 |
+| 三元金属 | 矿物 | 三元金属叶 → 离心 9 粉 | LuV | 稀土 + 铟 | 4 叶 |
+| 山铜 | 矿物 | 山铜叶 → 离心 9 粉 | LuV | 三元金属 + 振动合金 | 4 叶 |
+| 龙血浆果 | 浆果 | 1000 mB 龙血（`potion.dragonblood`） | UEV | 硫代磺酸浆果 + 微光叶 | 2 个 |
+| 镥 | 矿物 | 镥叶 → 离心 9 粉 | ZPM | 稀土 + 烬珍珠 | 4 叶 |
+| 镅 | 矿物 | 镅叶 → 离心 9 粉 | ZPM | 镥 + 硫代磺酸浆果 | 4 叶 |
+| 超能硅岩 | 矿物 | 超能硅岩叶 → 离心 9 粉 | ZPM | 硅岩 + 星疮 | 4 叶 |
+| 中子素 | 矿物 | 中子素叶 → 离心 9 粉 | UV | 铕 + 烬珍珠 | 4 叶 |
+| 宇宙中子态素 | 矿物 | 宇宙中子态素叶 → 离心 9 粉 | UV | 中子素 + 星疮 | 4 叶 |
+| 凯夫拉 | 矿物 | 凯夫拉叶 → 离心 9 粉 | UV | 中子素 + 微光叶 | 4 叶 |
+| 无尽催化剂 | 矿物 | 无尽催化剂叶 → 离心 9 粉 | UEV | 宇宙中子态素 + 硫代磺酸浆果 | 4 叶 |
+| 无尽 | 矿物 | 无尽叶 → 离心 9 粉 | UEV | 无尽催化剂 + 星疮 | 4 叶 |
+
+龙血浆果是石油浆果的变种，流体提取机 40 秒换 1000 mB 龙血，种植条件照抄石油浆果（tier 22、3000 tick、石油底土）；12 种矿物作物掉落 4 个对应材料叶子（离心机 LV、20 秒，1 叶 → 9 粉）。新增 13 个叶子变体（meta 95–107：龙血浆果叶与 12 个材料叶，贴图沿用白钨叶轮廓）与 9 种新底土（铕、三元金属、山铜、镥、镅、超能硅岩、中子素、宇宙中子态素、无尽催化剂）；稀土、凯夫拉、无尽没有方块形态，因此不要求底土，直接长在石头土上。生长周期：LuV 14 级 2200 tick、ZPM 16 级 2400 tick、UV 18 级 2600 tick、UEV 22 级 3000 tick。
+
 ### 需要什么
 
 | | |
@@ -221,14 +244,14 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 怎么玩
 
-- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。34 种固体作物（原 15 种 + 0.0.13 的 5 种 + 0.0.14 的 14 种）每次收获 4 个对应材料的叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉；0.0.13 的物品作物种在泥土/草方块上，每次收获 2 个对应物品（神秘碎片为 7 种均分、平均 2 个）；0.0.14 的氟气浆果流体提取 HV、24 秒换 1000 mB 氟，0.0.14 的物品作物兰波顿种在泥土/草方块上、每次收获 2 个兰波顿水晶。
+- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。46 种固体作物（原 15 种 + 0.0.13 的 5 种 + 0.0.14 的 14 种 + 0.0.15 的 12 种）每次收获 4 个对应材料的叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉；0.0.13 的物品作物种在泥土/草方块上，每次收获 2 个对应物品（神秘碎片为 7 种均分、平均 2 个）；0.0.14 的氟气浆果流体提取 HV、24 秒换 1000 mB 氟，0.0.14 的物品作物兰波顿种在泥土/草方块上、每次收获 2 个兰波顿水晶；0.0.15 的龙血浆果流体提取 40 秒换 1000 mB 龙血。
 - **杂交**：钙铝榴石在成瘾物池（`ADDICTIVE`），铬、镁在矿物池和金属池里；LV/MV 的 15 种入门浆果（氧气、氢气、氯气、氮气、氦气、天然气、苯、轻燃油、重燃油、硫化氢、硫酸、柴油、乙酸、乙烯酮、助燃剂）加入了浆果池（部分另在石油/硫/烈焰池），可以靠普通杂交获得。其余 12 种宝石/工业矿物作物（紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、硼砂、冰晶石、锂辉石、锂云母、沸石、滑石）目前没有任何配方，也不进任何杂交池，玩家无法获得，只在 NEI 的作物页里显示。
-- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）；气体浆果和燃油浆果的父母本已改成花主题（见上文表格），化学浆果和助燃剂浆果沿用原父母本。燃油浆果和硝酸浆果是三亲本配方，乙酸浆果需要碳粉作催化剂，助燃剂浆果需要硝石粉或硝酸钠粉作催化剂。HV 及以上的浆果（硝酸、四硝基甲烷、高十六烷值柴油、氩气、氡、氖、氪、氙、奥加涅松）**只有**机器繁殖这一条路。0.0.13 的 15 种蜜蜂主题作物与 0.0.14 的 16 种矿物/金属主题作物同样只走确定性机器繁殖（不进杂交池），父母本见上表。
-- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（原有 27 种 + 0.0.13 的 15 种 + 0.0.14 的 16 种，共 58 种），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。34 个叶子离心配方（1 叶 → 9 粉，LV，20 秒）同样能在 NEI 查到。
+- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）；气体浆果和燃油浆果的父母本已改成花主题（见上文表格），化学浆果和助燃剂浆果沿用原父母本。燃油浆果和硝酸浆果是三亲本配方，乙酸浆果需要碳粉作催化剂，助燃剂浆果需要硝石粉或硝酸钠粉作催化剂。HV 及以上的浆果（硝酸、四硝基甲烷、高十六烷值柴油、氩气、氡、氖、氪、氙、奥加涅松）**只有**机器繁殖这一条路。0.0.13 的 15 种蜜蜂主题作物、0.0.14 的 16 种与 0.0.15 的 13 种矿物/金属主题作物同样只走确定性机器繁殖（不进杂交池），父母本见上表。
+- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（原有 27 种 + 0.0.13 的 15 种 + 0.0.14 的 16 种 + 0.0.15 的 13 种，共 71 种），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。46 个叶子离心配方（1 叶 → 9 粉，LV，20 秒）同样能在 NEI 查到。
 
 ### 版本号
 
-`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`、`0.0.13-GTNH`、`0.0.14-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
+`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`、`0.0.13-GTNH`、`0.0.14-GTNH`、`0.0.15-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
 
 ### 许可
 
@@ -242,7 +265,7 @@ LGPL-3.0，和 CropsNH 一致。这个模组只调用 CropsNH 的公开 API，�
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 70 more:
+This addon adds 83 more:
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -255,6 +278,7 @@ This addon adds 70 more:
 | Combustion promoter berry | Combustion Promoter | 1 |
 | Bee themed (0.0.13) | Honey Berry; Beeswax, Royal Jelly, Pollen, Propolis, Silk, Rubber; Certus Quartz, Firestone, Fluix, Dark Steel, Stainless Steel; Thaumic Shards, Salis Mundus, Enchanting Drops | 15 |
 | Mineral and metal themed (0.0.14) | Fluorine Berry; Pyrotheum, Cryotheum, Energetic Alloy, Vibrant Alloy, Neodymium, Uranium, Plutonium, Thorium, Indium, Lapotron, Sunnarium, Enderium, Bedrockium, Naquadah, Quantium | 16 |
+| Mineral and metal themed (0.0.15) | Rare Earth, Europium, Trinium, Oriharukon, Dragon Blood Berry, Lutetium, Americium, Naquadria, Neutronium, Cosmic Neutronium, Kevlar, Infinity Catalyst, Infinity | 13 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
 
@@ -434,6 +458,28 @@ Sixteen HV~IV crops following the voltage at which their product is normally mad
 
 The fluorine berry is an oil berry variant: HV fluid extraction, 24 s, one berry for 1000 mB fluorine, with the oil berry's growing conditions (tier 8, 1200 ticks, oil sub-soil). The fourteen mineral and metal crops drop four material leaves (centrifuge LV, 20 s, 1 leaf → 9 dust); lapotron grows on dirt and grass and drops two lapotron crystals. Fifteen leaf variants were added (meta 80–94: the fluorine berry leaf and the fourteen material leaves, the scheelinium leaf silhouette coloured by each material's GT dust colour) and ten sub-soils (neodymium, uranium, plutonium, thorium, indium, sunnarium, enderium, bedrockium, naquadah, quantium); pyrotheum, cryotheum, energetic alloy and vibrant alloy have no block form in GTNH, so those four crops need no sub-soil and grow on plain stone. Growth: HV tier 8 / 1600 ticks, EV tier 10 / 1800 ticks, IV tier 12 / 2000 ticks.
 
+### Mineral and metal themed crops (0.0.15)
+
+Thirteen LuV~UEV crops following the voltage at which their product is normally made: one berry (dragon blood berry) and twelve mineral crops. All of them are bred deterministically in the crop breeder and none joins a mutation pool.
+
+| Crop | Kind | Product | Breeder | Parents | Base harvest |
+|---|---|---|---|---|---|
+| Rare Earth | Mineral | Rare Earth Leaf -> 9 dust by centrifuge | LuV | Neodymium + Thiosulfine | 4 leaves |
+| Europium | Mineral | Europium Leaf -> 9 dust by centrifuge | LuV | Rare Earth + Star Wart | 4 leaves |
+| Trinium | Mineral | Trinium Leaf -> 9 dust by centrifuge | LuV | Rare Earth + Indium | 4 leaves |
+| Oriharukon | Mineral | Oriharukon Leaf -> 9 dust by centrifuge | LuV | Trinium + Vibrant Alloy | 4 leaves |
+| Dragon Blood Berry | Berry | 1000 mB dragon blood (`potion.dragonblood`) | UEV | Thiosulfine + Shimmerleaf | 2 |
+| Lutetium | Mineral | Lutetium Leaf -> 9 dust by centrifuge | ZPM | Rare Earth + Cinderpearl | 4 leaves |
+| Americium | Mineral | Americium Leaf -> 9 dust by centrifuge | ZPM | Lutetium + Thiosulfine | 4 leaves |
+| Naquadria | Mineral | Naquadria Leaf -> 9 dust by centrifuge | ZPM | Naquadah + Star Wart | 4 leaves |
+| Neutronium | Mineral | Neutronium Leaf -> 9 dust by centrifuge | UV | Europium + Cinderpearl | 4 leaves |
+| Cosmic Neutronium | Mineral | Cosmic Neutronium Leaf -> 9 dust by centrifuge | UV | Neutronium + Star Wart | 4 leaves |
+| Kevlar | Mineral | Kevlar Leaf -> 9 dust by centrifuge | UV | Neutronium + Shimmerleaf | 4 leaves |
+| Infinity Catalyst | Mineral | Infinity Catalyst Leaf -> 9 dust by centrifuge | UEV | Cosmic Neutronium + Thiosulfine | 4 leaves |
+| Infinity | Mineral | Infinity Leaf -> 9 dust by centrifuge | UEV | Infinity Catalyst + Star Wart | 4 leaves |
+
+The dragon blood berry is an oil berry variant: UEV fluid extraction, 40 s, one berry for 1000 mB dragon blood, with the oil berry's growing conditions (tier 22, 3000 ticks, oil sub-soil). The twelve mineral crops drop four material leaves (centrifuge LV, 20 s, 1 leaf -> 9 dust). Thirteen leaf variants were added (meta 95-107: the dragon blood berry leaf and the twelve material leaves, the scheelinium leaf silhouette) and nine sub-soils (europium, trinium, oriharukon, lutetium, americium, naquadria, neutronium, cosmic neutronium, infinity catalyst); rare earth, kevlar and infinity have no block form, so those three crops need no sub-soil and grow on plain stone. Growth: LuV tier 14 / 2200 ticks, ZPM tier 16 / 2400 ticks, UV tier 18 / 2600 ticks, UEV tier 22 / 3000 ticks.
+
 ### Requirements
 
 | | |
@@ -451,14 +497,14 @@ The fluorine berry is an oil berry variant: HV fluid extraction, 24 s, one berry
 
 ### How it plays
 
-- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too. The 34 solid crops (the original 15, the five from 0.0.13 and the fourteen from 0.0.14) harvest 4 material leaves each, and a centrifuge turns one leaf into 9 dust (LV, 20 s); the 0.0.13 item crops grow on dirt and grass and drop two items per harvest (the thaumic shards crop splits its two between the seven shards); the 0.0.14 fluorine berry extracts to 1000 mB fluorine at HV in 24 s, and the 0.0.14 item crop lapotron grows on dirt and grass and drops two lapotron crystals.
+- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too. The 46 solid crops (the original 15, the five from 0.0.13, the fourteen from 0.0.14 and the twelve from 0.0.15) harvest 4 material leaves each, and a centrifuge turns one leaf into 9 dust (LV, 20 s); the 0.0.13 item crops grow on dirt and grass and drop two items per harvest (the thaumic shards crop splits its two between the seven shards); the 0.0.14 fluorine berry extracts to 1000 mB fluorine at HV in 24 s, and the 0.0.14 item crop lapotron grows on dirt and grass and drops two lapotron crystals; the 0.0.15 dragon blood berry extracts to 1000 mB dragon blood in 40 s.
 - **Crossbreeding**: grossular sits in the addictive pool (`ADDICTIVE`), chrome and magnesium in the mineral and metal pools; the 15 LV/MV entry berries (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide, sulfuric acid, diesel, acetic acid, ethenone and combustion promoter) join the berry pool (some also the oil, sulfur or fiery pools) and can be crossbred in world. The other twelve gem and industrial-mineral crops (amethyst, topaz, opal, jade, amber, blue topaz, borax, cryolite, spodumene, lepidolite, zeolite, talc) have no recipes and join no pool right now: they are unobtainable and only appear on NEI's crop pages.
-- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant; the gas and fuel berries have flower-themed parents now (see the tables above), while the chemical berries and the combustion promoter berry keep their original parents. The fuel berries and the nitric acid berry are three-parent recipes, the acetic acid berry needs carbon dust as a catalyst, and the combustion promoter berry needs saltpeter or sodium nitrate dust as a catalyst. The HV and above berries (nitric acid, tetranitromethane, high cetane diesel, argon, radon, neon, krypton, xenon and oganesson) are **only** obtainable through the breeder. The 15 bee themed crops of 0.0.13 and the 16 mineral and metal themed crops of 0.0.14 are breeder-only too (no mutation pool); their parent pairs are in the tables above.
-- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (the original 27, the 15 from 0.0.13 and the 16 from 0.0.14, 58 in all), with full NEI recipes; the twelve placeholder crops never appear in machine recipes. The 34 leaf centrifuge recipes (1 leaf → 9 dust, LV, 20 s) show up in NEI as well.
+- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant; the gas and fuel berries have flower-themed parents now (see the tables above), while the chemical berries and the combustion promoter berry keep their original parents. The fuel berries and the nitric acid berry are three-parent recipes, the acetic acid berry needs carbon dust as a catalyst, and the combustion promoter berry needs saltpeter or sodium nitrate dust as a catalyst. The HV and above berries (nitric acid, tetranitromethane, high cetane diesel, argon, radon, neon, krypton, xenon and oganesson) are **only** obtainable through the breeder. The 15 bee themed crops of 0.0.13, the 16 mineral and metal themed crops of 0.0.14 and the 13 LuV~UEV crops of 0.0.15 are breeder-only too (no mutation pool); their parent pairs are in the tables above.
+- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (the original 27, the 15 from 0.0.13, the 16 from 0.0.14 and the 13 from 0.0.15, 71 in all), with full NEI recipes; the twelve placeholder crops never appear in machine recipes. The 46 leaf centrifuge recipes (1 leaf → 9 dust, LV, 20 s) show up in NEI as well.
 
 ### Versioning
 
-`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, `0.0.13-GTNH`, `0.0.14-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
+`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, `0.0.13-GTNH`, `0.0.14-GTNH`, `0.0.15-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
 
 ### License
 

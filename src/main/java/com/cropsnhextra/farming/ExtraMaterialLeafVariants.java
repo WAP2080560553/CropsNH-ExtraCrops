@@ -109,6 +109,22 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant bedrockiumLeaf     = new ExtraMaterialLeafVariant(FIRST_ID + 57, "bedrockiumLeaf",     "bedrockium");
     public static final ExtraMaterialLeafVariant naquadahLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 58, "naquadahLeaf",       "naquadah");
     public static final ExtraMaterialLeafVariant quantiumLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 59, "quantiumLeaf",       "quantium");
+
+    // The 0.0.15 LuV~UEV crops. dragonBloodBerry is a berry variant; the remaining twelve are the material
+    // leaves of the endgame solid crops. Their meta ids continue at 95, right after the quantium leaf.
+    public static final ExtraMaterialLeafVariant dragonBloodBerry       = new ExtraMaterialLeafVariant(FIRST_ID + 60, "dragonBloodBerry",       "dragonBlood");
+    public static final ExtraMaterialLeafVariant rareEarthLeaf          = new ExtraMaterialLeafVariant(FIRST_ID + 61, "rareEarthLeaf",          "rareEarth");
+    public static final ExtraMaterialLeafVariant europiumLeaf           = new ExtraMaterialLeafVariant(FIRST_ID + 62, "europiumLeaf",           "europium");
+    public static final ExtraMaterialLeafVariant triniumLeaf            = new ExtraMaterialLeafVariant(FIRST_ID + 63, "triniumLeaf",            "trinium");
+    public static final ExtraMaterialLeafVariant oriharukonLeaf         = new ExtraMaterialLeafVariant(FIRST_ID + 64, "oriharukonLeaf",         "oriharukon");
+    public static final ExtraMaterialLeafVariant lutetiumLeaf           = new ExtraMaterialLeafVariant(FIRST_ID + 65, "lutetiumLeaf",           "lutetium");
+    public static final ExtraMaterialLeafVariant americiumLeaf          = new ExtraMaterialLeafVariant(FIRST_ID + 66, "americiumLeaf",          "americium");
+    public static final ExtraMaterialLeafVariant naquadriaLeaf          = new ExtraMaterialLeafVariant(FIRST_ID + 67, "naquadriaLeaf",          "naquadria");
+    public static final ExtraMaterialLeafVariant neutroniumLeaf         = new ExtraMaterialLeafVariant(FIRST_ID + 68, "neutroniumLeaf",         "neutronium");
+    public static final ExtraMaterialLeafVariant cosmicNeutroniumLeaf   = new ExtraMaterialLeafVariant(FIRST_ID + 69, "cosmicNeutroniumLeaf",   "cosmicNeutronium");
+    public static final ExtraMaterialLeafVariant kevlarLeaf             = new ExtraMaterialLeafVariant(FIRST_ID + 70, "kevlarLeaf",             "kevlar");
+    public static final ExtraMaterialLeafVariant infinityCatalystLeaf   = new ExtraMaterialLeafVariant(FIRST_ID + 71, "infinityCatalystLeaf",   "infinityCatalyst");
+    public static final ExtraMaterialLeafVariant infinityLeaf           = new ExtraMaterialLeafVariant(FIRST_ID + 72, "infinityLeaf",           "infinity");
     // spotless:on
 
     /**
@@ -189,5 +205,20 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(bedrockiumLeaf);
         ItemMaterialLeaf.registerVariant(naquadahLeaf);
         ItemMaterialLeaf.registerVariant(quantiumLeaf);
+
+        // The 0.0.15 LuV~UEV crops.
+        ItemMaterialLeaf.registerVariant(dragonBloodBerry);
+        ItemMaterialLeaf.registerVariant(rareEarthLeaf);
+        ItemMaterialLeaf.registerVariant(europiumLeaf);
+        ItemMaterialLeaf.registerVariant(triniumLeaf);
+        ItemMaterialLeaf.registerVariant(oriharukonLeaf);
+        ItemMaterialLeaf.registerVariant(lutetiumLeaf);
+        ItemMaterialLeaf.registerVariant(americiumLeaf);
+        ItemMaterialLeaf.registerVariant(naquadriaLeaf);
+        ItemMaterialLeaf.registerVariant(neutroniumLeaf);
+        ItemMaterialLeaf.registerVariant(cosmicNeutroniumLeaf);
+        ItemMaterialLeaf.registerVariant(kevlarLeaf);
+        ItemMaterialLeaf.registerVariant(infinityCatalystLeaf);
+        ItemMaterialLeaf.registerVariant(infinityLeaf);
     }
 }

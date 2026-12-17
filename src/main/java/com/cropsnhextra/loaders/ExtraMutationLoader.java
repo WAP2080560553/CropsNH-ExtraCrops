@@ -64,6 +64,7 @@ public final class ExtraMutationLoader {
         registerGasBerryMutations();
         registerBeeMutations();
         registerVoltageMutations();
+        registerEndgameMutations();
     }
 
     private static void registerGemMutations() {
@@ -458,5 +459,54 @@ public final class ExtraMutationLoader {
             new CropMutation(ExtraCrops.Naquadah, ExtraCrops.Indium, CropsNHCrops.StarWart));
         registerMutation(
             new CropMutation(ExtraCrops.Quantium, ExtraCrops.Naquadah, CropsNHCrops.Shimmerleaf));
+    }
+
+    /**
+     * The LuV~UEV crops (0.0.15): the rare earth metals, the endgame neutronium line, the dragon blood berry and the
+     * infinity pair.
+     *
+     * <p>
+     * Like the 0.0.14 solids these are deterministic-only; none of them joins a mutation pool. The dragon blood berry is
+     * the one machine-only entry, continuing the oil berry machine-only line like the fluorine berry above it. The
+     * remaining twelve take two parents each, never repeating a parent pair already used by the base mod or by this
+     * addon.
+     */
+    private static void registerEndgameMutations() {
+        // LuV: the rare earth entry and its first two metals.
+        registerMutation(
+            new CropMutation(ExtraCrops.RareEarth, ExtraCrops.Neodymium, CropsNHCrops.Thiosulfine));
+        registerMutation(
+            new CropMutation(ExtraCrops.Europium, ExtraCrops.RareEarth, CropsNHCrops.StarWart));
+        registerMutation(
+            new CropMutation(ExtraCrops.Trinium, ExtraCrops.RareEarth, ExtraCrops.Indium));
+        registerMutation(
+            new CropMutation(ExtraCrops.Oriharukon, ExtraCrops.Trinium, ExtraCrops.VibrantAlloy));
+
+        // The dragon blood berry, the UEV fluid of the berry line.
+        registerMutation(
+            new CropMutation(ExtraCrops.DragonBloodBerry, CropsNHCrops.Thiosulfine, CropsNHCrops.Shimmerleaf)
+                .machineOnly());
+
+        // ZPM: the heavy rare earths and the naquadah descendant.
+        registerMutation(
+            new CropMutation(ExtraCrops.Lutetium, ExtraCrops.RareEarth, CropsNHCrops.Cinderpearl));
+        registerMutation(
+            new CropMutation(ExtraCrops.Americium, ExtraCrops.Lutetium, CropsNHCrops.Thiosulfine));
+        registerMutation(
+            new CropMutation(ExtraCrops.Naquadria, ExtraCrops.Naquadah, CropsNHCrops.StarWart));
+
+        // UV: neutronium, its cosmic variant and kevlar.
+        registerMutation(
+            new CropMutation(ExtraCrops.Neutronium, ExtraCrops.Europium, CropsNHCrops.Cinderpearl));
+        registerMutation(
+            new CropMutation(ExtraCrops.CosmicNeutronium, ExtraCrops.Neutronium, CropsNHCrops.StarWart));
+        registerMutation(
+            new CropMutation(ExtraCrops.Kevlar, ExtraCrops.Neutronium, CropsNHCrops.Shimmerleaf));
+
+        // UEV: the infinity pair.
+        registerMutation(
+            new CropMutation(ExtraCrops.InfinityCatalyst, ExtraCrops.CosmicNeutronium, CropsNHCrops.Thiosulfine));
+        registerMutation(
+            new CropMutation(ExtraCrops.Infinity, ExtraCrops.InfinityCatalyst, CropsNHCrops.StarWart));
     }
 }

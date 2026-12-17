@@ -58,6 +58,17 @@ public final class ExtraSubSoils {
     public static final SubSoilRequirement naquadah = SubSoilRequirement.get("naquadah");
     public static final SubSoilRequirement quantium = SubSoilRequirement.get("quantium");
 
+    // 0.0.15 LuV~UEV materials
+    public static final SubSoilRequirement europium = SubSoilRequirement.get("europium");
+    public static final SubSoilRequirement trinium = SubSoilRequirement.get("trinium");
+    public static final SubSoilRequirement oriharukon = SubSoilRequirement.get("oriharukon");
+    public static final SubSoilRequirement lutetium = SubSoilRequirement.get("lutetium");
+    public static final SubSoilRequirement americium = SubSoilRequirement.get("americium");
+    public static final SubSoilRequirement naquadria = SubSoilRequirement.get("naquadria");
+    public static final SubSoilRequirement neutronium = SubSoilRequirement.get("neutronium");
+    public static final SubSoilRequirement cosmicNeutronium = SubSoilRequirement.get("cosmicNeutronium");
+    public static final SubSoilRequirement infinityCatalyst = SubSoilRequirement.get("infinityCatalyst");
+
     /**
      * Populates every requirement above.
      *
@@ -103,6 +114,16 @@ public final class ExtraSubSoils {
         bedrockium.addBlockAndOreDict("Bedrockium").addMaterial(Materials.Bedrockium);
         naquadah.addBlockAndOreDict("Naquadah").addMaterial(Materials.Naquadah);
         quantium.addBlockAndOreDict("Quantium").addMaterial(Materials.Quantium);
+
+        europium.addBlockAndOreDict("Europium").addMaterial(Materials.Europium);
+        trinium.addBlockAndOreDict("Trinium").addMaterial(Materials.Trinium);
+        oriharukon.addBlockAndOreDict("Oriharukon").addMaterial(Materials.Oriharukon);
+        lutetium.addBlockAndOreDict("Lutetium").addMaterial(Materials.Lutetium);
+        americium.addBlockAndOreDict("Americium").addMaterial(Materials.Americium);
+        naquadria.addBlockAndOreDict("Naquadria").addMaterial(Materials.Naquadria);
+        neutronium.addBlockAndOreDict("Neutronium").addMaterial(Materials.Neutronium);
+        cosmicNeutronium.addBlockAndOreDict("CosmicNeutronium").addMaterial(Materials.CosmicNeutronium);
+        infinityCatalyst.addBlockAndOreDict("InfinityCatalyst").addMaterial(Materials.InfinityCatalyst);
         // spotless:on
     }
 }

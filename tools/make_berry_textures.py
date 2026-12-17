@@ -174,6 +174,11 @@ GASES = {
     # fluorine is a pale yellow-green gas in GT, so its berry is a light, low-saturation green that sits
     # clear of krypton's saturated yellow-green and of oxygen's pure white ramp.
     "fluorineBerry": (185.0, 1.00, 0.36, 0.64),
+
+    # --- the 0.0.15 endgame berry ---
+    # dragon blood is a deep saturated red, kept dark at the low end and crimson at the high end; its
+    # hue sits between heavy fuel's red-brown and acetic acid's magenta.
+    "dragonBloodBerry": (350.0, 0.90, 0.10, 0.30),
 }
 
 

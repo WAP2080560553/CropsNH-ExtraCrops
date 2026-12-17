@@ -90,6 +90,21 @@ cropsnhextra_crops.bedrockium=基岩合金
 cropsnhextra_crops.naquadah=硅岩
 cropsnhextra_crops.quantium=量子
 
+# 0.0.15 LuV~UEV 作物
+cropsnhextra_crops.rareEarth=稀土
+cropsnhextra_crops.europium=铕
+cropsnhextra_crops.trinium=三元金属
+cropsnhextra_crops.oriharukon=山铜
+cropsnhextra_crops.dragonBloodBerry=龙血浆果
+cropsnhextra_crops.lutetium=镥
+cropsnhextra_crops.americium=镅
+cropsnhextra_crops.naquadria=超能硅岩
+cropsnhextra_crops.neutronium=中子素
+cropsnhextra_crops.cosmicNeutronium=宇宙中子态素
+cropsnhextra_crops.kevlar=凯夫拉
+cropsnhextra_crops.infinityCatalyst=无尽催化剂
+cropsnhextra_crops.infinity=无尽
+
 # 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
 # 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
 # 拼成，两处 MOD_ID 都写死在基础模组代码里。这里只是补上缺失的翻译。
@@ -120,6 +135,7 @@ item.cropsnh:materialLeaf.highCetaneDieselBerry.name=高十六烷值柴油浆果
 item.cropsnh:materialLeaf.combustionPromoterBerry.name=助燃剂浆果
 item.cropsnh:materialLeaf.honeyBerry.name=蜂蜜浆果
 item.cropsnh:materialLeaf.fluorineBerry.name=氟气浆果
+item.cropsnh:materialLeaf.dragonBloodBerry.name=龙血浆果
 
 item.cropsnh:materialLeaf.chromeLeaf.name=铬叶
 item.cropsnh:materialLeaf.magnesiumLeaf.name=镁叶
@@ -155,6 +171,18 @@ item.cropsnh:materialLeaf.enderiumLeaf.name=末影合金叶
 item.cropsnh:materialLeaf.bedrockiumLeaf.name=基岩合金叶
 item.cropsnh:materialLeaf.naquadahLeaf.name=硅岩叶
 item.cropsnh:materialLeaf.quantiumLeaf.name=量子叶
+item.cropsnh:materialLeaf.rareEarthLeaf.name=稀土叶
+item.cropsnh:materialLeaf.europiumLeaf.name=铕叶
+item.cropsnh:materialLeaf.triniumLeaf.name=三元金属叶
+item.cropsnh:materialLeaf.oriharukonLeaf.name=山铜叶
+item.cropsnh:materialLeaf.lutetiumLeaf.name=镥叶
+item.cropsnh:materialLeaf.americiumLeaf.name=镅叶
+item.cropsnh:materialLeaf.naquadriaLeaf.name=超能硅岩叶
+item.cropsnh:materialLeaf.neutroniumLeaf.name=中子素叶
+item.cropsnh:materialLeaf.cosmicNeutroniumLeaf.name=宇宙中子态素叶
+item.cropsnh:materialLeaf.kevlarLeaf.name=凯夫拉叶
+item.cropsnh:materialLeaf.infinityCatalystLeaf.name=无尽催化剂叶
+item.cropsnh:materialLeaf.infinityLeaf.name=无尽叶
 
 cropsnh_tooltip.leaf.oxygen=氧气来源
 cropsnh_tooltip.leaf.hydrogen=氢气来源
@@ -217,6 +245,19 @@ cropsnh_tooltip.leaf.enderium=末影合金来源
 cropsnh_tooltip.leaf.bedrockium=基岩合金来源
 cropsnh_tooltip.leaf.naquadah=硅岩来源
 cropsnh_tooltip.leaf.quantium=量子来源
+cropsnh_tooltip.leaf.dragonBlood=龙血来源
+cropsnh_tooltip.leaf.rareEarth=稀土来源
+cropsnh_tooltip.leaf.europium=铕来源
+cropsnh_tooltip.leaf.trinium=三元金属来源
+cropsnh_tooltip.leaf.oriharukon=山铜来源
+cropsnh_tooltip.leaf.lutetium=镥来源
+cropsnh_tooltip.leaf.americium=镅来源
+cropsnh_tooltip.leaf.naquadria=超能硅岩来源
+cropsnh_tooltip.leaf.neutronium=中子素来源
+cropsnh_tooltip.leaf.cosmicNeutronium=宇宙中子态素来源
+cropsnh_tooltip.leaf.kevlar=凯夫拉来源
+cropsnh_tooltip.leaf.infinityCatalyst=无尽催化剂来源
+cropsnh_tooltip.leaf.infinity=无尽来源
 
 # --------------------------------------------------------------------------- #
 # 底土需求
@@ -254,3 +295,12 @@ cropsnh_growthReq.subSoil.enderium=下方需要末影合金块才能生长
 cropsnh_growthReq.subSoil.bedrockium=下方需要基岩合金块才能生长
 cropsnh_growthReq.subSoil.naquadah=下方需要硅岩块才能生长
 cropsnh_growthReq.subSoil.quantium=下方需要量子块才能生长
+cropsnh_growthReq.subSoil.europium=下方需要铕块才能生长
+cropsnh_growthReq.subSoil.trinium=下方需要三元金属块才能生长
+cropsnh_growthReq.subSoil.oriharukon=下方需要山铜块才能生长
+cropsnh_growthReq.subSoil.lutetium=下方需要镥块才能生长
+cropsnh_growthReq.subSoil.americium=下方需要镅块才能生长
+cropsnh_growthReq.subSoil.naquadria=下方需要超能硅岩块才能生长
+cropsnh_growthReq.subSoil.neutronium=下方需要中子素块才能生长
+cropsnh_growthReq.subSoil.cosmicNeutronium=下方需要宇宙中子态素块才能生长
+cropsnh_growthReq.subSoil.infinityCatalyst=下方需要无尽催化剂块才能生长

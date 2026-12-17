@@ -77,6 +77,23 @@ LEAVES = {
     "bedrockiumLeaf": (32, 32, 32),
     "naquadahLeaf": (50, 50, 50),
     "quantiumLeaf": (0, 209, 11),
+
+    # --- 0.0.15: the LuV~UEV solid crops ---
+    # The RGB halves of each material's setARGB value where it has one. Infinity and infinity catalyst
+    # carry no explicit ARGB in GT5U 5.09.54.277 (dyeLightGray), so they are given visible pale tones
+    # that read as their names; rare earth and kevlar likewise get their own RGB halves.
+    "rareEarthLeaf": (128, 128, 100),
+    "europiumLeaf": (246, 181, 255),
+    "triniumLeaf": (200, 200, 210),
+    "oriharukonLeaf": (103, 125, 104),
+    "lutetiumLeaf": (188, 62, 199),
+    "americiumLeaf": (200, 200, 200),
+    "naquadriaLeaf": (30, 30, 30),
+    "neutroniumLeaf": (250, 250, 250),
+    "cosmicNeutroniumLeaf": (50, 50, 55),
+    "kevlarLeaf": (240, 240, 120),
+    "infinityCatalystLeaf": (200, 200, 200),
+    "infinityLeaf": (255, 255, 255),
 }
 
 TRANSPARENT_INDEX = 0

@@ -111,6 +111,21 @@ CROPS = {
     "bedrockium":      ("necrobloom",      0.0, 0.00, 0.65, None),
     "naquadah":        ("magicalNightshade", 0.0, 0.00, 0.60, None),
     "quantium":        ("glowingCoral",  130.0, 1.00, 1.05, None),
+
+    # 0.0.15: the twelve LuV~UEV solid crops (the dragon blood berry is a berry and gets its stages from
+    # make_berry_textures.py). Donors are again unique across all versions.
+    "rareEarth":       ("argentia",       60.0, 0.45, 1.05, None),
+    "europium":        ("glowheat",      293.0, 0.55, 1.15, None),
+    "trinium":         ("spaceFlower",   240.0, 0.25, 1.10, None),
+    "oriharukon":      ("meatrose",      123.0, 0.35, 0.95, 115.0),
+    "lutetium":        ("canola",        292.0, 0.55, 1.15, None),
+    "americium":       ("slimeplant",      0.0, 0.00, 0.95, None),
+    "naquadria":       ("milkWart",        0.0, 0.00, 0.55, None),
+    "neutronium":      ("poppy",           0.0, 0.00, 1.30, None),
+    "cosmicNeutronium":("starWart",      230.0, 0.25, 0.65, None),
+    "kevlar":          ("fertilia",       55.0, 0.65, 1.10, None),
+    "infinityCatalyst":("zomplant",      200.0, 0.20, 1.20, None),
+    "infinity":        ("godOfThunder",   50.0, 0.35, 1.35, None),
 }
 
 

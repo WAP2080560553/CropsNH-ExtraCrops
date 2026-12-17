@@ -114,6 +114,18 @@ public final class ExtraGTRecipeLoader {
         centrifugeLeaf(ExtraMaterialLeafVariants.bedrockiumLeaf, Materials.Bedrockium);
         centrifugeLeaf(ExtraMaterialLeafVariants.naquadahLeaf, Materials.Naquadah);
         centrifugeLeaf(ExtraMaterialLeafVariants.quantiumLeaf, Materials.Quantium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.rareEarthLeaf, Materials.RareEarth);
+        centrifugeLeaf(ExtraMaterialLeafVariants.europiumLeaf, Materials.Europium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.triniumLeaf, Materials.Trinium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.oriharukonLeaf, Materials.Oriharukon);
+        centrifugeLeaf(ExtraMaterialLeafVariants.lutetiumLeaf, Materials.Lutetium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.americiumLeaf, Materials.Americium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.naquadriaLeaf, Materials.Naquadria);
+        centrifugeLeaf(ExtraMaterialLeafVariants.neutroniumLeaf, Materials.Neutronium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.cosmicNeutroniumLeaf, Materials.CosmicNeutronium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.kevlarLeaf, Materials.Kevlar);
+        centrifugeLeaf(ExtraMaterialLeafVariants.infinityCatalystLeaf, Materials.InfinityCatalyst);
+        centrifugeLeaf(ExtraMaterialLeafVariants.infinityLeaf, Materials.Infinity);
     }
 
     /** One leaf in, nine dust out, LV, twenty seconds. */
@@ -208,5 +220,10 @@ public final class ExtraGTRecipeLoader {
         // The fluorine berry. Fluorine is the HV member of the halogen line and is made by electrolysing
         // hydrofluoric acid, so it is given a duration above the other reactive gases: 24 seconds.
         extraction(ExtraMaterialLeafVariants.fluorineBerry, ExtraGasFluids.of(Materials.Fluorine, 1000), 24);
+
+        // The dragon blood berry. Dragon blood is the endgame potion fluid brewed from dragon blood shards; it has no
+        // GregTech material, so it is looked up by its potion fluid registry name. Forty seconds puts it above every
+        // other berry, matching its UEV tier.
+        extraction(ExtraMaterialLeafVariants.dragonBloodBerry, ExtraGasFluids.byName("potion.dragonblood", 1000), 40);
     }
 }
