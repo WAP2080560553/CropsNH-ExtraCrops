@@ -77,6 +77,40 @@ CROPS = {
     # metals
     "chrome":     ("nickelback",  200.0, 1.30, 1.15, None),
     "magnesium":  ("stargatium",  200.0, 0.15, 1.25, None),
+
+    # 0.0.13: the fourteen non-berry bee crops that shipped without stage textures. Donors are chosen so
+    # each silhouette is unique across both versions.
+    "beeswax":         ("dayflower",      45.0, 0.85, 1.10, None),
+    "royalJelly":      ("orangeTulip",    48.0, 0.95, 1.15, None),
+    "pollen":          ("dandelion",      52.0, 0.95, 1.15, None),
+    "propolis":        ("primordialBerry", 22.0, 0.70, 0.95, None),
+    "silk":            ("oxeyeDaisy",      0.0, 0.05, 1.15, None),
+    "rubber":          ("spidernip",      30.0, 0.30, 0.70, None),
+    "certusQuartz":    ("tearstalks",    230.0, 0.55, 1.15, None),
+    "firestone":       ("emberMoss",       5.0, 0.95, 1.10, None),
+    "fluix":           ("indigo",        250.0, 0.85, 1.05, None),
+    "darkSteel":       ("corium",        280.0, 0.35, 0.65, None),
+    "stainlessSteel":  ("platina",       210.0, 0.25, 1.10, None),
+    "thaumicShards":   ("gaiaWart",      285.0, 0.75, 1.05, None),
+    "salisMundus":     ("inkbloom",      290.0, 0.60, 1.15, None),
+    "enchantingDrops": ("plumbshade",    320.0, 0.85, 1.15, None),
+
+    # 0.0.14: the fifteen new HV~IV crops.
+    "pyrotheum":       ("blazereed",      28.0, 0.95, 1.15, None),
+    "cryotheum":       ("azureBluet",    195.0, 0.75, 1.15, None),
+    "energeticAlloy":  ("reactoria",      35.0, 0.95, 1.15, None),
+    "vibrantAlloy":    ("silviscus",      95.0, 0.95, 1.10, None),
+    "neodymium":       ("malaxia",         0.0, 0.00, 0.90, None),
+    "uranium":         ("pyrolusium",    120.0, 0.85, 1.05, None),
+    "plutonium":       ("galvania",        0.0, 0.80, 1.00, None),
+    "thorium":         ("steeleafranks",   0.0, 0.00, 0.75, None),
+    "indium":          ("glintWeed",     270.0, 0.85, 0.95, None),
+    "lapotron":        ("blueOrchid",    220.0, 0.90, 1.15, None),
+    "sunnarium":       ("lemon",          55.0, 1.00, 1.15, None),
+    "enderium":        ("enderbloom",    175.0, 0.50, 1.00, None),
+    "bedrockium":      ("necrobloom",      0.0, 0.00, 0.65, None),
+    "naquadah":        ("magicalNightshade", 0.0, 0.00, 0.60, None),
+    "quantium":        ("glowingCoral",  130.0, 1.00, 1.05, None),
 }
 
 

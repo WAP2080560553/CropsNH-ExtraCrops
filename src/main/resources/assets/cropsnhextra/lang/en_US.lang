@@ -75,6 +75,24 @@ cropsnhextra_crops.thaumicShards=Thaumic Shards
 cropsnhextra_crops.salisMundus=Salis Mundus
 cropsnhextra_crops.enchantingDrops=Enchanting Drops
 
+# 0.0.14 HV~IV crops
+cropsnhextra_crops.fluorineBerry=Fluorine Berry
+cropsnhextra_crops.pyrotheum=Pyrotheum
+cropsnhextra_crops.cryotheum=Cryotheum
+cropsnhextra_crops.energeticAlloy=Energetic Alloy
+cropsnhextra_crops.vibrantAlloy=Vibrant Alloy
+cropsnhextra_crops.neodymium=Neodymium
+cropsnhextra_crops.uranium=Uranium
+cropsnhextra_crops.plutonium=Plutonium
+cropsnhextra_crops.thorium=Thorium
+cropsnhextra_crops.indium=Indium
+cropsnhextra_crops.lapotron=Lapotron
+cropsnhextra_crops.sunnarium=Sunnarium
+cropsnhextra_crops.enderium=Enderium
+cropsnhextra_crops.bedrockium=Bedrockium
+cropsnhextra_crops.naquadah=Naquadah
+cropsnhextra_crops.quantium=Quantium
+
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
 # material type, with both MOD_IDs written in the base mod's code. These entries only fill in the missing translations.
@@ -103,6 +121,7 @@ item.cropsnh:materialLeaf.tetranitromethaneBerry.name=Tetranitromethane Berry
 item.cropsnh:materialLeaf.highCetaneDieselBerry.name=High Cetane Diesel Berry
 item.cropsnh:materialLeaf.combustionPromoterBerry.name=Combustion Promoter Berry
 item.cropsnh:materialLeaf.honeyBerry.name=Honey Berry
+item.cropsnh:materialLeaf.fluorineBerry.name=Fluorine Berry
 
 item.cropsnh:materialLeaf.chromeLeaf.name=Chrome Leaf
 item.cropsnh:materialLeaf.magnesiumLeaf.name=Magnesium Leaf
@@ -124,6 +143,20 @@ item.cropsnh:materialLeaf.firestoneLeaf.name=Firestone Leaf
 item.cropsnh:materialLeaf.fluixLeaf.name=Fluix Leaf
 item.cropsnh:materialLeaf.darkSteelLeaf.name=Dark Steel Leaf
 item.cropsnh:materialLeaf.stainlessSteelLeaf.name=Stainless Steel Leaf
+item.cropsnh:materialLeaf.pyrotheumLeaf.name=Pyrotheum Leaf
+item.cropsnh:materialLeaf.cryotheumLeaf.name=Cryotheum Leaf
+item.cropsnh:materialLeaf.energeticAlloyLeaf.name=Energetic Alloy Leaf
+item.cropsnh:materialLeaf.vibrantAlloyLeaf.name=Vibrant Alloy Leaf
+item.cropsnh:materialLeaf.neodymiumLeaf.name=Neodymium Leaf
+item.cropsnh:materialLeaf.uraniumLeaf.name=Uranium Leaf
+item.cropsnh:materialLeaf.plutoniumLeaf.name=Plutonium Leaf
+item.cropsnh:materialLeaf.thoriumLeaf.name=Thorium Leaf
+item.cropsnh:materialLeaf.indiumLeaf.name=Indium Leaf
+item.cropsnh:materialLeaf.sunnariumLeaf.name=Sunnarium Leaf
+item.cropsnh:materialLeaf.enderiumLeaf.name=Enderium Leaf
+item.cropsnh:materialLeaf.bedrockiumLeaf.name=Bedrockium Leaf
+item.cropsnh:materialLeaf.naquadahLeaf.name=Naquadah Leaf
+item.cropsnh:materialLeaf.quantiumLeaf.name=Quantium Leaf
 
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
@@ -170,6 +203,21 @@ cropsnh_tooltip.leaf.spodumene=A source of spodumene
 cropsnh_tooltip.leaf.lepidolite=A source of lepidolite
 cropsnh_tooltip.leaf.zeolite=A source of zeolite
 cropsnh_tooltip.leaf.talc=A source of talc
+cropsnh_tooltip.leaf.fluorine=A source of fluorine
+cropsnh_tooltip.leaf.pyrotheum=A source of pyrotheum
+cropsnh_tooltip.leaf.cryotheum=A source of cryotheum
+cropsnh_tooltip.leaf.energeticAlloy=A source of energetic alloy
+cropsnh_tooltip.leaf.vibrantAlloy=A source of vibrant alloy
+cropsnh_tooltip.leaf.neodymium=A source of neodymium
+cropsnh_tooltip.leaf.uranium=A source of uranium
+cropsnh_tooltip.leaf.plutonium=A source of plutonium
+cropsnh_tooltip.leaf.thorium=A source of thorium
+cropsnh_tooltip.leaf.indium=A source of indium
+cropsnh_tooltip.leaf.sunnarium=A source of sunnarium
+cropsnh_tooltip.leaf.enderium=A source of enderium
+cropsnh_tooltip.leaf.bedrockium=A source of bedrockium
+cropsnh_tooltip.leaf.naquadah=A source of naquadah
+cropsnh_tooltip.leaf.quantium=A source of quantium
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon
@@ -198,3 +246,14 @@ cropsnh_growthReq.subSoil.stainlessSteel=Needs a block of stainless steel under 
 
 # Inherited from the base mod, whose lang file does not translate it yet.
 cropsnh_growthReq.subSoil.chrome=Needs a block of chrome under it to grow
+
+cropsnh_growthReq.subSoil.neodymium=Needs a block of neodymium under it to grow
+cropsnh_growthReq.subSoil.uranium=Needs a block of uranium under it to grow
+cropsnh_growthReq.subSoil.plutonium=Needs a block of plutonium under it to grow
+cropsnh_growthReq.subSoil.thorium=Needs a block of thorium under it to grow
+cropsnh_growthReq.subSoil.indium=Needs a block of indium under it to grow
+cropsnh_growthReq.subSoil.sunnarium=Needs a block of sunnarium under it to grow
+cropsnh_growthReq.subSoil.enderium=Needs a block of enderium under it to grow
+cropsnh_growthReq.subSoil.bedrockium=Needs a block of bedrockium under it to grow
+cropsnh_growthReq.subSoil.naquadah=Needs a block of naquadah under it to grow
+cropsnh_growthReq.subSoil.quantium=Needs a block of quantium under it to grow

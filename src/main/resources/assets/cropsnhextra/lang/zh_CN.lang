@@ -72,6 +72,24 @@ cropsnhextra_crops.thaumicShards=神秘碎片
 cropsnhextra_crops.salisMundus=世界盐
 cropsnhextra_crops.enchantingDrops=蕴魔液滴
 
+# 0.0.14 HV~IV 作物
+cropsnhextra_crops.fluorineBerry=氟气浆果
+cropsnhextra_crops.pyrotheum=炽焱
+cropsnhextra_crops.cryotheum=凛冰
+cropsnhextra_crops.energeticAlloy=能量合金
+cropsnhextra_crops.vibrantAlloy=振动合金
+cropsnhextra_crops.neodymium=钕
+cropsnhextra_crops.uranium=铀
+cropsnhextra_crops.plutonium=钚
+cropsnhextra_crops.thorium=钍
+cropsnhextra_crops.indium=铟
+cropsnhextra_crops.lapotron=兰波顿
+cropsnhextra_crops.sunnarium=阳光合金
+cropsnhextra_crops.enderium=末影合金
+cropsnhextra_crops.bedrockium=基岩合金
+cropsnhextra_crops.naquadah=硅岩
+cropsnhextra_crops.quantium=量子
+
 # 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
 # 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
 # 拼成，两处 MOD_ID 都写死在基础模组代码里。这里只是补上缺失的翻译。
@@ -101,6 +119,7 @@ item.cropsnh:materialLeaf.tetranitromethaneBerry.name=四硝基甲烷浆果
 item.cropsnh:materialLeaf.highCetaneDieselBerry.name=高十六烷值柴油浆果
 item.cropsnh:materialLeaf.combustionPromoterBerry.name=助燃剂浆果
 item.cropsnh:materialLeaf.honeyBerry.name=蜂蜜浆果
+item.cropsnh:materialLeaf.fluorineBerry.name=氟气浆果
 
 item.cropsnh:materialLeaf.chromeLeaf.name=铬叶
 item.cropsnh:materialLeaf.magnesiumLeaf.name=镁叶
@@ -122,6 +141,20 @@ item.cropsnh:materialLeaf.firestoneLeaf.name=火石叶
 item.cropsnh:materialLeaf.fluixLeaf.name=福鲁伊克斯叶
 item.cropsnh:materialLeaf.darkSteelLeaf.name=玄钢叶
 item.cropsnh:materialLeaf.stainlessSteelLeaf.name=不锈钢叶
+item.cropsnh:materialLeaf.pyrotheumLeaf.name=炽焱叶
+item.cropsnh:materialLeaf.cryotheumLeaf.name=凛冰叶
+item.cropsnh:materialLeaf.energeticAlloyLeaf.name=能量合金叶
+item.cropsnh:materialLeaf.vibrantAlloyLeaf.name=振动合金叶
+item.cropsnh:materialLeaf.neodymiumLeaf.name=钕叶
+item.cropsnh:materialLeaf.uraniumLeaf.name=铀叶
+item.cropsnh:materialLeaf.plutoniumLeaf.name=钚叶
+item.cropsnh:materialLeaf.thoriumLeaf.name=钍叶
+item.cropsnh:materialLeaf.indiumLeaf.name=铟叶
+item.cropsnh:materialLeaf.sunnariumLeaf.name=阳光合金叶
+item.cropsnh:materialLeaf.enderiumLeaf.name=末影合金叶
+item.cropsnh:materialLeaf.bedrockiumLeaf.name=基岩合金叶
+item.cropsnh:materialLeaf.naquadahLeaf.name=硅岩叶
+item.cropsnh:materialLeaf.quantiumLeaf.name=量子叶
 
 cropsnh_tooltip.leaf.oxygen=氧气来源
 cropsnh_tooltip.leaf.hydrogen=氢气来源
@@ -169,6 +202,21 @@ cropsnh_tooltip.leaf.spodumene=锂辉石来源
 cropsnh_tooltip.leaf.lepidolite=锂云母来源
 cropsnh_tooltip.leaf.zeolite=沸石来源
 cropsnh_tooltip.leaf.talc=滑石来源
+cropsnh_tooltip.leaf.fluorine=氟气来源
+cropsnh_tooltip.leaf.pyrotheum=炽焱来源
+cropsnh_tooltip.leaf.cryotheum=凛冰来源
+cropsnh_tooltip.leaf.energeticAlloy=能量合金来源
+cropsnh_tooltip.leaf.vibrantAlloy=振动合金来源
+cropsnh_tooltip.leaf.neodymium=钕来源
+cropsnh_tooltip.leaf.uranium=铀来源
+cropsnh_tooltip.leaf.plutonium=钚来源
+cropsnh_tooltip.leaf.thorium=钍来源
+cropsnh_tooltip.leaf.indium=铟来源
+cropsnh_tooltip.leaf.sunnarium=阳光合金来源
+cropsnh_tooltip.leaf.enderium=末影合金来源
+cropsnh_tooltip.leaf.bedrockium=基岩合金来源
+cropsnh_tooltip.leaf.naquadah=硅岩来源
+cropsnh_tooltip.leaf.quantium=量子来源
 
 # --------------------------------------------------------------------------- #
 # 底土需求
@@ -195,3 +243,14 @@ cropsnh_growthReq.subSoil.stainlessSteel=下方需要不锈钢块才能生长
 
 # 继承自基础模组，其语言文件尚未翻译这一条
 cropsnh_growthReq.subSoil.chrome=下方需要铬块才能生长
+
+cropsnh_growthReq.subSoil.neodymium=下方需要钕块才能生长
+cropsnh_growthReq.subSoil.uranium=下方需要铀块才能生长
+cropsnh_growthReq.subSoil.plutonium=下方需要钚块才能生长
+cropsnh_growthReq.subSoil.thorium=下方需要钍块才能生长
+cropsnh_growthReq.subSoil.indium=下方需要铟块才能生长
+cropsnh_growthReq.subSoil.sunnarium=下方需要阳光合金块才能生长
+cropsnh_growthReq.subSoil.enderium=下方需要末影合金块才能生长
+cropsnh_growthReq.subSoil.bedrockium=下方需要基岩合金块才能生长
+cropsnh_growthReq.subSoil.naquadah=下方需要硅岩块才能生长
+cropsnh_growthReq.subSoil.quantium=下方需要量子块才能生长

@@ -59,6 +59,24 @@ LEAVES = {
     "fluixLeaf": (255, 255, 255),
     "darkSteelLeaf": (80, 70, 80),
     "stainlessSteelLeaf": (200, 200, 220),
+
+    # --- 0.0.14: the HV~IV solid crops ---
+    # The RGB halves of each material's setARGB value, or dyeBlack (0x202020) for thorium and
+    # bedrockium, which carry no explicit ARGB in GT5U 5.09.54.277.
+    "pyrotheumLeaf": (255, 128, 0),
+    "cryotheumLeaf": (0, 148, 203),
+    "energeticAlloyLeaf": (255, 140, 25),
+    "vibrantAlloyLeaf": (149, 224, 17),
+    "neodymiumLeaf": (100, 100, 100),
+    "uraniumLeaf": (50, 240, 50),
+    "plutoniumLeaf": (240, 50, 50),
+    "thoriumLeaf": (32, 32, 32),
+    "indiumLeaf": (64, 0, 128),
+    "sunnariumLeaf": (255, 255, 0),
+    "enderiumLeaf": (89, 145, 135),
+    "bedrockiumLeaf": (32, 32, 32),
+    "naquadahLeaf": (50, 50, 50),
+    "quantiumLeaf": (0, 209, 11),
 }
 
 TRANSPARENT_INDEX = 0

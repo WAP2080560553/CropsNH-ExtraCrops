@@ -46,6 +46,18 @@ public final class ExtraSubSoils {
     public static final SubSoilRequirement darkSteel = SubSoilRequirement.get("darkSteel");
     public static final SubSoilRequirement stainlessSteel = SubSoilRequirement.get("stainlessSteel");
 
+    // 0.0.14 HV~IV materials
+    public static final SubSoilRequirement neodymium = SubSoilRequirement.get("neodymium");
+    public static final SubSoilRequirement uranium = SubSoilRequirement.get("uranium");
+    public static final SubSoilRequirement plutonium = SubSoilRequirement.get("plutonium");
+    public static final SubSoilRequirement thorium = SubSoilRequirement.get("thorium");
+    public static final SubSoilRequirement indium = SubSoilRequirement.get("indium");
+    public static final SubSoilRequirement sunnarium = SubSoilRequirement.get("sunnarium");
+    public static final SubSoilRequirement enderium = SubSoilRequirement.get("enderium");
+    public static final SubSoilRequirement bedrockium = SubSoilRequirement.get("bedrockium");
+    public static final SubSoilRequirement naquadah = SubSoilRequirement.get("naquadah");
+    public static final SubSoilRequirement quantium = SubSoilRequirement.get("quantium");
+
     /**
      * Populates every requirement above.
      *
@@ -80,6 +92,17 @@ public final class ExtraSubSoils {
         fluix.addBlockAndOreDict("Fluix").addMaterial(Materials.Fluix);
         darkSteel.addBlockAndOreDict("DarkSteel").addMaterial(Materials.DarkSteel);
         stainlessSteel.addBlockAndOreDict("StainlessSteel").addMaterial(Materials.StainlessSteel);
+
+        neodymium.addBlockAndOreDict("Neodymium").addMaterial(Materials.Neodymium);
+        uranium.addBlockAndOreDict("Uranium").addMaterial(Materials.Uranium);
+        plutonium.addBlockAndOreDict("Plutonium").addMaterial(Materials.Plutonium);
+        thorium.addBlockAndOreDict("Thorium").addMaterial(Materials.Thorium);
+        indium.addBlockAndOreDict("Indium").addMaterial(Materials.Indium);
+        sunnarium.addBlockAndOreDict("Sunnarium").addMaterial(Materials.Sunnarium);
+        enderium.addBlockAndOreDict("Enderium").addMaterial(Materials.Enderium);
+        bedrockium.addBlockAndOreDict("Bedrockium").addMaterial(Materials.Bedrockium);
+        naquadah.addBlockAndOreDict("Naquadah").addMaterial(Materials.Naquadah);
+        quantium.addBlockAndOreDict("Quantium").addMaterial(Materials.Quantium);
         // spotless:on
     }
 }

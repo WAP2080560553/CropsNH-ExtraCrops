@@ -169,6 +169,11 @@ GASES = {
     # (an amber at hue 34), which sit on either side of it in hue; this saturated golden ramp lands
     # about 76 from its closest neighbour, well above the 50 minimum.
     "honeyBerry": (48.0, 1.00, 0.45, 0.65),
+
+    # --- the 0.0.14 voltage berries ---
+    # fluorine is a pale yellow-green gas in GT, so its berry is a light, low-saturation green that sits
+    # clear of krypton's saturated yellow-green and of oxygen's pure white ramp.
+    "fluorineBerry": (185.0, 1.00, 0.36, 0.64),
 }
 
 

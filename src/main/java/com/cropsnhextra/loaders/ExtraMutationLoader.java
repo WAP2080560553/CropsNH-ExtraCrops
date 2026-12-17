@@ -63,6 +63,7 @@ public final class ExtraMutationLoader {
         registerMineralMutations();
         registerGasBerryMutations();
         registerBeeMutations();
+        registerVoltageMutations();
     }
 
     private static void registerGemMutations() {
@@ -400,5 +401,62 @@ public final class ExtraMutationLoader {
         registerPool(ExtraCrops.EnchantingDrops, MAGICAL, SHINY);
         registerMutation(
             new CropMutation(ExtraCrops.EnchantingDrops, ExtraCrops.ThaumicShards, CropsNHCrops.StarWart));
+    }
+
+    /**
+     * The HV~IV crops (0.0.14): the fluorine berry, the two Thermal Expansion dusts, the Ender IO alloys and the rare
+     * earth and nuclear metals.
+     *
+     * <p>
+     * None of these join a mutation pool. Only the LV and MV entry crops were ever opened to random crossbreeding; the
+     * HV and above crops are reachable through their exact parent pair in the breeder or in-world. The fluorine berry is
+     * the one machine-only entry, like the gas berries above it, because it continues that line. Its solid siblings are
+     * ordinary deterministic mutations, the same shape as the 0.0.13 bee solids.
+     */
+    private static void registerVoltageMutations() {
+        // Fluorine berry: the halogen gas, continuing the oil berry + chemistry flower pattern.
+        registerMutation(
+            new CropMutation(ExtraCrops.FluorineBerry, CropsNHCrops.OilBerry, CropsNHCrops.Thiosulfine).machineOnly());
+
+        // The two Thermal Expansion dusts. Both have no block form, so they are bred from the fire and ice flowers.
+        registerMutation(
+            new CropMutation(ExtraCrops.Pyrotheum, CropsNHCrops.Cinderpearl, CropsNHCrops.Thiosulfine));
+        registerMutation(
+            new CropMutation(ExtraCrops.Cryotheum, CropsNHCrops.Snowbell, CropsNHCrops.SaltyRoot));
+
+        // The Ender IO alloy line: energetic alloy from gold and glowflower, vibrant alloy from energetic alloy.
+        registerMutation(
+            new CropMutation(ExtraCrops.EnergeticAlloy, CropsNHCrops.GoldOreBerry, CropsNHCrops.Glowflower));
+        registerMutation(
+            new CropMutation(ExtraCrops.VibrantAlloy, ExtraCrops.EnergeticAlloy, CropsNHCrops.Shimmerleaf));
+
+        // The rare earth and nuclear metals: neodymium opens the line, uranium and thorium branch from it,
+        // plutonium completes the fuel chain, and indium continues the EV line towards naquadah and quantium.
+        registerMutation(
+            new CropMutation(ExtraCrops.Neodymium, ExtraCrops.FluorineBerry, ExtraCrops.Chrome));
+        registerMutation(
+            new CropMutation(ExtraCrops.Uranium, ExtraCrops.Neodymium, CropsNHCrops.Thiosulfine));
+        registerMutation(
+            new CropMutation(ExtraCrops.Plutonium, ExtraCrops.Uranium, CropsNHCrops.Cinderpearl));
+        registerMutation(
+            new CropMutation(ExtraCrops.Thorium, ExtraCrops.Neodymium, CropsNHCrops.SaltyRoot));
+        registerMutation(
+            new CropMutation(ExtraCrops.Indium, ExtraCrops.Neodymium, CropsNHCrops.StarWart));
+        registerMutation(
+            new CropMutation(ExtraCrops.Lapotron, CropsNHCrops.Lazulia, ExtraCrops.EnergeticAlloy));
+
+        // The remaining alloy and IV metals.
+        registerMutation(
+            new CropMutation(ExtraCrops.Sunnarium, ExtraCrops.EnergeticAlloy, CropsNHCrops.Glowflower));
+        registerMutation(
+            new CropMutation(ExtraCrops.Enderium, ExtraCrops.VibrantAlloy, CropsNHCrops.Enderbloom));
+        // Bedrockium was proposed as firestone + corpseplant, but that pair is the dark steel recipe from 0.0.13 and a
+        // parent pair can only name one output, so bedrockium takes firestone + enderbloom instead.
+        registerMutation(
+            new CropMutation(ExtraCrops.Bedrockium, ExtraCrops.Firestone, CropsNHCrops.Enderbloom));
+        registerMutation(
+            new CropMutation(ExtraCrops.Naquadah, ExtraCrops.Indium, CropsNHCrops.StarWart));
+        registerMutation(
+            new CropMutation(ExtraCrops.Quantium, ExtraCrops.Naquadah, CropsNHCrops.Shimmerleaf));
     }
 }

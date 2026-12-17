@@ -100,6 +100,20 @@ public final class ExtraGTRecipeLoader {
         centrifugeLeaf(ExtraMaterialLeafVariants.fluixLeaf, Materials.Fluix);
         centrifugeLeaf(ExtraMaterialLeafVariants.darkSteelLeaf, Materials.DarkSteel);
         centrifugeLeaf(ExtraMaterialLeafVariants.stainlessSteelLeaf, Materials.StainlessSteel);
+        centrifugeLeaf(ExtraMaterialLeafVariants.pyrotheumLeaf, Materials.Pyrotheum);
+        centrifugeLeaf(ExtraMaterialLeafVariants.cryotheumLeaf, Materials.Cryotheum);
+        centrifugeLeaf(ExtraMaterialLeafVariants.energeticAlloyLeaf, Materials.EnergeticAlloy);
+        centrifugeLeaf(ExtraMaterialLeafVariants.vibrantAlloyLeaf, Materials.VibrantAlloy);
+        centrifugeLeaf(ExtraMaterialLeafVariants.neodymiumLeaf, Materials.Neodymium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.uraniumLeaf, Materials.Uranium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.plutoniumLeaf, Materials.Plutonium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.thoriumLeaf, Materials.Thorium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.indiumLeaf, Materials.Indium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.sunnariumLeaf, Materials.Sunnarium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.enderiumLeaf, Materials.Enderium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.bedrockiumLeaf, Materials.Bedrockium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.naquadahLeaf, Materials.Naquadah);
+        centrifugeLeaf(ExtraMaterialLeafVariants.quantiumLeaf, Materials.Quantium);
     }
 
     /** One leaf in, nine dust out, LV, twenty seconds. */
@@ -190,5 +204,9 @@ public final class ExtraGTRecipeLoader {
         // material, so the fluid is looked up by registry name; six seconds puts it just above the two refinery
         // fuels, which is where a farmed LV product belongs.
         extraction(ExtraMaterialLeafVariants.honeyBerry, ExtraGasFluids.byName("for.honey", 1000), 6);
+
+        // The fluorine berry. Fluorine is the HV member of the halogen line and is made by electrolysing
+        // hydrofluoric acid, so it is given a duration above the other reactive gases: 24 seconds.
+        extraction(ExtraMaterialLeafVariants.fluorineBerry, ExtraGasFluids.of(Materials.Fluorine, 1000), 24);
     }
 }

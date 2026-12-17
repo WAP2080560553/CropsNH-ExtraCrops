@@ -23,6 +23,7 @@ import com.cropsnhextra.crops.berries.CropChlorineBerry;
 import com.cropsnhextra.crops.berries.CropCombustionPromoterBerry;
 import com.cropsnhextra.crops.berries.CropDieselBerry;
 import com.cropsnhextra.crops.berries.CropEthenoneBerry;
+import com.cropsnhextra.crops.berries.CropFluorineBerry;
 import com.cropsnhextra.crops.berries.CropHeavyFuelBerry;
 import com.cropsnhextra.crops.berries.CropHeliumBerry;
 import com.cropsnhextra.crops.berries.CropHighCetaneDieselBerry;
@@ -50,16 +51,31 @@ import com.cropsnhextra.crops.gems.CropGrossular;
 import com.cropsnhextra.crops.gems.CropJade;
 import com.cropsnhextra.crops.gems.CropOpal;
 import com.cropsnhextra.crops.gems.CropTopaz;
+import com.cropsnhextra.crops.items.CropLapotron;
+import com.cropsnhextra.crops.minerals.CropBedrockium;
 import com.cropsnhextra.crops.minerals.CropBorax;
 import com.cropsnhextra.crops.minerals.CropChrome;
 import com.cropsnhextra.crops.minerals.CropCryolite;
+import com.cropsnhextra.crops.minerals.CropCryotheum;
 import com.cropsnhextra.crops.minerals.CropDarkSteel;
+import com.cropsnhextra.crops.minerals.CropEnderium;
+import com.cropsnhextra.crops.minerals.CropEnergeticAlloy;
 import com.cropsnhextra.crops.minerals.CropFirestone;
+import com.cropsnhextra.crops.minerals.CropIndium;
 import com.cropsnhextra.crops.minerals.CropLepidolite;
 import com.cropsnhextra.crops.minerals.CropMagnesium;
+import com.cropsnhextra.crops.minerals.CropNaquadah;
+import com.cropsnhextra.crops.minerals.CropNeodymium;
+import com.cropsnhextra.crops.minerals.CropPlutonium;
+import com.cropsnhextra.crops.minerals.CropPyrotheum;
+import com.cropsnhextra.crops.minerals.CropQuantium;
 import com.cropsnhextra.crops.minerals.CropSpodumene;
 import com.cropsnhextra.crops.minerals.CropStainlessSteel;
+import com.cropsnhextra.crops.minerals.CropSunnarium;
 import com.cropsnhextra.crops.minerals.CropTalc;
+import com.cropsnhextra.crops.minerals.CropThorium;
+import com.cropsnhextra.crops.minerals.CropUranium;
+import com.cropsnhextra.crops.minerals.CropVibrantAlloy;
 import com.cropsnhextra.crops.minerals.CropZeolite;
 import com.gtnewhorizon.cropsnh.api.ICropCard;
 
@@ -165,6 +181,25 @@ public final class ExtraCrops {
     public static ExtraCropCard SalisMundus;
     public static ExtraCropCard EnchantingDrops;
 
+    // the HV~IV crops (0.0.14): the fluorine berry, the two Thermal Expansion dusts, the Ender IO alloys
+    // and the rare earth and nuclear metals
+    public static ExtraCropCard FluorineBerry;
+    public static ExtraCropCard Pyrotheum;
+    public static ExtraCropCard Cryotheum;
+    public static ExtraCropCard EnergeticAlloy;
+    public static ExtraCropCard VibrantAlloy;
+    public static ExtraCropCard Neodymium;
+    public static ExtraCropCard Uranium;
+    public static ExtraCropCard Plutonium;
+    public static ExtraCropCard Thorium;
+    public static ExtraCropCard Indium;
+    public static ExtraCropCard Lapotron;
+    public static ExtraCropCard Sunnarium;
+    public static ExtraCropCard Enderium;
+    public static ExtraCropCard Bedrockium;
+    public static ExtraCropCard Naquadah;
+    public static ExtraCropCard Quantium;
+
     /**
      * Instantiates every crop above.
      *
@@ -233,6 +268,23 @@ public final class ExtraCrops {
         ThaumicShards = new CropThaumicShards();
         SalisMundus = new CropSalisMundus();
         EnchantingDrops = new CropEnchantingDrops();
+
+        FluorineBerry = new CropFluorineBerry();
+        Pyrotheum = new CropPyrotheum();
+        Cryotheum = new CropCryotheum();
+        EnergeticAlloy = new CropEnergeticAlloy();
+        VibrantAlloy = new CropVibrantAlloy();
+        Neodymium = new CropNeodymium();
+        Uranium = new CropUranium();
+        Plutonium = new CropPlutonium();
+        Thorium = new CropThorium();
+        Indium = new CropIndium();
+        Lapotron = new CropLapotron();
+        Sunnarium = new CropSunnarium();
+        Enderium = new CropEnderium();
+        Bedrockium = new CropBedrockium();
+        Naquadah = new CropNaquadah();
+        Quantium = new CropQuantium();
 
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
@@ -333,6 +385,23 @@ public final class ExtraCrops {
         crops.add(ThaumicShards);
         crops.add(SalisMundus);
         crops.add(EnchantingDrops);
+
+        crops.add(FluorineBerry);
+        crops.add(Pyrotheum);
+        crops.add(Cryotheum);
+        crops.add(EnergeticAlloy);
+        crops.add(VibrantAlloy);
+        crops.add(Neodymium);
+        crops.add(Uranium);
+        crops.add(Plutonium);
+        crops.add(Thorium);
+        crops.add(Indium);
+        crops.add(Lapotron);
+        crops.add(Sunnarium);
+        crops.add(Enderium);
+        crops.add(Bedrockium);
+        crops.add(Naquadah);
+        crops.add(Quantium);
         return crops;
     }
 }

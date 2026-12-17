@@ -35,7 +35,9 @@ public abstract class ExtraCropBaseGem extends ExtraCropCard {
 
         ExtraCropUtils.addDrop(this, leaf.get(ExtraCropUtils.LEAF_DROP_AMOUNT), 100_00);
 
-        this.addSubSoilRequirement(subSoil);
+        // A few materials (dust-only ones and alloys with no metal block) have no block a player can put
+        // below the soil, so they pass null and grow on any stone instead.
+        if (subSoil != null) this.addSubSoilRequirement(subSoil);
         ExtraCropUtils.addMaterialCatalysts(this, material);
     }
 

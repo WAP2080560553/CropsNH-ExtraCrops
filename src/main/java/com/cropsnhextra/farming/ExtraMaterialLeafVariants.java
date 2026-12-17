@@ -91,6 +91,24 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant fluixLeaf          = new ExtraMaterialLeafVariant(FIRST_ID + 42, "fluixLeaf",          "fluix");
     public static final ExtraMaterialLeafVariant darkSteelLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 43, "darkSteelLeaf",      "darkSteel");
     public static final ExtraMaterialLeafVariant stainlessSteelLeaf = new ExtraMaterialLeafVariant(FIRST_ID + 44, "stainlessSteelLeaf", "stainlessSteel");
+
+    // The 0.0.14 voltage crops. fluorineBerry is a berry variant; the remaining fourteen are the material
+    // leaves of the HV~IV solid crops. Their meta ids continue at 80, right after the stainless steel leaf.
+    public static final ExtraMaterialLeafVariant fluorineBerry      = new ExtraMaterialLeafVariant(FIRST_ID + 45, "fluorineBerry",      "fluorine");
+    public static final ExtraMaterialLeafVariant pyrotheumLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 46, "pyrotheumLeaf",      "pyrotheum");
+    public static final ExtraMaterialLeafVariant cryotheumLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 47, "cryotheumLeaf",      "cryotheum");
+    public static final ExtraMaterialLeafVariant energeticAlloyLeaf = new ExtraMaterialLeafVariant(FIRST_ID + 48, "energeticAlloyLeaf", "energeticAlloy");
+    public static final ExtraMaterialLeafVariant vibrantAlloyLeaf   = new ExtraMaterialLeafVariant(FIRST_ID + 49, "vibrantAlloyLeaf",   "vibrantAlloy");
+    public static final ExtraMaterialLeafVariant neodymiumLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 50, "neodymiumLeaf",      "neodymium");
+    public static final ExtraMaterialLeafVariant uraniumLeaf        = new ExtraMaterialLeafVariant(FIRST_ID + 51, "uraniumLeaf",        "uranium");
+    public static final ExtraMaterialLeafVariant plutoniumLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 52, "plutoniumLeaf",      "plutonium");
+    public static final ExtraMaterialLeafVariant thoriumLeaf        = new ExtraMaterialLeafVariant(FIRST_ID + 53, "thoriumLeaf",        "thorium");
+    public static final ExtraMaterialLeafVariant indiumLeaf         = new ExtraMaterialLeafVariant(FIRST_ID + 54, "indiumLeaf",         "indium");
+    public static final ExtraMaterialLeafVariant sunnariumLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 55, "sunnariumLeaf",      "sunnarium");
+    public static final ExtraMaterialLeafVariant enderiumLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 56, "enderiumLeaf",       "enderium");
+    public static final ExtraMaterialLeafVariant bedrockiumLeaf     = new ExtraMaterialLeafVariant(FIRST_ID + 57, "bedrockiumLeaf",     "bedrockium");
+    public static final ExtraMaterialLeafVariant naquadahLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 58, "naquadahLeaf",       "naquadah");
+    public static final ExtraMaterialLeafVariant quantiumLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 59, "quantiumLeaf",       "quantium");
     // spotless:on
 
     /**
@@ -154,5 +172,22 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(fluixLeaf);
         ItemMaterialLeaf.registerVariant(darkSteelLeaf);
         ItemMaterialLeaf.registerVariant(stainlessSteelLeaf);
+
+        // The 0.0.14 voltage crops.
+        ItemMaterialLeaf.registerVariant(fluorineBerry);
+        ItemMaterialLeaf.registerVariant(pyrotheumLeaf);
+        ItemMaterialLeaf.registerVariant(cryotheumLeaf);
+        ItemMaterialLeaf.registerVariant(energeticAlloyLeaf);
+        ItemMaterialLeaf.registerVariant(vibrantAlloyLeaf);
+        ItemMaterialLeaf.registerVariant(neodymiumLeaf);
+        ItemMaterialLeaf.registerVariant(uraniumLeaf);
+        ItemMaterialLeaf.registerVariant(plutoniumLeaf);
+        ItemMaterialLeaf.registerVariant(thoriumLeaf);
+        ItemMaterialLeaf.registerVariant(indiumLeaf);
+        ItemMaterialLeaf.registerVariant(sunnariumLeaf);
+        ItemMaterialLeaf.registerVariant(enderiumLeaf);
+        ItemMaterialLeaf.registerVariant(bedrockiumLeaf);
+        ItemMaterialLeaf.registerVariant(naquadahLeaf);
+        ItemMaterialLeaf.registerVariant(quantiumLeaf);
     }
 }
