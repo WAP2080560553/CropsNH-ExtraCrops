@@ -59,6 +59,21 @@ cropsnhextra_crops.ethenoneBerry=Ethenone Berry
 cropsnhextra_crops.tetranitromethaneBerry=Tetranitromethane Berry
 cropsnhextra_crops.highCetaneDieselBerry=High Cetane Diesel Berry
 cropsnhextra_crops.combustionPromoterBerry=Combustion Promoter Berry
+cropsnhextra_crops.honeyBerry=Honey Berry
+cropsnhextra_crops.beeswax=Beeswax
+cropsnhextra_crops.royalJelly=Royal Jelly
+cropsnhextra_crops.pollen=Pollen
+cropsnhextra_crops.propolis=Propolis
+cropsnhextra_crops.silk=Silk
+cropsnhextra_crops.rubber=Rubber
+cropsnhextra_crops.certusQuartz=Certus Quartz
+cropsnhextra_crops.firestone=Firestone
+cropsnhextra_crops.fluix=Fluix
+cropsnhextra_crops.darkSteel=Dark Steel
+cropsnhextra_crops.stainlessSteel=Stainless Steel
+cropsnhextra_crops.thaumicShards=Thaumic Shards
+cropsnhextra_crops.salisMundus=Salis Mundus
+cropsnhextra_crops.enchantingDrops=Enchanting Drops
 
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
@@ -87,6 +102,7 @@ item.cropsnh:materialLeaf.ethenoneBerry.name=Ethenone Berry
 item.cropsnh:materialLeaf.tetranitromethaneBerry.name=Tetranitromethane Berry
 item.cropsnh:materialLeaf.highCetaneDieselBerry.name=High Cetane Diesel Berry
 item.cropsnh:materialLeaf.combustionPromoterBerry.name=Combustion Promoter Berry
+item.cropsnh:materialLeaf.honeyBerry.name=Honey Berry
 
 item.cropsnh:materialLeaf.chromeLeaf.name=Chrome Leaf
 item.cropsnh:materialLeaf.magnesiumLeaf.name=Magnesium Leaf
@@ -103,6 +119,11 @@ item.cropsnh:materialLeaf.spodumeneLeaf.name=Spodumene Leaf
 item.cropsnh:materialLeaf.lepidoliteLeaf.name=Lepidolite Leaf
 item.cropsnh:materialLeaf.zeoliteLeaf.name=Zeolite Leaf
 item.cropsnh:materialLeaf.talcLeaf.name=Talc Leaf
+item.cropsnh:materialLeaf.certusQuartzLeaf.name=Certus Quartz Leaf
+item.cropsnh:materialLeaf.firestoneLeaf.name=Firestone Leaf
+item.cropsnh:materialLeaf.fluixLeaf.name=Fluix Leaf
+item.cropsnh:materialLeaf.darkSteelLeaf.name=Dark Steel Leaf
+item.cropsnh:materialLeaf.stainlessSteelLeaf.name=Stainless Steel Leaf
 
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
@@ -128,6 +149,12 @@ cropsnh_tooltip.leaf.ethenone=A source of ethenone
 cropsnh_tooltip.leaf.tetranitromethane=A source of tetranitromethane
 cropsnh_tooltip.leaf.nitroFuel=A source of high cetane diesel
 cropsnh_tooltip.leaf.combustionPromoter=A source of combustion promoter
+cropsnh_tooltip.leaf.honey=A source of honey
+cropsnh_tooltip.leaf.certusQuartz=A source of certus quartz
+cropsnh_tooltip.leaf.firestone=A source of firestone
+cropsnh_tooltip.leaf.fluix=A source of fluix
+cropsnh_tooltip.leaf.darkSteel=A source of dark steel
+cropsnh_tooltip.leaf.stainlessSteel=A source of stainless steel
 cropsnh_tooltip.leaf.chrome=A source of chrome
 cropsnh_tooltip.leaf.magnesium=A source of magnesium
 cropsnh_tooltip.leaf.grossular=A source of grossular
@@ -163,6 +190,11 @@ cropsnh_growthReq.subSoil.spodumene=Needs a block of spodumene under it to grow
 cropsnh_growthReq.subSoil.lepidolite=Needs a block of lepidolite under it to grow
 cropsnh_growthReq.subSoil.zeolite=Needs a block of zeolite under it to grow
 cropsnh_growthReq.subSoil.talc=Needs a block of talc under it to grow
+cropsnh_growthReq.subSoil.certusQuartz=Needs a block of certus quartz under it to grow
+cropsnh_growthReq.subSoil.firestone=Needs a block of firestone under it to grow
+cropsnh_growthReq.subSoil.fluix=Needs a block of fluix under it to grow
+cropsnh_growthReq.subSoil.darkSteel=Needs a block of dark steel under it to grow
+cropsnh_growthReq.subSoil.stainlessSteel=Needs a block of stainless steel under it to grow
 
 # Inherited from the base mod, whose lang file does not translate it yet.
 cropsnh_growthReq.subSoil.chrome=Needs a block of chrome under it to grow

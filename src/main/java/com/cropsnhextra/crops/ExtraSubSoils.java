@@ -39,6 +39,13 @@ public final class ExtraSubSoils {
     public static final SubSoilRequirement zeolite = SubSoilRequirement.get("zeolite");
     public static final SubSoilRequirement talc = SubSoilRequirement.get("talc");
 
+    // bee themed materials
+    public static final SubSoilRequirement certusQuartz = SubSoilRequirement.get("certusQuartz");
+    public static final SubSoilRequirement firestone = SubSoilRequirement.get("firestone");
+    public static final SubSoilRequirement fluix = SubSoilRequirement.get("fluix");
+    public static final SubSoilRequirement darkSteel = SubSoilRequirement.get("darkSteel");
+    public static final SubSoilRequirement stainlessSteel = SubSoilRequirement.get("stainlessSteel");
+
     /**
      * Populates every requirement above.
      *
@@ -67,6 +74,12 @@ public final class ExtraSubSoils {
         lepidolite.addBlockAndOreDict("Lepidolite").addMaterial(Materials.Lepidolite);
         zeolite.addBlockAndOreDict("Zeolite").addMaterial(Materials.Zeolite);
         talc.addBlockAndOreDict("Talc").addMaterial(Materials.Talc);
+
+        certusQuartz.addBlockAndOreDict("CertusQuartz").addMaterial(Materials.CertusQuartz);
+        firestone.addBlockAndOreDict("Firestone").addMaterial(Materials.Firestone);
+        fluix.addBlockAndOreDict("Fluix").addMaterial(Materials.Fluix);
+        darkSteel.addBlockAndOreDict("DarkSteel").addMaterial(Materials.DarkSteel);
+        stainlessSteel.addBlockAndOreDict("StainlessSteel").addMaterial(Materials.StainlessSteel);
         // spotless:on
     }
 }

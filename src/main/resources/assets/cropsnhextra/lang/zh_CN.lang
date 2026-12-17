@@ -56,6 +56,21 @@ cropsnhextra_crops.ethenoneBerry=乙烯酮浆果
 cropsnhextra_crops.tetranitromethaneBerry=四硝基甲烷浆果
 cropsnhextra_crops.highCetaneDieselBerry=高十六烷值柴油浆果
 cropsnhextra_crops.combustionPromoterBerry=助燃剂浆果
+cropsnhextra_crops.honeyBerry=蜂蜜浆果
+cropsnhextra_crops.beeswax=蜂蜡
+cropsnhextra_crops.royalJelly=蜂王浆
+cropsnhextra_crops.pollen=花粉
+cropsnhextra_crops.propolis=蜂胶
+cropsnhextra_crops.silk=丝缕
+cropsnhextra_crops.rubber=橡胶
+cropsnhextra_crops.certusQuartz=赛特斯石英
+cropsnhextra_crops.firestone=火石
+cropsnhextra_crops.fluix=福鲁伊克斯
+cropsnhextra_crops.darkSteel=玄钢
+cropsnhextra_crops.stainlessSteel=不锈钢
+cropsnhextra_crops.thaumicShards=神秘碎片
+cropsnhextra_crops.salisMundus=世界盐
+cropsnhextra_crops.enchantingDrops=蕴魔液滴
 
 # 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
 # 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
@@ -85,6 +100,7 @@ item.cropsnh:materialLeaf.ethenoneBerry.name=乙烯酮浆果
 item.cropsnh:materialLeaf.tetranitromethaneBerry.name=四硝基甲烷浆果
 item.cropsnh:materialLeaf.highCetaneDieselBerry.name=高十六烷值柴油浆果
 item.cropsnh:materialLeaf.combustionPromoterBerry.name=助燃剂浆果
+item.cropsnh:materialLeaf.honeyBerry.name=蜂蜜浆果
 
 item.cropsnh:materialLeaf.chromeLeaf.name=铬叶
 item.cropsnh:materialLeaf.magnesiumLeaf.name=镁叶
@@ -101,6 +117,11 @@ item.cropsnh:materialLeaf.spodumeneLeaf.name=锂辉石叶
 item.cropsnh:materialLeaf.lepidoliteLeaf.name=锂云母叶
 item.cropsnh:materialLeaf.zeoliteLeaf.name=沸石叶
 item.cropsnh:materialLeaf.talcLeaf.name=滑石叶
+item.cropsnh:materialLeaf.certusQuartzLeaf.name=赛特斯石英叶
+item.cropsnh:materialLeaf.firestoneLeaf.name=火石叶
+item.cropsnh:materialLeaf.fluixLeaf.name=福鲁伊克斯叶
+item.cropsnh:materialLeaf.darkSteelLeaf.name=玄钢叶
+item.cropsnh:materialLeaf.stainlessSteelLeaf.name=不锈钢叶
 
 cropsnh_tooltip.leaf.oxygen=氧气来源
 cropsnh_tooltip.leaf.hydrogen=氢气来源
@@ -127,6 +148,12 @@ cropsnh_tooltip.leaf.ethenone=乙烯酮来源
 cropsnh_tooltip.leaf.tetranitromethane=四硝基甲烷来源
 cropsnh_tooltip.leaf.nitroFuel=高十六烷值柴油来源
 cropsnh_tooltip.leaf.combustionPromoter=助燃剂来源
+cropsnh_tooltip.leaf.honey=蜂蜜来源
+cropsnh_tooltip.leaf.certusQuartz=赛特斯石英来源
+cropsnh_tooltip.leaf.firestone=火石来源
+cropsnh_tooltip.leaf.fluix=福鲁伊克斯来源
+cropsnh_tooltip.leaf.darkSteel=玄钢来源
+cropsnh_tooltip.leaf.stainlessSteel=不锈钢来源
 cropsnh_tooltip.leaf.chrome=铬来源
 cropsnh_tooltip.leaf.magnesium=镁来源
 cropsnh_tooltip.leaf.grossular=钙铝榴石来源
@@ -160,6 +187,11 @@ cropsnh_growthReq.subSoil.spodumene=下方需要锂辉石块才能生长
 cropsnh_growthReq.subSoil.lepidolite=下方需要锂云母块才能生长
 cropsnh_growthReq.subSoil.zeolite=下方需要沸石块才能生长
 cropsnh_growthReq.subSoil.talc=下方需要滑石块才能生长
+cropsnh_growthReq.subSoil.certusQuartz=下方需要赛特斯石英块才能生长
+cropsnh_growthReq.subSoil.firestone=下方需要火石块才能生长
+cropsnh_growthReq.subSoil.fluix=下方需要福鲁伊克斯块才能生长
+cropsnh_growthReq.subSoil.darkSteel=下方需要玄钢块才能生长
+cropsnh_growthReq.subSoil.stainlessSteel=下方需要不锈钢块才能生长
 
 # 继承自基础模组，其语言文件尚未翻译这一条
 cropsnh_growthReq.subSoil.chrome=下方需要铬块才能生长

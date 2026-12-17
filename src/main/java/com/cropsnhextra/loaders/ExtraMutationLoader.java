@@ -3,10 +3,15 @@ package com.cropsnhextra.loaders;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.ADDICTIVE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.BERRY;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.CRYSTALLINE;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.EDIBLE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.FIERY;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.FLOWER;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.MAGICAL;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.METALLIC;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.OIL;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SHINY;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SILK;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.STICKY;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SULFUR;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.STONE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.WHITE;
@@ -57,6 +62,7 @@ public final class ExtraMutationLoader {
         registerGemMutations();
         registerMineralMutations();
         registerGasBerryMutations();
+        registerBeeMutations();
     }
 
     private static void registerGemMutations() {
@@ -322,5 +328,77 @@ public final class ExtraMutationLoader {
         registerPool(ExtraCrops.AceticAcidBerry, BERRY);
         registerPool(ExtraCrops.EthenoneBerry, BERRY);
         registerPool(ExtraCrops.CombustionPromoterBerry, BERRY, FIERY);
+    }
+
+    /**
+     * The bee themed entry tier: honey, the bee items and the five bee themed solids.
+     *
+     * <p>
+     * All of these are normal LV and MV products, so unlike the chemical berries they are ordinary crossbreeding
+     * targets: they join the pools their products belong to and their deterministic recipes are not machine-only. A
+     * player with a basic farm can reach them; the breeder is only needed to hit an exact pairing.
+     */
+    private static void registerBeeMutations() {
+        // Honey: the farmed fluid. The sugar cane stands in for the nectar and the glowflower for the hive.
+        registerPool(ExtraCrops.HoneyBerry, BERRY, EDIBLE);
+        registerMutation(new CropMutation(ExtraCrops.HoneyBerry, CropsNHCrops.SugarCane, CropsNHCrops.Glowflower));
+
+        // Beeswax: the bee's first solid product, so it descends from the honey berry.
+        registerPool(ExtraCrops.Beeswax, BERRY);
+        registerMutation(new CropMutation(ExtraCrops.Beeswax, ExtraCrops.HoneyBerry, CropsNHCrops.Shimmerleaf));
+
+        // Royal jelly: the second bee solid, bred from honey and wax.
+        registerPool(ExtraCrops.RoyalJelly, BERRY);
+        registerMutation(new CropMutation(ExtraCrops.RoyalJelly, ExtraCrops.HoneyBerry, ExtraCrops.Beeswax));
+
+        // Pollen: the flower product, bred from wax and the glowflower.
+        registerPool(ExtraCrops.Pollen, BERRY, FLOWER);
+        registerMutation(new CropMutation(ExtraCrops.Pollen, ExtraCrops.Beeswax, CropsNHCrops.Glowflower));
+
+        // Propolis: the resin, bred from wax and the sticky cane.
+        registerPool(ExtraCrops.Propolis, BERRY);
+        registerMutation(new CropMutation(ExtraCrops.Propolis, ExtraCrops.Beeswax, CropsNHCrops.StickyCane));
+
+        // Silk: the string product, bred from wax and cotton.
+        registerPool(ExtraCrops.Silk, BERRY, SILK);
+        registerMutation(new CropMutation(ExtraCrops.Silk, ExtraCrops.Beeswax, CropsNHCrops.Cotton));
+
+        // Rubber: the sticky tree product, bred from the sticky cane and the oil berry.
+        registerPool(ExtraCrops.Rubber, BERRY, STICKY);
+        registerMutation(new CropMutation(ExtraCrops.Rubber, CropsNHCrops.StickyCane, CropsNHCrops.OilBerry));
+
+        // Certus quartz: the crystal of the bee line, bred from the oil berry and the shimmerleaf.
+        registerPool(ExtraCrops.CertusQuartz, CRYSTALLINE, SHINY);
+        registerMutation(new CropMutation(ExtraCrops.CertusQuartz, CropsNHCrops.OilBerry, CropsNHCrops.Shimmerleaf));
+
+        // Firestone: the volcanic mineral, bred from the cinderpearl and the oil berry.
+        registerPool(ExtraCrops.Firestone, STONE, FIERY);
+        registerMutation(new CropMutation(ExtraCrops.Firestone, CropsNHCrops.Cinderpearl, CropsNHCrops.OilBerry));
+
+        // Fluix: the AE2 alloy, bred from certus quartz and the star wart.
+        registerPool(ExtraCrops.Fluix, CRYSTALLINE, SHINY);
+        registerMutation(new CropMutation(ExtraCrops.Fluix, ExtraCrops.CertusQuartz, CropsNHCrops.StarWart));
+
+        // Dark steel: the Ender IO alloy, bred from firestone and the corpse plant.
+        registerPool(ExtraCrops.DarkSteel, STONE, METALLIC);
+        registerMutation(new CropMutation(ExtraCrops.DarkSteel, ExtraCrops.Firestone, CropsNHCrops.Corpseplant));
+
+        // Stainless steel: chrome and magnesium, the two metals this addon already grows.
+        registerPool(ExtraCrops.StainlessSteel, STONE, METALLIC);
+        registerMutation(new CropMutation(ExtraCrops.StainlessSteel, ExtraCrops.Chrome, ExtraCrops.Magnesium));
+
+        // Thaumic shards: the primal shards, bred from the magic bean and the shimmerleaf.
+        registerPool(ExtraCrops.ThaumicShards, CRYSTALLINE, MAGICAL);
+        registerMutation(
+            new CropMutation(ExtraCrops.ThaumicShards, CropsNHCrops.ManaBean, CropsNHCrops.Shimmerleaf));
+
+        // Salis mundus: the Thaumcraft catalyst, bred from the shards and the glowflower.
+        registerPool(ExtraCrops.SalisMundus, MAGICAL);
+        registerMutation(new CropMutation(ExtraCrops.SalisMundus, ExtraCrops.ThaumicShards, CropsNHCrops.Glowflower));
+
+        // Enchanting drops: the MagicBees drop, bred from the shards and the star wart.
+        registerPool(ExtraCrops.EnchantingDrops, MAGICAL, SHINY);
+        registerMutation(
+            new CropMutation(ExtraCrops.EnchantingDrops, ExtraCrops.ThaumicShards, CropsNHCrops.StarWart));
     }
 }

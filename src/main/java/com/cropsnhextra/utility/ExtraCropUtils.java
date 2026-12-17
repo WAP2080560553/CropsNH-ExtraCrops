@@ -1,5 +1,6 @@
 package com.cropsnhextra.utility;
 
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
@@ -7,6 +8,7 @@ import com.gtnewhorizon.cropsnh.api.CropCard;
 import com.gtnewhorizon.cropsnh.utility.CropsNHUtils;
 import com.gtnewhorizon.cropsnh.utility.LogHelper;
 
+import cpw.mods.fml.common.registry.GameRegistry;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTOreDictUnificator;
@@ -47,6 +49,22 @@ public final class ExtraCropUtils {
     /** Chunk of {@code material}, or null when the material has no such variant. */
     public static ItemStack rawOre(Materials material, int amount) {
         return lookup(OrePrefixes.rawOre, material, amount);
+    }
+
+    /**
+     * Looks up an item by registry name in another mod without creating a hard compile-time dependency.
+     *
+     * @param modId  mod id owning the item
+     * @param name   item registry name
+     * @param amount stack size
+     * @param meta   metadata value
+     * @return the stack, or null when the mod or item is absent
+     */
+    public static ItemStack modItem(String modId, String name, int amount, int meta) {
+        Item item = GameRegistry.findItem(modId, name);
+        if (item == null) return null;
+        ItemStack stack = new ItemStack(item, amount, meta);
+        return CropsNHUtils.isStackInvalid(stack) ? null : stack;
     }
 
     private static ItemStack lookup(OrePrefixes prefix, Materials material, int amount) {

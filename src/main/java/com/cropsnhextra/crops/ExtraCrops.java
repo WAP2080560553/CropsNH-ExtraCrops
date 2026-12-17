@@ -7,6 +7,15 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
+import com.cropsnhextra.crops.bee.CropBeeswax;
+import com.cropsnhextra.crops.bee.CropEnchantingDrops;
+import com.cropsnhextra.crops.bee.CropPollen;
+import com.cropsnhextra.crops.bee.CropPropolis;
+import com.cropsnhextra.crops.bee.CropRoyalJelly;
+import com.cropsnhextra.crops.bee.CropRubber;
+import com.cropsnhextra.crops.bee.CropSalisMundus;
+import com.cropsnhextra.crops.bee.CropSilk;
+import com.cropsnhextra.crops.bee.CropThaumicShards;
 import com.cropsnhextra.crops.berries.CropArgonBerry;
 import com.cropsnhextra.crops.berries.CropAceticAcidBerry;
 import com.cropsnhextra.crops.berries.CropBenzeneBerry;
@@ -17,6 +26,7 @@ import com.cropsnhextra.crops.berries.CropEthenoneBerry;
 import com.cropsnhextra.crops.berries.CropHeavyFuelBerry;
 import com.cropsnhextra.crops.berries.CropHeliumBerry;
 import com.cropsnhextra.crops.berries.CropHighCetaneDieselBerry;
+import com.cropsnhextra.crops.berries.CropHoneyBerry;
 import com.cropsnhextra.crops.berries.CropHydrogenBerry;
 import com.cropsnhextra.crops.berries.CropHydricSulfideBerry;
 import com.cropsnhextra.crops.berries.CropKryptonBerry;
@@ -34,6 +44,8 @@ import com.cropsnhextra.crops.berries.CropXenonBerry;
 import com.cropsnhextra.crops.gems.CropAmber;
 import com.cropsnhextra.crops.gems.CropAmethyst;
 import com.cropsnhextra.crops.gems.CropBlueTopaz;
+import com.cropsnhextra.crops.gems.CropCertusQuartz;
+import com.cropsnhextra.crops.gems.CropFluix;
 import com.cropsnhextra.crops.gems.CropGrossular;
 import com.cropsnhextra.crops.gems.CropJade;
 import com.cropsnhextra.crops.gems.CropOpal;
@@ -41,9 +53,12 @@ import com.cropsnhextra.crops.gems.CropTopaz;
 import com.cropsnhextra.crops.minerals.CropBorax;
 import com.cropsnhextra.crops.minerals.CropChrome;
 import com.cropsnhextra.crops.minerals.CropCryolite;
+import com.cropsnhextra.crops.minerals.CropDarkSteel;
+import com.cropsnhextra.crops.minerals.CropFirestone;
 import com.cropsnhextra.crops.minerals.CropLepidolite;
 import com.cropsnhextra.crops.minerals.CropMagnesium;
 import com.cropsnhextra.crops.minerals.CropSpodumene;
+import com.cropsnhextra.crops.minerals.CropStainlessSteel;
 import com.cropsnhextra.crops.minerals.CropTalc;
 import com.cropsnhextra.crops.minerals.CropZeolite;
 import com.gtnewhorizon.cropsnh.api.ICropCard;
@@ -133,6 +148,23 @@ public final class ExtraCrops {
     // the generator additive brewed from the gas berries
     public static ExtraCropCard CombustionPromoterBerry;
 
+    // the bee themed crops: honey berry, the bee items and the five bee themed solids
+    public static ExtraCropCard HoneyBerry;
+    public static ExtraCropCard Beeswax;
+    public static ExtraCropCard RoyalJelly;
+    public static ExtraCropCard Pollen;
+    public static ExtraCropCard Propolis;
+    public static ExtraCropCard Silk;
+    public static ExtraCropCard Rubber;
+    public static ExtraCropCard CertusQuartz;
+    public static ExtraCropCard Firestone;
+    public static ExtraCropCard Fluix;
+    public static ExtraCropCard DarkSteel;
+    public static ExtraCropCard StainlessSteel;
+    public static ExtraCropCard ThaumicShards;
+    public static ExtraCropCard SalisMundus;
+    public static ExtraCropCard EnchantingDrops;
+
     /**
      * Instantiates every crop above.
      *
@@ -185,6 +217,22 @@ public final class ExtraCrops {
         TetranitromethaneBerry = new CropTetranitromethaneBerry();
         HighCetaneDieselBerry = new CropHighCetaneDieselBerry();
         CombustionPromoterBerry = new CropCombustionPromoterBerry();
+
+        HoneyBerry = new CropHoneyBerry();
+        Beeswax = new CropBeeswax();
+        RoyalJelly = new CropRoyalJelly();
+        Pollen = new CropPollen();
+        Propolis = new CropPropolis();
+        Silk = new CropSilk();
+        Rubber = new CropRubber();
+        CertusQuartz = new CropCertusQuartz();
+        Firestone = new CropFirestone();
+        Fluix = new CropFluix();
+        DarkSteel = new CropDarkSteel();
+        StainlessSteel = new CropStainlessSteel();
+        ThaumicShards = new CropThaumicShards();
+        SalisMundus = new CropSalisMundus();
+        EnchantingDrops = new CropEnchantingDrops();
 
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
@@ -269,6 +317,22 @@ public final class ExtraCrops {
         crops.add(TetranitromethaneBerry);
         crops.add(HighCetaneDieselBerry);
         crops.add(CombustionPromoterBerry);
+
+        crops.add(HoneyBerry);
+        crops.add(Beeswax);
+        crops.add(RoyalJelly);
+        crops.add(Pollen);
+        crops.add(Propolis);
+        crops.add(Silk);
+        crops.add(Rubber);
+        crops.add(CertusQuartz);
+        crops.add(Firestone);
+        crops.add(Fluix);
+        crops.add(DarkSteel);
+        crops.add(StainlessSteel);
+        crops.add(ThaumicShards);
+        crops.add(SalisMundus);
+        crops.add(EnchantingDrops);
         return crops;
     }
 }

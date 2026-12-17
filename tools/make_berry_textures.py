@@ -163,6 +163,12 @@ GASES = {
     # combustion promoter is the generator additive; a vivid spring green sits clear of argon's
     # muted green and hydric sulfide's pale mint in both hue and lightness.
     "combustionPromoterBerry": (150.0, 0.85, 0.34, 0.68),
+
+    # --- the bee themed berries ---
+    # honey is a golden amber-yellow. It must clear helium (a pale yellow at hue 58) and light fuel
+    # (an amber at hue 34), which sit on either side of it in hue; this saturated golden ramp lands
+    # about 76 from its closest neighbour, well above the 50 minimum.
+    "honeyBerry": (48.0, 1.00, 0.45, 0.65),
 }
 
 

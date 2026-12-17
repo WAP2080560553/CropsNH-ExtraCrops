@@ -52,6 +52,7 @@ BERRIES = [
     "tetranitromethaneBerry",
     "highCetaneDieselBerry",
     "combustionPromoterBerry",
+    "honeyBerry",
 ]
 
 STAGES = (1, 2, 3, 4)

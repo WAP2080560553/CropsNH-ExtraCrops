@@ -82,6 +82,15 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant lepidoliteLeaf = new ExtraMaterialLeafVariant(FIRST_ID + 36, "lepidoliteLeaf", "lepidolite");
     public static final ExtraMaterialLeafVariant zeoliteLeaf    = new ExtraMaterialLeafVariant(FIRST_ID + 37, "zeoliteLeaf",    "zeolite");
     public static final ExtraMaterialLeafVariant talcLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 38, "talcLeaf",       "talc");
+
+    // The bee themed crops. honeyBerry is a berry variant; the five leaves belong to the certus quartz, firestone,
+    // fluix, dark steel and stainless steel crops. Their meta ids continue at 74.
+    public static final ExtraMaterialLeafVariant honeyBerry         = new ExtraMaterialLeafVariant(FIRST_ID + 39, "honeyBerry",         "honey");
+    public static final ExtraMaterialLeafVariant certusQuartzLeaf   = new ExtraMaterialLeafVariant(FIRST_ID + 40, "certusQuartzLeaf",   "certusQuartz");
+    public static final ExtraMaterialLeafVariant firestoneLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 41, "firestoneLeaf",      "firestone");
+    public static final ExtraMaterialLeafVariant fluixLeaf          = new ExtraMaterialLeafVariant(FIRST_ID + 42, "fluixLeaf",          "fluix");
+    public static final ExtraMaterialLeafVariant darkSteelLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 43, "darkSteelLeaf",      "darkSteel");
+    public static final ExtraMaterialLeafVariant stainlessSteelLeaf = new ExtraMaterialLeafVariant(FIRST_ID + 44, "stainlessSteelLeaf", "stainlessSteel");
     // spotless:on
 
     /**
@@ -137,5 +146,13 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(lepidoliteLeaf);
         ItemMaterialLeaf.registerVariant(zeoliteLeaf);
         ItemMaterialLeaf.registerVariant(talcLeaf);
+
+        // The bee themed crops.
+        ItemMaterialLeaf.registerVariant(honeyBerry);
+        ItemMaterialLeaf.registerVariant(certusQuartzLeaf);
+        ItemMaterialLeaf.registerVariant(firestoneLeaf);
+        ItemMaterialLeaf.registerVariant(fluixLeaf);
+        ItemMaterialLeaf.registerVariant(darkSteelLeaf);
+        ItemMaterialLeaf.registerVariant(stainlessSteelLeaf);
     }
 }

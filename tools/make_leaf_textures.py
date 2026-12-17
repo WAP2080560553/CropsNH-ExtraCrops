@@ -49,6 +49,16 @@ LEAVES = {
     "lepidoliteLeaf": (240, 50, 140),
     "zeoliteLeaf": (240, 230, 230),
     "talcLeaf": (90, 180, 90),
+
+    # --- 0.0.13: the LV~MV bee themed solid crops ---
+    # Certus quartz and firestone are the two LV materials; fluix, dark steel and stainless steel are
+    # the MV ones. Fluix carries no setARGB in GT5U 5.09.54.277, so it falls back to the builder's
+    # default white; the remaining four are the RGB halves of their own setARGB values.
+    "certusQuartzLeaf": (210, 210, 230),
+    "firestoneLeaf": (200, 20, 0),
+    "fluixLeaf": (255, 255, 255),
+    "darkSteelLeaf": (80, 70, 80),
+    "stainlessSteelLeaf": (200, 200, 220),
 }
 
 TRANSPARENT_INDEX = 0

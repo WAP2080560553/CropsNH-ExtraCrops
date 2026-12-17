@@ -48,8 +48,13 @@ def fruit_mean(path):
 
 
 def main():
+    # The item folder also holds the material leaves of the solid crops. They are a different shape and a
+    # different palette, and comparing them against berries says nothing about whether a player can tell two
+    # berries apart, so only the berry sprites take part in the check.
     names = sorted(
-        os.path.splitext(name)[0] for name in os.listdir(ITEMS) if name.endswith(".png")
+        os.path.splitext(name)[0]
+        for name in os.listdir(ITEMS)
+        if name.endswith("Berry.png")
     )
     means = {}
     print("%-16s %-22s %s" % ("berry", "mean fruit rgb", "hls"))

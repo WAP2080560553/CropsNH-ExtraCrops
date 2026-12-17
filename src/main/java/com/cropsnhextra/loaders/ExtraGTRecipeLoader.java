@@ -95,6 +95,11 @@ public final class ExtraGTRecipeLoader {
         centrifugeLeaf(ExtraMaterialLeafVariants.lepidoliteLeaf, Materials.Lepidolite);
         centrifugeLeaf(ExtraMaterialLeafVariants.zeoliteLeaf, Materials.Zeolite);
         centrifugeLeaf(ExtraMaterialLeafVariants.talcLeaf, Materials.Talc);
+        centrifugeLeaf(ExtraMaterialLeafVariants.certusQuartzLeaf, Materials.CertusQuartz);
+        centrifugeLeaf(ExtraMaterialLeafVariants.firestoneLeaf, Materials.Firestone);
+        centrifugeLeaf(ExtraMaterialLeafVariants.fluixLeaf, Materials.Fluix);
+        centrifugeLeaf(ExtraMaterialLeafVariants.darkSteelLeaf, Materials.DarkSteel);
+        centrifugeLeaf(ExtraMaterialLeafVariants.stainlessSteelLeaf, Materials.StainlessSteel);
     }
 
     /** One leaf in, nine dust out, LV, twenty seconds. */
@@ -180,5 +185,10 @@ public final class ExtraGTRecipeLoader {
             ExtraMaterialLeafVariants.combustionPromoterBerry,
             ExtraGasFluids.byName("combustionpromotor", 1000),
             22);
+
+        // The honey berry extracts into Forestry's honey fluid. It is a bee product rather than a GregTech
+        // material, so the fluid is looked up by registry name; six seconds puts it just above the two refinery
+        // fuels, which is where a farmed LV product belongs.
+        extraction(ExtraMaterialLeafVariants.honeyBerry, ExtraGasFluids.byName("for.honey", 1000), 6);
     }
 }

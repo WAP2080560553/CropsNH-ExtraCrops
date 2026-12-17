@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 39 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果，以及一种助燃剂浆果。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 54 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，以及 0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴）。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@
 
 CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 39 种：
+这个附属模组补上 54 种：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
@@ -23,6 +23,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 燃油浆果 | 轻燃油、重燃油 | 2 |
 | 化学浆果 | 柴油、硝酸、乙酸、硫化氢、硫酸、乙烯酮、四硝基甲烷、高十六烷值柴油 | 8 |
 | 助燃剂浆果 | 助燃剂 | 1 |
+| 蜜蜂主题（0.0.13） | 蜂蜜浆果；蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶；赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢；神秘碎片、世界盐、蕴魔液滴 | 15 |
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
@@ -153,6 +154,30 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 配方里的液氧和二氧化氮直接复用已有的氧气浆果种子与氮气浆果种子，不再为它们另加配方；硝石（硝石粉/硝酸钠粉）和乙酸浆果用的碳粉一样，作为繁殖机催化剂。
 
+### 蜜蜂主题作物（0.0.13）
+
+按蜜蜂育种章节的产物新增 15 种 LV~MV 作物：1 种浆果（蜂蜜浆果）和 14 种固体/物品作物。全部走确定性机器繁殖，不进杂交池；其中 LV/MV 入门作物也保留了确定性父母组合。
+
+| 作物 | 类型 | 产物 | 繁殖电压 | 父母本 | 基础收获 |
+|---|---|---|---|---|---|
+| 蜂蜜浆果 | 浆果 | 1000 mB 蜂蜜（`for.honey`） | LV | 甘蔗（SugarCane）+ 微光叶（Shimmerleaf） | 2 个 |
+| 蜂蜡 | 物品 | Forestry 蜂蜡 | LV | 蜂蜜浆果 + 微光叶 | 2 个 |
+| 蜂王浆 | 物品 | Forestry 蜂王浆 | LV | 蜂蜜浆果 + 蜂蜡 | 2 个 |
+| 花粉 | 物品 | Forestry 花粉（meta 0） | LV | 蜂蜡 + 荧光花 | 2 个 |
+| 蜂胶 | 物品 | Forestry 蜂胶（meta 0） | LV | 蜂蜡 + 粘性蔗 | 2 个 |
+| 丝缕 | 物品 | Forestry 丝缕（`craftingMaterial` meta 2） | LV | 蜂蜡 + 棉花 | 2 个 |
+| 橡胶 | 物品 | IC2 橡胶 | LV | 粘性蔗 + 石油浆果 | 2 个 |
+| 赛特斯石英 | 宝石 | 赛特斯石英叶 → 离心 9 粉 | LV | 石油浆果 + 微光叶 | 4 叶 |
+| 火石 | 矿物 | 火石叶 → 离心 9 粉 | LV | 烬珍珠 + 石油浆果 | 4 叶 |
+| 福鲁伊克斯 | 宝石 | 福鲁伊克斯叶 → 离心 9 粉 | MV | 赛特斯石英 + 星疮 | 4 叶 |
+| 玄钢 | 矿物 | 玄钢叶 → 离心 9 粉 | MV | 火石 + 尸骨草 | 4 叶 |
+| 不锈钢 | 矿物 | 不锈钢叶 → 离心 9 粉 | MV | 铬 + 镁 | 4 叶 |
+| 神秘碎片 | 物品 | 7 种神秘碎片（风/火/水/地/秩序/混沌/平衡），每种概率均分，平均每次收获 2 个 | MV | 魔法豆 + 微光叶 | 2 个（平均） |
+| 世界盐 | 物品 | 神秘时代世界盐（`ItemResource` meta 14） | MV | 神秘碎片 + 荧光花 | 2 个 |
+| 蕴魔液滴 | 物品 | 魔法蜜蜂蕴魔液滴（`drop` meta 0） | MV | 神秘碎片 + 星疮 | 2 个 |
+
+蜂蜜浆果是石油浆果的变种，果肉改成蜂蜜金色，流体提取机 LV、6 秒换 1000 mB 蜂蜜，种植条件照抄石油浆果（tier 8、1200 tick、石油底土），并加入浆果池与食用池（`BERRY`、`EDIBLE`）可普通杂交。物品作物生长在泥土/草方块（`dirtGrass`）上，种子生成机的复制催化剂为产物自身（1 个）。5 种新固体作物沿用 0.0.12 的规则：掉落 4 个对应材料叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉；新增 5 个叶子变体（meta 75–79，贴图沿用白钨叶轮廓、颜色为对应 GT 粉颜色，福鲁伊克斯取 GT 默认白色）与 5 种新底土（赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢）。物品通过注册名解析（Forestry、IC2、Thaumcraft、MagicBees），不增加编译期依赖。
+
 ### 需要什么
 
 | | |
@@ -170,14 +195,14 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 怎么玩
 
-- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。15 种固体作物每次收获 4 个对应材料的叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉。
+- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。20 种固体作物（原 15 种 + 0.0.13 的 5 种）每次收获 4 个对应材料的叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉；0.0.13 的物品作物种在泥土/草方块上，每次收获 2 个对应物品（神秘碎片为 7 种均分、平均 2 个）。
 - **杂交**：钙铝榴石在成瘾物池（`ADDICTIVE`），铬、镁在矿物池和金属池里；LV/MV 的 15 种入门浆果（氧气、氢气、氯气、氮气、氦气、天然气、苯、轻燃油、重燃油、硫化氢、硫酸、柴油、乙酸、乙烯酮、助燃剂）加入了浆果池（部分另在石油/硫/烈焰池），可以靠普通杂交获得。其余 12 种宝石/工业矿物作物（紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、硼砂、冰晶石、锂辉石、锂云母、沸石、滑石）目前没有任何配方，也不进任何杂交池，玩家无法获得，只在 NEI 的作物页里显示。
-- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）；气体浆果和燃油浆果的父母本已改成花主题（见上文表格），化学浆果和助燃剂浆果沿用原父母本。燃油浆果和硝酸浆果是三亲本配方，乙酸浆果需要碳粉作催化剂，助燃剂浆果需要硝石粉或硝酸钠粉作催化剂。HV 及以上的浆果（硝酸、四硝基甲烷、高十六烷值柴油、氩气、氡、氖、氪、氙、奥加涅松）**只有**机器繁殖这一条路。
-- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（钙铝榴石、铬、镁、13 种气体浆果、2 种燃油浆果、8 种化学浆果和 1 种助燃剂浆果），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。15 个叶子离心配方（1 叶 → 9 粉，LV，20 秒）同样能在 NEI 查到。
+- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）；气体浆果和燃油浆果的父母本已改成花主题（见上文表格），化学浆果和助燃剂浆果沿用原父母本。燃油浆果和硝酸浆果是三亲本配方，乙酸浆果需要碳粉作催化剂，助燃剂浆果需要硝石粉或硝酸钠粉作催化剂。HV 及以上的浆果（硝酸、四硝基甲烷、高十六烷值柴油、氩气、氡、氖、氪、氙、奥加涅松）**只有**机器繁殖这一条路。0.0.13 的 15 种蜜蜂主题作物同样只走确定性机器繁殖（不进杂交池），父母本见上表。
+- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（原有 27 种 + 0.0.13 的 15 种，共 42 种），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。20 个叶子离心配方（1 叶 → 9 粉，LV，20 秒）同样能在 NEI 查到。
 
 ### 版本号
 
-`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
+`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`、`0.0.13-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
 
 ### 许可
 
@@ -191,7 +216,7 @@ LGPL-3.0，和 CropsNH 一致。这个模组只调用 CropsNH 的公开 API，�
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 39 more:
+This addon adds 54 more:
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -202,6 +227,7 @@ This addon adds 39 more:
 | Fuel berries | Light Fuel, Heavy Fuel | 2 |
 | Chemical berries | Diesel, Nitric Acid, Acetic Acid, Hydric Sulfide, Sulfuric Acid, Ethenone, Tetranitromethane, High Cetane Diesel | 8 |
 | Combustion promoter berry | Combustion Promoter | 1 |
+| Bee themed (0.0.13) | Honey Berry; Beeswax, Royal Jelly, Pollen, Propolis, Silk, Rubber; Certus Quartz, Firestone, Fluix, Dark Steel, Stainless Steel; Thaumic Shards, Salis Mundus, Enchanting Drops | 15 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
 
@@ -262,7 +288,7 @@ Growing conditions are copied from the oil berry: tier 8, 1200 ticks to mature, 
 
 ![Gas berry texture preview](docs/berry-textures-preview.png)
 
-One berry per row: four growth stages, then the berry item. All twenty-four (13 gases, 2 fuels, 8 chemicals and the combustion promoter) reuse the oil berry's pixels exactly, re-colouring only its brown flesh to the product's own colour; the outline, the foliage and each pixel's own shading are kept, so they read as variants of one plant rather than twenty-four unrelated crops.
+One berry per row: four growth stages, then the berry item. All twenty-five (13 gases, 2 fuels, 8 chemicals, the combustion promoter and honey) reuse the oil berry's pixels exactly, re-colouring only its brown flesh to the product's own colour; the outline, the foliage and each pixel's own shading are kept, so they read as variants of one plant rather than twenty-five unrelated crops.
 
 Xenon and oganesson share one RGBA triple in BartWorks, so their berry hues are pulled apart on purpose: two berries drawn identically would be indistinguishable in a seed analyzer's preview.
 
@@ -332,6 +358,30 @@ The recipe is one LV fluid extraction per berry and the oil berry's growing cond
 
 The liquid oxygen and nitrogen dioxide of the pack recipe reuse the existing oxygen berry and nitrogen berry seeds, so no separate recipe is added for them; the nitrate is supplied as a breeding catalyst, the same way the acetic acid berry takes carbon dust.
 
+### Bee themed crops (0.0.13)
+
+Fifteen LV~MV crops taken from the bee breeding chapter's products: one berry (honey berry) and fourteen solid or item crops. All of them are bred deterministically in the crop breeder and none joins a mutation pool; the LV and MV entries keep their deterministic parent pairs.
+
+| Crop | Kind | Product | Breeder | Parents | Base harvest |
+|---|---|---|---|---|---|
+| Honey Berry | Berry | 1000 mB honey (`for.honey`) | LV | Sugar Cane + Shimmerleaf | 2 |
+| Beeswax | Item | Forestry beeswax | LV | Honey Berry + Shimmerleaf | 2 |
+| Royal Jelly | Item | Forestry royal jelly | LV | Honey Berry + Beeswax | 2 |
+| Pollen | Item | Forestry pollen (meta 0) | LV | Beeswax + Glowflower | 2 |
+| Propolis | Item | Forestry propolis (meta 0) | LV | Beeswax + Sticky Cane | 2 |
+| Silk | Item | Forestry silk wisp (`craftingMaterial` meta 2) | LV | Beeswax + Cotton | 2 |
+| Rubber | Item | IC2 rubber | LV | Sticky Cane + Oil Berry | 2 |
+| Certus Quartz | Gem | Certus Quartz Leaf → 9 dust by centrifuge | LV | Oil Berry + Shimmerleaf | 4 leaves |
+| Firestone | Mineral | Firestone Leaf → 9 dust by centrifuge | LV | Cinderpearl + Oil Berry | 4 leaves |
+| Fluix | Gem | Fluix Leaf → 9 dust by centrifuge | MV | Certus Quartz + Star Wart | 4 leaves |
+| Dark Steel | Mineral | Dark Steel Leaf → 9 dust by centrifuge | MV | Firestone + Corpseplant | 4 leaves |
+| Stainless Steel | Mineral | Stainless Steel Leaf → 9 dust by centrifuge | MV | Chrome + Magnesium | 4 leaves |
+| Thaumic Shards | Item | The seven Thaumcraft shards (air, fire, water, earth, order, chaos, balanced) in equal shares, two on average per harvest | MV | Mana Bean + Shimmerleaf | 2 (average) |
+| Salis Mundus | Item | Thaumcraft salis mundus (`ItemResource` meta 14) | MV | Thaumic Shards + Glowflower | 2 |
+| Enchanting Drops | Item | MagicBees enchanting drop (`drop` meta 0) | MV | Thaumic Shards + Star Wart | 2 |
+
+The honey berry is an oil berry variant with golden honey flesh: LV fluid extraction, 6 s, one berry for 1000 mB honey, and the oil berry's growing conditions (tier 8, 1200 ticks, oil sub-soil); it joins the berry and edible pools (`BERRY`, `EDIBLE`) so it can be crossbred normally. Item crops grow on dirt and grass (`dirtGrass`), drop two items per harvest, and use the product itself (one item) as the seed generator's duplication catalyst. The five new solid crops follow the 0.0.12 rule: four material leaves per harvest, one leaf centrifuges (LV, 20 s) into nine dust; five leaf variants were added (meta 75–79, the scheelinium leaf silhouette with each material's GT dust colour, Fluix taking GT's default white) and five sub-soils (certus quartz, firestone, fluix, dark steel, stainless steel). Items are resolved by registry name (Forestry, IC2, Thaumcraft, MagicBees), so no compile-time dependency is added.
+
 ### Requirements
 
 | | |
@@ -349,14 +399,14 @@ The liquid oxygen and nitrogen dioxide of the pack recipe reuse the existing oxy
 
 ### How it plays
 
-- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too. The 15 solid crops harvest 4 material leaves each, and a centrifuge turns one leaf into 9 dust (LV, 20 s).
+- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too. The 20 solid crops (the original 15 plus the five from 0.0.13) harvest 4 material leaves each, and a centrifuge turns one leaf into 9 dust (LV, 20 s); the 0.0.13 item crops grow on dirt and grass and drop two items per harvest (the thaumic shards crop splits its two between the seven shards).
 - **Crossbreeding**: grossular sits in the addictive pool (`ADDICTIVE`), chrome and magnesium in the mineral and metal pools; the 15 LV/MV entry berries (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide, sulfuric acid, diesel, acetic acid, ethenone and combustion promoter) join the berry pool (some also the oil, sulfur or fiery pools) and can be crossbred in world. The other twelve gem and industrial-mineral crops (amethyst, topaz, opal, jade, amber, blue topaz, borax, cryolite, spodumene, lepidolite, zeolite, talc) have no recipes and join no pool right now: they are unobtainable and only appear on NEI's crop pages.
-- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant; the gas and fuel berries have flower-themed parents now (see the tables above), while the chemical berries and the combustion promoter berry keep their original parents. The fuel berries and the nitric acid berry are three-parent recipes, the acetic acid berry needs carbon dust as a catalyst, and the combustion promoter berry needs saltpeter or sodium nitrate dust as a catalyst. The HV and above berries (nitric acid, tetranitromethane, high cetane diesel, argon, radon, neon, krypton, xenon and oganesson) are **only** obtainable through the breeder.
-- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (grossular, chrome, magnesium, the 13 gas berries, the 2 fuel berries, the 8 chemical berries and the 1 combustion promoter berry), with full NEI recipes; the twelve placeholder crops never appear in machine recipes. The 15 leaf centrifuge recipes (1 leaf → 9 dust, LV, 20 s) show up in NEI as well.
+- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant; the gas and fuel berries have flower-themed parents now (see the tables above), while the chemical berries and the combustion promoter berry keep their original parents. The fuel berries and the nitric acid berry are three-parent recipes, the acetic acid berry needs carbon dust as a catalyst, and the combustion promoter berry needs saltpeter or sodium nitrate dust as a catalyst. The HV and above berries (nitric acid, tetranitromethane, high cetane diesel, argon, radon, neon, krypton, xenon and oganesson) are **only** obtainable through the breeder. The 15 bee themed crops of 0.0.13 are breeder-only too (no mutation pool); their parent pairs are in the table above.
+- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (the original 27 plus the 15 from 0.0.13, 42 in all), with full NEI recipes; the twelve placeholder crops never appear in machine recipes. The 20 leaf centrifuge recipes (1 leaf → 9 dust, LV, 20 s) show up in NEI as well.
 
 ### Versioning
 
-`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
+`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, `0.0.13-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
 
 ### License
 
@@ -371,6 +421,6 @@ LGPL-3.0, matching CropsNH. This addon calls the base mod's public API only; no 
 
 Gradle itself needs Java 25; the mod compiles for Java 8 through the toolchain block in `build.gradle`.
 
-Textures are generated from the base mod's own sprites by three scripts (all need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, `tools/make_berry_textures.py` for the twenty-four berry crops (13 gas, 2 fuel, 8 chemical, 1 combustion promoter), and `tools/make_leaf_textures.py` for the 15 material leaves dropped by the solid crops (the scheelinium leaf silhouette with the brown palette replaced by each material's GT dust colour). `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
+Textures are generated from the base mod's own sprites by three scripts (all need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, `tools/make_berry_textures.py` for the twenty-five berry crops (13 gas, 2 fuel, 8 chemical, 1 combustion promoter and 1 honey berry), and `tools/make_leaf_textures.py` for the 20 material leaves dropped by the solid crops (the scheelinium leaf silhouette with the brown palette replaced by each material's GT dust colour). `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
 
-Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart the twenty-four berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.
+Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart the twenty-five berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.
