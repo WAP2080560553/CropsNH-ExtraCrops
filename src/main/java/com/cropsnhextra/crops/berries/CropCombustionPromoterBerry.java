@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Combustion promoter berry crop.
@@ -22,6 +23,7 @@ public class CropCombustionPromoterBerry extends ExtraCropBaseBerry {
             ExtraMaterialLeafVariants.combustionPromoterBerry,
             new Color(0x0DA057),
             new Color(0x68F3AD),
-            8);
+            8,
+            VoltageIndex.MV);
     }
 }

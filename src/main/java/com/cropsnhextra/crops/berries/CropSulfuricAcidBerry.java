@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Sulfuric acid berry crop.
@@ -20,6 +21,7 @@ public class CropSulfuricAcidBerry extends ExtraCropBaseBerry {
             ExtraMaterialLeafVariants.sulfuricAcidBerry,
             new Color(0xBF3EEA),
             new Color(0xDD9AF4),
-            8);
+            8,
+            VoltageIndex.LV);
     }
 }

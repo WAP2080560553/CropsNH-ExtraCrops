@@ -22,6 +22,9 @@ import gregtech.api.util.GTOreDictUnificator;
  */
 public final class ExtraCropUtils {
 
+    /** How many material leaves a solid crop drops per harvest. One leaf centrifuges into nine dust. */
+    public static final int LEAF_DROP_AMOUNT = 4;
+
     private ExtraCropUtils() {}
 
     // region item lookups

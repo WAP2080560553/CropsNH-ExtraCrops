@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Natural gas berry crop.
@@ -20,6 +21,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropNaturalGasBerry extends ExtraCropBaseBerry {
 
     public CropNaturalGasBerry() {
-        super("naturalGasBerry", ExtraMaterialLeafVariants.naturalGasBerry, new Color(0xCFCFC4), new Color(0xEDEDE4));
+        super(
+            "naturalGasBerry",
+            ExtraMaterialLeafVariants.naturalGasBerry,
+            new Color(0xCFCFC4),
+            new Color(0xEDEDE4),
+            2,
+            VoltageIndex.LV);
     }
 }

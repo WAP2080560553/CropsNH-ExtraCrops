@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseGem;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Amethyst crop.
@@ -20,8 +22,14 @@ import gregtech.api.enums.Materials;
 public class CropAmethyst extends ExtraCropBaseGem {
 
     public CropAmethyst() {
-        super("amethyst", Materials.Amethyst, ExtraSubSoils.amethyst, new Color(0x8F4FBF), new Color(0xC9A0E8));
-
+        super(
+            "amethyst",
+            Materials.Amethyst,
+            ExtraMaterialLeafVariants.amethystLeaf,
+            ExtraSubSoils.amethyst,
+            new Color(0x8F4FBF),
+            new Color(0xC9A0E8),
+            VoltageIndex.LV);
         this.addLikedBiomes(BiomeDictionary.Type.MOUNTAIN, BiomeDictionary.Type.MAGICAL);
     }
 

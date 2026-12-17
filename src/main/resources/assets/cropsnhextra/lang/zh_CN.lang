@@ -86,6 +86,22 @@ item.cropsnh:materialLeaf.tetranitromethaneBerry.name=四硝基甲烷浆果
 item.cropsnh:materialLeaf.highCetaneDieselBerry.name=高十六烷值柴油浆果
 item.cropsnh:materialLeaf.combustionPromoterBerry.name=助燃剂浆果
 
+item.cropsnh:materialLeaf.chromeLeaf.name=铬叶
+item.cropsnh:materialLeaf.magnesiumLeaf.name=镁叶
+item.cropsnh:materialLeaf.grossularLeaf.name=钙铝榴石叶
+item.cropsnh:materialLeaf.amethystLeaf.name=紫水晶叶
+item.cropsnh:materialLeaf.topazLeaf.name=黄玉叶
+item.cropsnh:materialLeaf.opalLeaf.name=蛋白石叶
+item.cropsnh:materialLeaf.jadeLeaf.name=翡翠叶
+item.cropsnh:materialLeaf.amberLeaf.name=琥珀叶
+item.cropsnh:materialLeaf.blueTopazLeaf.name=蓝黄玉叶
+item.cropsnh:materialLeaf.boraxLeaf.name=硼砂叶
+item.cropsnh:materialLeaf.cryoliteLeaf.name=冰晶石叶
+item.cropsnh:materialLeaf.spodumeneLeaf.name=锂辉石叶
+item.cropsnh:materialLeaf.lepidoliteLeaf.name=锂云母叶
+item.cropsnh:materialLeaf.zeoliteLeaf.name=沸石叶
+item.cropsnh:materialLeaf.talcLeaf.name=滑石叶
+
 cropsnh_tooltip.leaf.oxygen=氧气来源
 cropsnh_tooltip.leaf.hydrogen=氢气来源
 cropsnh_tooltip.leaf.chlorine=氯气来源
@@ -111,6 +127,21 @@ cropsnh_tooltip.leaf.ethenone=乙烯酮来源
 cropsnh_tooltip.leaf.tetranitromethane=四硝基甲烷来源
 cropsnh_tooltip.leaf.nitroFuel=高十六烷值柴油来源
 cropsnh_tooltip.leaf.combustionPromoter=助燃剂来源
+cropsnh_tooltip.leaf.chrome=铬来源
+cropsnh_tooltip.leaf.magnesium=镁来源
+cropsnh_tooltip.leaf.grossular=钙铝榴石来源
+cropsnh_tooltip.leaf.amethyst=紫水晶来源
+cropsnh_tooltip.leaf.topaz=黄玉来源
+cropsnh_tooltip.leaf.opal=蛋白石来源
+cropsnh_tooltip.leaf.jade=翡翠来源
+cropsnh_tooltip.leaf.amber=琥珀来源
+cropsnh_tooltip.leaf.blueTopaz=蓝黄玉来源
+cropsnh_tooltip.leaf.borax=硼砂来源
+cropsnh_tooltip.leaf.cryolite=冰晶石来源
+cropsnh_tooltip.leaf.spodumene=锂辉石来源
+cropsnh_tooltip.leaf.lepidolite=锂云母来源
+cropsnh_tooltip.leaf.zeolite=沸石来源
+cropsnh_tooltip.leaf.talc=滑石来源
 
 # --------------------------------------------------------------------------- #
 # 底土需求

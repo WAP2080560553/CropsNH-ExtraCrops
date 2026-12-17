@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Helium berry crop.
@@ -20,6 +21,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropHeliumBerry extends ExtraCropBaseBerry {
 
     public CropHeliumBerry() {
-        super("heliumBerry", ExtraMaterialLeafVariants.heliumBerry, new Color(0xD9C13A), new Color(0xF5E97A));
+        super(
+            "heliumBerry",
+            ExtraMaterialLeafVariants.heliumBerry,
+            new Color(0xD9C13A),
+            new Color(0xF5E97A),
+            2,
+            VoltageIndex.LV);
     }
 }

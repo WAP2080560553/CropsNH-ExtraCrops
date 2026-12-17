@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Hydrogen berry crop.
@@ -19,6 +20,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropHydrogenBerry extends ExtraCropBaseBerry {
 
     public CropHydrogenBerry() {
-        super("hydrogenBerry", ExtraMaterialLeafVariants.hydrogenBerry, new Color(0x1E3FA8), new Color(0x4C7BE0), 8);
+        super(
+            "hydrogenBerry",
+            ExtraMaterialLeafVariants.hydrogenBerry,
+            new Color(0x1E3FA8),
+            new Color(0x4C7BE0),
+            8,
+            VoltageIndex.LV);
     }
 }

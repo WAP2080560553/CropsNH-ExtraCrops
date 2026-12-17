@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseMineral;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Borax crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropBorax extends ExtraCropBaseMineral {
 
     public CropBorax() {
-        super("borax", Materials.Borax, ExtraSubSoils.borax, new Color(0xE8E4D8), new Color(0xFFFFFF));
-
+        super(
+            "borax",
+            Materials.Borax,
+            ExtraMaterialLeafVariants.boraxLeaf,
+            ExtraSubSoils.borax,
+            new Color(0xE8E4D8),
+            new Color(0xFFFFFF),
+            VoltageIndex.LV);
         this.addLikedBiomes(BiomeDictionary.Type.SANDY, BiomeDictionary.Type.DRY);
     }
 

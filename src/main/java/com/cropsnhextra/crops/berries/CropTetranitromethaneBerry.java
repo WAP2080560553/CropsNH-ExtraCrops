@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Tetranitromethane berry crop.
@@ -20,6 +21,7 @@ public class CropTetranitromethaneBerry extends ExtraCropBaseBerry {
             ExtraMaterialLeafVariants.tetranitromethaneBerry,
             new Color(0x494304),
             new Color(0xF2DF0D),
-            8);
+            8,
+            VoltageIndex.HV);
     }
 }

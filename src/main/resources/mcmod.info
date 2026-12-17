@@ -2,7 +2,7 @@
 {
   "modid": "cropsnhextra",
   "name": "CropsNH Extra Crops",
-  "description": "Adds crops to CropsNH: 15 gem, mineral and metal crops on their own sub soils (12 of them NEI-only placeholders with no recipes yet, while grossular grows on stone and drops two crushed grossular ore), plus 13 gas berries, 2 refinery fuel berries, 8 chemical berries and 1 combustion promoter berry that extract GregTech gases, fuels and chemicals.",
+  "description": "Adds crops to CropsNH: 15 gem, mineral and metal crops on their own sub soils (12 of them NEI-only placeholders with no recipes yet), whose harvest is four material leaves that centrifuge into nine dust, plus 13 gas berries, 2 refinery fuel berries, 8 chemical berries and 1 combustion promoter berry that extract GregTech gases, fuels and chemicals. The 27 crops with recipes have breeder voltages calibrated to the tier their product is normally made at; the gas and fuel berries use flower-themed parents and the LV/MV entry berries can also be crossbred.",
   "version": "${version}",
   "mcversion": "${mcversion}",
   "url": "https://github.com/WAP2080560553/CropsNH-ExtraCrops",

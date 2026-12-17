@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseMineral;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Lepidolite crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropLepidolite extends ExtraCropBaseMineral {
 
     public CropLepidolite() {
-        super("lepidolite", Materials.Lepidolite, ExtraSubSoils.lepidolite, new Color(0xC8A8D8), new Color(0xE8D0F0));
-
+        super(
+            "lepidolite",
+            Materials.Lepidolite,
+            ExtraMaterialLeafVariants.lepidoliteLeaf,
+            ExtraSubSoils.lepidolite,
+            new Color(0xC8A8D8),
+            new Color(0xE8D0F0),
+            VoltageIndex.MV);
         this.addLikedBiomes(BiomeDictionary.Type.MOUNTAIN, BiomeDictionary.Type.MAGICAL);
     }
 

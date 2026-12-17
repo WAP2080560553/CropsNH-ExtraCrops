@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Neon berry crop.
@@ -20,6 +21,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropNeonBerry extends ExtraCropBaseBerry {
 
     public CropNeonBerry() {
-        super("neonBerry", ExtraMaterialLeafVariants.neonBerry, new Color(0xB8354F), new Color(0xE36B85));
+        super(
+            "neonBerry",
+            ExtraMaterialLeafVariants.neonBerry,
+            new Color(0xB8354F),
+            new Color(0xE36B85),
+            2,
+            VoltageIndex.EV);
     }
 }

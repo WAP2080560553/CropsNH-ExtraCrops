@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.abstracts.ExtraCropBaseMineral;
 import com.gtnewhorizon.cropsnh.api.CropsNHSubSoilTypes;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Magnesium crop.
@@ -22,10 +24,11 @@ public class CropMagnesium extends ExtraCropBaseMineral {
         super(
             "magnesium",
             Materials.Magnesium,
+            ExtraMaterialLeafVariants.magnesiumLeaf,
             CropsNHSubSoilTypes.magnesium,
             new Color(0xD8D8D8),
-            new Color(0xF8F8F8));
-
+            new Color(0xF8F8F8),
+            VoltageIndex.MV);
         this.addLikedBiomes(BiomeDictionary.Type.MOUNTAIN, BiomeDictionary.Type.DRY);
     }
 

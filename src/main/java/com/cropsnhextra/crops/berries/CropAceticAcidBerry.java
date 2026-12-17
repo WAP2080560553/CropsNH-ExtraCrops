@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Acetic acid berry crop.
@@ -19,6 +20,8 @@ public class CropAceticAcidBerry extends ExtraCropBaseBerry {
             "aceticAcidBerry",
             ExtraMaterialLeafVariants.aceticAcidBerry,
             new Color(0x570A2A),
-            new Color(0xE72373));
+            new Color(0xE72373),
+            2,
+            VoltageIndex.MV);
     }
 }

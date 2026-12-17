@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Ethenone berry crop.
@@ -20,6 +21,7 @@ public class CropEthenoneBerry extends ExtraCropBaseBerry {
             ExtraMaterialLeafVariants.ethenoneBerry,
             new Color(0xF434A4),
             new Color(0xFDDDF0),
-            8);
+            8,
+            VoltageIndex.MV);
     }
 }

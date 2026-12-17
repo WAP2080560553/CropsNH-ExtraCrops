@@ -41,13 +41,22 @@ public abstract class ExtraCropBaseBerry extends ExtraCropCard {
         this(id, berry, color1, color2, DEFAULT_DROP_AMOUNT);
     }
 
+    protected ExtraCropBaseBerry(String id, MaterialLeafVariant berry, Color color1, Color color2, int dropAmount) {
+        this(id, berry, color1, color2, dropAmount, VoltageIndex.MV);
+    }
+
+    /**
+     * @param breedingTier voltage tier of the crop breeder recipe, matching the tier the product is normally made at.
+     */
     protected ExtraCropBaseBerry(
         String id,
         MaterialLeafVariant berry,
         Color color1,
         Color color2,
-        int dropAmount) {
+        int dropAmount,
+        int breedingTier) {
         super(id, color1, color2);
+        this.setMachineBreedingTier(breedingTier);
 
         this.addDrop(berry.get(dropAmount), DROP_CHANCE);
     }
@@ -60,11 +69,6 @@ public abstract class ExtraCropBaseBerry extends ExtraCropCard {
     @Override
     public int getGrowthDuration() {
         return 1200;
-    }
-
-    @Override
-    public int getMachineBreedingRecipeTier() {
-        return VoltageIndex.MV;
     }
 
     @Override

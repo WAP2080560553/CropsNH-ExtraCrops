@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Krypton berry crop.
@@ -19,6 +20,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropKryptonBerry extends ExtraCropBaseBerry {
 
     public CropKryptonBerry() {
-        super("kryptonBerry", ExtraMaterialLeafVariants.kryptonBerry, new Color(0x8FBF3A), new Color(0xC0E070));
+        super(
+            "kryptonBerry",
+            ExtraMaterialLeafVariants.kryptonBerry,
+            new Color(0x8FBF3A),
+            new Color(0xC0E070),
+            2,
+            VoltageIndex.EV);
     }
 }

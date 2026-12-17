@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Radon berry crop.
@@ -21,6 +22,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropRadonBerry extends ExtraCropBaseBerry {
 
     public CropRadonBerry() {
-        super("radonBerry", ExtraMaterialLeafVariants.radonBerry, new Color(0x8E4C9E), new Color(0xC07FD1));
+        super(
+            "radonBerry",
+            ExtraMaterialLeafVariants.radonBerry,
+            new Color(0x8E4C9E),
+            new Color(0xC07FD1),
+            2,
+            VoltageIndex.EV);
     }
 }

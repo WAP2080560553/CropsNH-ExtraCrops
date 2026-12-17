@@ -1,12 +1,16 @@
 package com.cropsnhextra.loaders;
 
+import static gregtech.api.recipe.RecipeMaps.centrifugeRecipes;
 import static gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes;
 
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import com.cropsnhextra.utility.ExtraCropUtils;
 import com.cropsnhextra.utility.ExtraGasFluids;
 import com.gtnewhorizon.cropsnh.farming.materialleaf.MaterialLeafVariant;
+import com.gtnewhorizon.cropsnh.utility.LogHelper;
 
 import bartworks.system.material.WerkstoffLoader;
 import gregtech.api.enums.GTValues;
@@ -63,6 +67,50 @@ public final class ExtraGTRecipeLoader {
 
     public static void postInit() {
         registerGasExtraction();
+        registerLeafCentrifuging();
+    }
+
+    /**
+     * One material leaf in the centrifuge yields nine dust of the same material.
+     *
+     * <p>
+     * The solid crops harvest into leaves instead of dust, so this is the only way to turn a harvest into the
+     * material. LV with a 20 second duration puts the processing at the same tier as the seed generator and the
+     * fluid extraction line, so a player who can breed the crop can also process it. A material without a dust form
+     * is skipped with a warning: its leaves still drop, but there is nothing to centrifuge them into.
+     */
+    private static void registerLeafCentrifuging() {
+        centrifugeLeaf(ExtraMaterialLeafVariants.chromeLeaf, Materials.Chrome);
+        centrifugeLeaf(ExtraMaterialLeafVariants.magnesiumLeaf, Materials.Magnesium);
+        centrifugeLeaf(ExtraMaterialLeafVariants.grossularLeaf, Materials.Grossular);
+        centrifugeLeaf(ExtraMaterialLeafVariants.amethystLeaf, Materials.Amethyst);
+        centrifugeLeaf(ExtraMaterialLeafVariants.topazLeaf, Materials.Topaz);
+        centrifugeLeaf(ExtraMaterialLeafVariants.opalLeaf, Materials.Opal);
+        centrifugeLeaf(ExtraMaterialLeafVariants.jadeLeaf, Materials.Jade);
+        centrifugeLeaf(ExtraMaterialLeafVariants.amberLeaf, Materials.Amber);
+        centrifugeLeaf(ExtraMaterialLeafVariants.blueTopazLeaf, Materials.BlueTopaz);
+        centrifugeLeaf(ExtraMaterialLeafVariants.boraxLeaf, Materials.Borax);
+        centrifugeLeaf(ExtraMaterialLeafVariants.cryoliteLeaf, Materials.Cryolite);
+        centrifugeLeaf(ExtraMaterialLeafVariants.spodumeneLeaf, Materials.Spodumene);
+        centrifugeLeaf(ExtraMaterialLeafVariants.lepidoliteLeaf, Materials.Lepidolite);
+        centrifugeLeaf(ExtraMaterialLeafVariants.zeoliteLeaf, Materials.Zeolite);
+        centrifugeLeaf(ExtraMaterialLeafVariants.talcLeaf, Materials.Talc);
+    }
+
+    /** One leaf in, nine dust out, LV, twenty seconds. */
+    private static void centrifugeLeaf(MaterialLeafVariant leaf, Materials material) {
+        ItemStack dust = ExtraCropUtils.dust(material, 9);
+        if (dust == null) {
+            LogHelper.warn(
+                "No dust form for " + material.mName + "; skipping the centrifuge recipe for " + leaf.getUnlocalizedName());
+            return;
+        }
+        GTValues.RA.stdBuilder()
+            .itemInputs(leaf.get(1))
+            .itemOutputs(dust)
+            .eut(TierEU.RECIPE_LV)
+            .duration(20 * 20)
+            .addTo(centrifugeRecipes);
     }
 
     /** One berry in, one bucket of gas out, LV. */

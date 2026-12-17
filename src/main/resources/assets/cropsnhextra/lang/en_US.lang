@@ -88,6 +88,22 @@ item.cropsnh:materialLeaf.tetranitromethaneBerry.name=Tetranitromethane Berry
 item.cropsnh:materialLeaf.highCetaneDieselBerry.name=High Cetane Diesel Berry
 item.cropsnh:materialLeaf.combustionPromoterBerry.name=Combustion Promoter Berry
 
+item.cropsnh:materialLeaf.chromeLeaf.name=Chrome Leaf
+item.cropsnh:materialLeaf.magnesiumLeaf.name=Magnesium Leaf
+item.cropsnh:materialLeaf.grossularLeaf.name=Grossular Leaf
+item.cropsnh:materialLeaf.amethystLeaf.name=Amethyst Leaf
+item.cropsnh:materialLeaf.topazLeaf.name=Topaz Leaf
+item.cropsnh:materialLeaf.opalLeaf.name=Opal Leaf
+item.cropsnh:materialLeaf.jadeLeaf.name=Jade Leaf
+item.cropsnh:materialLeaf.amberLeaf.name=Amber Leaf
+item.cropsnh:materialLeaf.blueTopazLeaf.name=Blue Topaz Leaf
+item.cropsnh:materialLeaf.boraxLeaf.name=Borax Leaf
+item.cropsnh:materialLeaf.cryoliteLeaf.name=Cryolite Leaf
+item.cropsnh:materialLeaf.spodumeneLeaf.name=Spodumene Leaf
+item.cropsnh:materialLeaf.lepidoliteLeaf.name=Lepidolite Leaf
+item.cropsnh:materialLeaf.zeoliteLeaf.name=Zeolite Leaf
+item.cropsnh:materialLeaf.talcLeaf.name=Talc Leaf
+
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
 cropsnh_tooltip.leaf.chlorine=A source of chlorine
@@ -112,6 +128,21 @@ cropsnh_tooltip.leaf.ethenone=A source of ethenone
 cropsnh_tooltip.leaf.tetranitromethane=A source of tetranitromethane
 cropsnh_tooltip.leaf.nitroFuel=A source of high cetane diesel
 cropsnh_tooltip.leaf.combustionPromoter=A source of combustion promoter
+cropsnh_tooltip.leaf.chrome=A source of chrome
+cropsnh_tooltip.leaf.magnesium=A source of magnesium
+cropsnh_tooltip.leaf.grossular=A source of grossular
+cropsnh_tooltip.leaf.amethyst=A source of amethyst
+cropsnh_tooltip.leaf.topaz=A source of topaz
+cropsnh_tooltip.leaf.opal=A source of opal
+cropsnh_tooltip.leaf.jade=A source of jade
+cropsnh_tooltip.leaf.amber=A source of amber
+cropsnh_tooltip.leaf.blueTopaz=A source of blue topaz
+cropsnh_tooltip.leaf.borax=A source of borax
+cropsnh_tooltip.leaf.cryolite=A source of cryolite
+cropsnh_tooltip.leaf.spodumene=A source of spodumene
+cropsnh_tooltip.leaf.lepidolite=A source of lepidolite
+cropsnh_tooltip.leaf.zeolite=A source of zeolite
+cropsnh_tooltip.leaf.talc=A source of talc
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon

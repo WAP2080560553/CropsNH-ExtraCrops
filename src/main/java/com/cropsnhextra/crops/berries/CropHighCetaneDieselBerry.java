@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * High cetane diesel berry crop.
@@ -20,6 +21,7 @@ public class CropHighCetaneDieselBerry extends ExtraCropBaseBerry {
             ExtraMaterialLeafVariants.highCetaneDieselBerry,
             new Color(0xEA773E),
             new Color(0xF6C8B1),
-            8);
+            8,
+            VoltageIndex.HV);
     }
 }

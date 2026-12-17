@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseGem;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Jade crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropJade extends ExtraCropBaseGem {
 
     public CropJade() {
-        super("jade", Materials.Jade, ExtraSubSoils.jade, new Color(0x4F9A5C), new Color(0x9CD9A0));
-
+        super(
+            "jade",
+            Materials.Jade,
+            ExtraMaterialLeafVariants.jadeLeaf,
+            ExtraSubSoils.jade,
+            new Color(0x4F9A5C),
+            new Color(0x9CD9A0),
+            VoltageIndex.MV);
         this.addLikedBiomes(BiomeDictionary.Type.JUNGLE, BiomeDictionary.Type.MAGICAL);
     }
 

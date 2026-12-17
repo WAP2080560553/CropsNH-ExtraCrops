@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Benzene berry crop.
@@ -21,6 +22,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropBenzeneBerry extends ExtraCropBaseBerry {
 
     public CropBenzeneBerry() {
-        super("benzeneBerry", ExtraMaterialLeafVariants.benzeneBerry, new Color(0x2E2E2E), new Color(0x555555));
+        super(
+            "benzeneBerry",
+            ExtraMaterialLeafVariants.benzeneBerry,
+            new Color(0x2E2E2E),
+            new Color(0x555555),
+            2,
+            VoltageIndex.LV);
     }
 }

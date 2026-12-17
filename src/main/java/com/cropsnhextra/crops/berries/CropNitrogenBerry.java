@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Nitrogen berry crop.
@@ -20,6 +21,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropNitrogenBerry extends ExtraCropBaseBerry {
 
     public CropNitrogenBerry() {
-        super("nitrogenBerry", ExtraMaterialLeafVariants.nitrogenBerry, new Color(0x6FA8C8), new Color(0x9ED2EA));
+        super(
+            "nitrogenBerry",
+            ExtraMaterialLeafVariants.nitrogenBerry,
+            new Color(0x6FA8C8),
+            new Color(0x9ED2EA),
+            2,
+            VoltageIndex.LV);
     }
 }

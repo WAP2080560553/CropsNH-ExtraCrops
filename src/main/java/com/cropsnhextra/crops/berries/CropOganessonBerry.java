@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Oganesson berry crop.
@@ -20,6 +21,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropOganessonBerry extends ExtraCropBaseBerry {
 
     public CropOganessonBerry() {
-        super("oganessonBerry", ExtraMaterialLeafVariants.oganessonBerry, new Color(0x3A3A6E), new Color(0x6E6EA8));
+        super(
+            "oganessonBerry",
+            ExtraMaterialLeafVariants.oganessonBerry,
+            new Color(0x3A3A6E),
+            new Color(0x6E6EA8),
+            2,
+            VoltageIndex.UV);
     }
 }

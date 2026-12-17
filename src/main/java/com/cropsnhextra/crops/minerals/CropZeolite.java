@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseMineral;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Zeolite crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropZeolite extends ExtraCropBaseMineral {
 
     public CropZeolite() {
-        super("zeolite", Materials.Zeolite, ExtraSubSoils.zeolite, new Color(0xD8E8E0), new Color(0xF8FFFC));
-
+        super(
+            "zeolite",
+            Materials.Zeolite,
+            ExtraMaterialLeafVariants.zeoliteLeaf,
+            ExtraSubSoils.zeolite,
+            new Color(0xD8E8E0),
+            new Color(0xF8FFFC),
+            VoltageIndex.MV);
         this.addLikedBiomes(BiomeDictionary.Type.OCEAN, BiomeDictionary.Type.BEACH);
     }
 

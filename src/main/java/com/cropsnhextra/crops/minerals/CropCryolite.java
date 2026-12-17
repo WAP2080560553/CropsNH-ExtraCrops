@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseMineral;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Cryolite crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropCryolite extends ExtraCropBaseMineral {
 
     public CropCryolite() {
-        super("cryolite", Materials.Cryolite, ExtraSubSoils.cryolite, new Color(0xC8DCE8), new Color(0xF0F8FF));
-
+        super(
+            "cryolite",
+            Materials.Cryolite,
+            ExtraMaterialLeafVariants.cryoliteLeaf,
+            ExtraSubSoils.cryolite,
+            new Color(0xC8DCE8),
+            new Color(0xF0F8FF),
+            VoltageIndex.MV);
         this.addLikedBiomes(BiomeDictionary.Type.COLD, BiomeDictionary.Type.MOUNTAIN);
     }
 

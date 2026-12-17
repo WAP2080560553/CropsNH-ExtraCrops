@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Diesel berry crop.
@@ -21,6 +22,7 @@ public class CropDieselBerry extends ExtraCropBaseBerry {
             ExtraMaterialLeafVariants.dieselBerry,
             new Color(0x6B592E),
             new Color(0xC9B482),
-            8);
+            8,
+            VoltageIndex.MV);
     }
 }

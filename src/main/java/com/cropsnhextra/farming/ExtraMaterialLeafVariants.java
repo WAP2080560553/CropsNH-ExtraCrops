@@ -63,6 +63,25 @@ public final class ExtraMaterialLeafVariants {
 
     // The combustion promoter was appended after the chemical berries; its meta id continues at 58.
     public static final ExtraMaterialLeafVariant combustionPromoterBerry = new ExtraMaterialLeafVariant(FIRST_ID + 23, "combustionPromoterBerry", "combustionPromoter");
+
+    // Material leaves dropped by the solid crops. They start at meta 59, right after the berry variants, and are
+    // frozen here for the same reason: appending is the only allowed edit. A harvest gives four leaves and one leaf
+    // centrifuges into nine dust of the same material.
+    public static final ExtraMaterialLeafVariant chromeLeaf     = new ExtraMaterialLeafVariant(FIRST_ID + 24, "chromeLeaf",     "chrome");
+    public static final ExtraMaterialLeafVariant magnesiumLeaf  = new ExtraMaterialLeafVariant(FIRST_ID + 25, "magnesiumLeaf",  "magnesium");
+    public static final ExtraMaterialLeafVariant grossularLeaf  = new ExtraMaterialLeafVariant(FIRST_ID + 26, "grossularLeaf",  "grossular");
+    public static final ExtraMaterialLeafVariant amethystLeaf   = new ExtraMaterialLeafVariant(FIRST_ID + 27, "amethystLeaf",   "amethyst");
+    public static final ExtraMaterialLeafVariant topazLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 28, "topazLeaf",      "topaz");
+    public static final ExtraMaterialLeafVariant opalLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 29, "opalLeaf",       "opal");
+    public static final ExtraMaterialLeafVariant jadeLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 30, "jadeLeaf",       "jade");
+    public static final ExtraMaterialLeafVariant amberLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 31, "amberLeaf",      "amber");
+    public static final ExtraMaterialLeafVariant blueTopazLeaf  = new ExtraMaterialLeafVariant(FIRST_ID + 32, "blueTopazLeaf",  "blueTopaz");
+    public static final ExtraMaterialLeafVariant boraxLeaf      = new ExtraMaterialLeafVariant(FIRST_ID + 33, "boraxLeaf",      "borax");
+    public static final ExtraMaterialLeafVariant cryoliteLeaf   = new ExtraMaterialLeafVariant(FIRST_ID + 34, "cryoliteLeaf",   "cryolite");
+    public static final ExtraMaterialLeafVariant spodumeneLeaf  = new ExtraMaterialLeafVariant(FIRST_ID + 35, "spodumeneLeaf",  "spodumene");
+    public static final ExtraMaterialLeafVariant lepidoliteLeaf = new ExtraMaterialLeafVariant(FIRST_ID + 36, "lepidoliteLeaf", "lepidolite");
+    public static final ExtraMaterialLeafVariant zeoliteLeaf    = new ExtraMaterialLeafVariant(FIRST_ID + 37, "zeoliteLeaf",    "zeolite");
+    public static final ExtraMaterialLeafVariant talcLeaf       = new ExtraMaterialLeafVariant(FIRST_ID + 38, "talcLeaf",       "talc");
     // spotless:on
 
     /**
@@ -101,5 +120,22 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(tetranitromethaneBerry);
         ItemMaterialLeaf.registerVariant(highCetaneDieselBerry);
         ItemMaterialLeaf.registerVariant(combustionPromoterBerry);
+
+        // The material leaves of the solid crops.
+        ItemMaterialLeaf.registerVariant(chromeLeaf);
+        ItemMaterialLeaf.registerVariant(magnesiumLeaf);
+        ItemMaterialLeaf.registerVariant(grossularLeaf);
+        ItemMaterialLeaf.registerVariant(amethystLeaf);
+        ItemMaterialLeaf.registerVariant(topazLeaf);
+        ItemMaterialLeaf.registerVariant(opalLeaf);
+        ItemMaterialLeaf.registerVariant(jadeLeaf);
+        ItemMaterialLeaf.registerVariant(amberLeaf);
+        ItemMaterialLeaf.registerVariant(blueTopazLeaf);
+        ItemMaterialLeaf.registerVariant(boraxLeaf);
+        ItemMaterialLeaf.registerVariant(cryoliteLeaf);
+        ItemMaterialLeaf.registerVariant(spodumeneLeaf);
+        ItemMaterialLeaf.registerVariant(lepidoliteLeaf);
+        ItemMaterialLeaf.registerVariant(zeoliteLeaf);
+        ItemMaterialLeaf.registerVariant(talcLeaf);
     }
 }

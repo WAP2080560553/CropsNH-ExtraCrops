@@ -1,0 +1,109 @@
+"""Generates the material leaf textures for the solid crops this addon adds.
+
+A leaf is what the solid crops harvest into, so it has to read as "the dust of that material".
+The base mod already draws leaves for its own ore crops, and the scheelinium leaf is the template
+the user pointed at: a 16x16 monochrome sprite, eight shades of one colour, a small stem at the
+bottom left. This script reuses that exact sprite's shape and shade ramp and only replaces the
+colour: the brightest shade becomes the material's GT dust colour (Materials.mRGBa, i.e. the RGB
+half of the ARGB value the material is defined with) and the other seven shades are that colour
+scaled down by the same factors the reference sprite uses.
+
+That keeps every leaf in the same family as the base mod's leaves while making it obvious at a
+glance which material it belongs to.
+
+The colours below are copied from the GT5U 5.09.54.277 material definitions (the `setARGB` call in
+each `load<Material>` method of Materials). A material defined only through `setColor(Dyes)` still
+carries an explicit `setARGB`, so there is no dye lookup here. Check them with
+`.tmp/extract_matdata.py` if the GT version changes.
+
+Run with the bundled Python (needs Pillow):
+    python make_leaf_textures.py
+"""
+
+import os
+
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REF_LEAF = os.path.join(
+    HERE, "..", "..", "cropsnh-ref", "src", "main", "resources",
+    "assets", "cropsnh", "textures", "items", "materialLeaf", "scheeliniumLeaf.png",
+)
+OUT_ITEMS = os.path.join(HERE, "..", "src", "main", "resources", "assets", "cropsnhextra",
+                         "textures", "items", "materialLeaf")
+
+# Leaf variant id -> GT dust RGB
+LEAVES = {
+    "chromeLeaf": (255, 230, 230),
+    "magnesiumLeaf": (255, 200, 200),
+    "grossularLeaf": (200, 100, 0),
+    "amethystLeaf": (210, 50, 210),
+    "topazLeaf": (255, 128, 0),
+    "opalLeaf": (0, 0, 255),
+    "jadeLeaf": (0, 100, 0),
+    "amberLeaf": (255, 128, 0),
+    "blueTopazLeaf": (0, 0, 255),
+    "boraxLeaf": (250, 250, 250),
+    "cryoliteLeaf": (191, 239, 255),
+    "spodumeneLeaf": (190, 170, 170),
+    "lepidoliteLeaf": (240, 50, 140),
+    "zeoliteLeaf": (240, 230, 230),
+    "talcLeaf": (90, 180, 90),
+}
+
+TRANSPARENT_INDEX = 0
+WHITE_INDEX = 9
+
+
+def read_template():
+    """Return (16x16 index grid, {shade index: RGB}, list of shade indices sorted brightest first)."""
+    image = Image.open(REF_LEAF)
+    assert image.mode == "P" and image.size == (16, 16), "scheeliniumLeaf.png changed shape"
+    palette = image.getpalette()
+    pixels = image.load()
+    grid = [[pixels[x, y] for x in range(16)] for y in range(16)]
+
+    shades = sorted({pixels[x, y] for y in range(16) for x in range(16)} - {TRANSPARENT_INDEX})
+    colors = {index: tuple(palette[3 * index:3 * index + 3]) for index in shades}
+    brightest = max(shades, key=lambda index: max(colors[index]))
+    return grid, colors, brightest
+
+
+def build_palette(base, colors, brightest):
+    """Scale the material colour by the same factors the reference sprite uses for its shades."""
+    peak = max(colors[brightest])
+    palette = {index: tuple(round(channel * max(colors[index]) / peak) for channel in base)
+               for index in colors}
+    return palette
+
+
+def write_leaf(name, base, grid, colors, brightest):
+    palette = build_palette(base, colors, brightest)
+    out = Image.new("P", (16, 16), TRANSPARENT_INDEX)
+    flat = []
+    for index in range(10):
+        if index == TRANSPARENT_INDEX:
+            flat.extend((0, 0, 0))
+        elif index == WHITE_INDEX:
+            flat.extend((255, 255, 255))
+        else:
+            flat.extend(palette[index])
+    out.putpalette(flat)
+    pixels = out.load()
+    for y in range(16):
+        for x in range(16):
+            pixels[x, y] = grid[y][x]
+    out.save(os.path.join(OUT_ITEMS, name + ".png"), transparency=TRANSPARENT_INDEX)
+    return palette
+
+
+def main():
+    grid, colors, brightest = read_template()
+    os.makedirs(OUT_ITEMS, exist_ok=True)
+    for name, base in LEAVES.items():
+        palette = write_leaf(name, base, grid, colors, brightest)
+        print(f"{name}.png  base={base}  shades={[palette[i] for i in sorted(palette)]}")
+
+
+if __name__ == "__main__":
+    main()

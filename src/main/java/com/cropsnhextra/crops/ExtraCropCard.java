@@ -50,6 +50,9 @@ public abstract class ExtraCropCard extends CropCard {
     private List<ItemStack> cachedSoils = null;
     private List<ItemStack> cachedSubSoils = null;
 
+    /** Voltage tier of the crop breeder recipe. CropsNH's own crops default to MV; subclasses override it. */
+    protected int machineBreedingTier = VoltageIndex.MV;
+
     public ExtraCropCard(String id, Color color1, Color color2) {
         super(ExtraReference.MOD_ID, id, color1.getRGB(), color2.getRGB());
         this.internalId = id;
@@ -69,7 +72,13 @@ public abstract class ExtraCropCard extends CropCard {
 
     @Override
     public int getMachineBreedingRecipeTier() {
-        return VoltageIndex.MV;
+        return this.machineBreedingTier;
+    }
+
+    /** Sets the voltage tier of the crop breeder recipe; chainable for use from constructors. */
+    public ExtraCropCard setMachineBreedingTier(int tier) {
+        this.machineBreedingTier = tier;
+        return this;
     }
 
     @Override

@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseMineral;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Spodumene crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropSpodumene extends ExtraCropBaseMineral {
 
     public CropSpodumene() {
-        super("spodumene", Materials.Spodumene, ExtraSubSoils.spodumene, new Color(0xD8D0B8), new Color(0xFFF8E0));
-
+        super(
+            "spodumene",
+            Materials.Spodumene,
+            ExtraMaterialLeafVariants.spodumeneLeaf,
+            ExtraSubSoils.spodumene,
+            new Color(0xD8D0B8),
+            new Color(0xFFF8E0),
+            VoltageIndex.MV);
         this.addLikedBiomes(BiomeDictionary.Type.MOUNTAIN, BiomeDictionary.Type.HILLS);
     }
 

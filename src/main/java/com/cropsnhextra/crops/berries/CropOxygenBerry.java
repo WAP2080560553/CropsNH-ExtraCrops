@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Oxygen berry crop.
@@ -21,6 +22,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropOxygenBerry extends ExtraCropBaseBerry {
 
     public CropOxygenBerry() {
-        super("oxygenBerry", ExtraMaterialLeafVariants.oxygenBerry, new Color(0xF2F2F2), new Color(0xFFFFFF), 8);
+        super(
+            "oxygenBerry",
+            ExtraMaterialLeafVariants.oxygenBerry,
+            new Color(0xF2F2F2),
+            new Color(0xFFFFFF),
+            8,
+            VoltageIndex.LV);
     }
 }

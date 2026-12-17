@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseMineral;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Talc crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropTalc extends ExtraCropBaseMineral {
 
     public CropTalc() {
-        super("talc", Materials.Talc, ExtraSubSoils.talc, new Color(0xC0D8C0), new Color(0xE8F8E8));
-
+        super(
+            "talc",
+            Materials.Talc,
+            ExtraMaterialLeafVariants.talcLeaf,
+            ExtraSubSoils.talc,
+            new Color(0xC0D8C0),
+            new Color(0xE8F8E8),
+            VoltageIndex.LV);
         this.addLikedBiomes(BiomeDictionary.Type.HILLS, BiomeDictionary.Type.PLAINS);
     }
 

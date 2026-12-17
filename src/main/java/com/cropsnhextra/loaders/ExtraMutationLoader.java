@@ -1,9 +1,13 @@
 package com.cropsnhextra.loaders;
 
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.ADDICTIVE;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.BERRY;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.CRYSTALLINE;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.FIERY;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.METALLIC;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.OIL;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SHINY;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SULFUR;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.STONE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.WHITE;
 
@@ -188,73 +192,73 @@ public final class ExtraMutationLoader {
      * the comment at the end of the method.
      */
     private static void registerGasBerryMutations() {
-        // The original three: oil plus the agent that separates the gas out.
-        registerMutation(
-            new CropMutation(ExtraCrops.OxygenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Waterlily).machineOnly());
-        registerMutation(
-            new CropMutation(ExtraCrops.HydrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowheat).machineOnly());
-        registerMutation(
-            new CropMutation(ExtraCrops.ChlorineBerry, CropsNHCrops.OilBerry, CropsNHCrops.SaltyRoot).machineOnly());
+        // The thirteen gas berries. Every one is machine-only, but the LV and MV ones also join a mutation pool so
+        // a player who has an oil-soil plot can crossbreed into the chain from the base mod's own berry plants.
+        // The HV and above berries stay machine-only, and no berry is ever a parent in a pool recipe; the pools
+        // only list the crops as possible outcomes.
 
-        // The fuel gases, out of the tree line.
+        // The original three: water, heat and salt for the three electrolysis gases.
         registerMutation(
-            new CropMutation(ExtraCrops.NaturalGasBerry, CropsNHCrops.OilBerry, CropsNHCrops.BonsaiSpruce)
+            new CropMutation(ExtraCrops.OxygenBerry, CropsNHCrops.Waterlily, CropsNHCrops.Shimmerleaf).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.HydrogenBerry, CropsNHCrops.Waterlily, CropsNHCrops.Glowheat).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.ChlorineBerry, CropsNHCrops.SaltyRoot, CropsNHCrops.Glowflower).machineOnly());
+
+        // The fuel gases: an oil precursor plant and the flower that carries the chemistry of the cut.
+        registerMutation(
+            new CropMutation(ExtraCrops.NaturalGasBerry, CropsNHCrops.OilBerry, CropsNHCrops.Creeperweed)
                 .machineOnly());
         registerMutation(
-            new CropMutation(ExtraCrops.BenzeneBerry, CropsNHCrops.OilBerry, CropsNHCrops.BonsaiOak).machineOnly());
+            new CropMutation(ExtraCrops.BenzeneBerry, CropsNHCrops.BonsaiOak, CropsNHCrops.Cinderpearl).machineOnly());
 
-        // Air separation.
+        // Air separation: the flowers that stand in for the atmosphere.
         registerMutation(
-            new CropMutation(ExtraCrops.NitrogenBerry, CropsNHCrops.OilBerry, CropsNHCrops.Moss).machineOnly());
+            new CropMutation(ExtraCrops.NitrogenBerry, CropsNHCrops.Glowflower, CropsNHCrops.Moss).machineOnly());
         registerMutation(
-            new CropMutation(ExtraCrops.ArgonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowflower).machineOnly());
+            new CropMutation(ExtraCrops.ArgonBerry, CropsNHCrops.Glowflower, CropsNHCrops.Snowbell).machineOnly());
 
         // The off-world gases.
         registerMutation(
-            new CropMutation(ExtraCrops.HeliumBerry, CropsNHCrops.OilBerry, CropsNHCrops.StarWart).machineOnly());
+            new CropMutation(ExtraCrops.HeliumBerry, CropsNHCrops.Glowflower, CropsNHCrops.StarWart).machineOnly());
         registerMutation(
-            new CropMutation(ExtraCrops.KryptonBerry, CropsNHCrops.OilBerry, CropsNHCrops.SpaceFlower).machineOnly());
+            new CropMutation(ExtraCrops.KryptonBerry, CropsNHCrops.Glowshroom, CropsNHCrops.Enderbloom)
+                .machineOnly());
 
         // The ionising end of the chemistry.
         registerMutation(
-            new CropMutation(ExtraCrops.RadonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Glowshroom).machineOnly());
+            new CropMutation(ExtraCrops.RadonBerry, CropsNHCrops.Corpseplant, CropsNHCrops.Cinderpearl)
+                .machineOnly());
         registerMutation(
-            new CropMutation(ExtraCrops.NeonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Cinderpearl).machineOnly());
+            new CropMutation(ExtraCrops.NeonBerry, CropsNHCrops.Glowflower, CropsNHCrops.Glowshroom).machineOnly());
         registerMutation(
-            new CropMutation(ExtraCrops.XenonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Shimmerleaf).machineOnly());
+            new CropMutation(ExtraCrops.XenonBerry, CropsNHCrops.Glowflower, CropsNHCrops.Enderbloom).machineOnly());
 
         // The synthetic one.
         registerMutation(
-            new CropMutation(ExtraCrops.OganessonBerry, CropsNHCrops.OilBerry, CropsNHCrops.Transformium)
+            new CropMutation(ExtraCrops.OganessonBerry, CropsNHCrops.StarWart, CropsNHCrops.SpaceFlower)
                 .machineOnly());
 
-        // The two refinery fuels. These are the only three-parent mutations this addon declares: the fuels are the
-        // one place the chain has to show both a source and a separator, and the base mod has no single crop that
-        // stands for "oil plus hydrogen plus the thing that removes the sulfur", which is what the distillation
-        // cut actually is. So the recipe names all three stages: the oil berry, the hydrogen berry for the
-        // hydrogenation step, and a plant that carries the chemistry that makes the cut sour - thiosulfine for the
-        // light cut, creeperweed for the heavy one.
-        //
-        // Three parents need no extra machinery: MutationRegistry sorts and de-duplicates the parents into a lookup
-        // key, and the breeder's smallest tier already has three input slots, so a three-parent mutation still fits
-        // the machine a player builds first.
+        // The two refinery fuels. The oil berry supplies the crude, glowheat the heat of the cracking step, and a
+        // flower the chemistry that makes the cut sour: thiosulfine for the light cut, creeperweed and corpseplant
+        // for the heavy one. The parent lists are flower-themed on purpose, matching the rest of the rework.
         registerMutation(
             new CropMutation(
                 ExtraCrops.LightFuelBerry,
                 CropsNHCrops.OilBerry,
-                ExtraCrops.HydrogenBerry,
+                CropsNHCrops.Glowheat,
                 CropsNHCrops.Thiosulfine).machineOnly());
         registerMutation(
             new CropMutation(
                 ExtraCrops.HeavyFuelBerry,
                 CropsNHCrops.OilBerry,
-                ExtraCrops.HydrogenBerry,
-                CropsNHCrops.Creeperweed).machineOnly());
+                CropsNHCrops.Creeperweed,
+                CropsNHCrops.Corpseplant).machineOnly());
 
-        // The eight chemical berries. They continue the chain the two refinery fuel berries opened: each
-        // takes two of the berries already above it as parents, so the whole set is reachable from the
-        // same breeder the player already built for the gas berries. None of them join a pool, and all
-        // are machine-only like the rest of the berry set.
+        // The eight chemical berries. They continue the chain the two refinery fuel berries opened: each takes
+        // the berries above it as parents, so the whole set is reachable from the same breeder the player already
+        // built for the gas berries. These parent pairs are the ones the original request specified and are kept
+        // as they were; none of them join a pool.
         registerMutation(
             new CropMutation(ExtraCrops.DieselBerry, ExtraCrops.LightFuelBerry, ExtraCrops.HeavyFuelBerry)
                 .machineOnly());
@@ -264,8 +268,8 @@ public final class ExtraMutationLoader {
                 ExtraCrops.HydrogenBerry,
                 ExtraCrops.NitrogenBerry,
                 ExtraCrops.OxygenBerry).machineOnly());
-        // Acetic acid needs a carbon source as well as hydrogen and oxygen; the two gas berries give
-        // the water part, and a dust of carbon stands in for the carbon chain of the acid.
+        // Acetic acid needs a carbon source as well as hydrogen and oxygen; the two gas berries give the water part,
+        // and a dust of carbon stands in for the carbon chain of the acid.
         registerMutation(
             new CropMutation(ExtraCrops.AceticAcidBerry, ExtraCrops.HydrogenBerry, ExtraCrops.OxygenBerry)
                 .machineOnly()
@@ -282,29 +286,41 @@ public final class ExtraMutationLoader {
             new CropMutation(ExtraCrops.EthenoneBerry, ExtraCrops.SulfuricAcidBerry, ExtraCrops.AceticAcidBerry)
                 .machineOnly());
         registerMutation(
-            new CropMutation(
-                ExtraCrops.TetranitromethaneBerry,
-                ExtraCrops.EthenoneBerry,
-                ExtraCrops.NitricAcidBerry).machineOnly());
+            new CropMutation(ExtraCrops.TetranitromethaneBerry, ExtraCrops.EthenoneBerry, ExtraCrops.NitricAcidBerry)
+                .machineOnly());
         registerMutation(
-            new CropMutation(
-                ExtraCrops.HighCetaneDieselBerry,
-                ExtraCrops.TetranitromethaneBerry,
-                ExtraCrops.DieselBerry).machineOnly());
+            new CropMutation(ExtraCrops.HighCetaneDieselBerry, ExtraCrops.TetranitromethaneBerry, ExtraCrops.DieselBerry)
+                .machineOnly());
 
-        // The combustion promoter. The pack brews it in the large chemical reactor from two dusts of a
-        // nitrate, liquid oxygen and nitrogen dioxide. The oxygen and nitrogen feeds reuse the two gas
-        // berries that already exist (so no new recipe is added for them), and the nitrate is supplied
-        // as a breeding catalyst exactly like the carbon dust of the acetic acid berry. Both nitrate
-        // dusts the large chemical reactor accepts are listed, as either one works in the pack's recipe.
+        // The combustion promoter. The pack brews it in the large chemical reactor from two dusts of a nitrate,
+        // liquid oxygen and nitrogen dioxide. The oxygen and nitrogen feeds reuse the two gas berries that already
+        // exist, and the nitrate is supplied as a breeding catalyst exactly like the carbon dust of the acetic acid
+        // berry. Both nitrate dusts the large chemical reactor accepts are listed, as either one works.
         registerMutation(
-            new CropMutation(
-                ExtraCrops.CombustionPromoterBerry,
-                ExtraCrops.OxygenBerry,
-                ExtraCrops.NitrogenBerry).machineOnly()
+            new CropMutation(ExtraCrops.CombustionPromoterBerry, ExtraCrops.OxygenBerry, ExtraCrops.NitrogenBerry)
+                .machineOnly()
                 .addRequirement(
                     new MachineBreedingCatalystRequirement()
                         .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Saltpeter, 2))
                         .addItem(WerkstoffLoader.SodiumNitrate.get(OrePrefixes.dust, 2))));
+
+        // Pools for the entry points: every berry that is normally made at LV or MV can also be produced by
+        // crossbreeding two plants that share a pool. The pool only ever names the berry as an outcome, so the
+        // deterministic recipes above stay the only way to name an exact parent pair.
+        registerPool(ExtraCrops.OxygenBerry, BERRY);
+        registerPool(ExtraCrops.HydrogenBerry, BERRY);
+        registerPool(ExtraCrops.ChlorineBerry, BERRY);
+        registerPool(ExtraCrops.NitrogenBerry, BERRY);
+        registerPool(ExtraCrops.HeliumBerry, BERRY);
+        registerPool(ExtraCrops.BenzeneBerry, BERRY);
+        registerPool(ExtraCrops.NaturalGasBerry, BERRY, OIL);
+        registerPool(ExtraCrops.LightFuelBerry, BERRY, OIL);
+        registerPool(ExtraCrops.HeavyFuelBerry, BERRY, OIL);
+        registerPool(ExtraCrops.HydricSulfideBerry, BERRY, SULFUR);
+        registerPool(ExtraCrops.SulfuricAcidBerry, BERRY, SULFUR);
+        registerPool(ExtraCrops.DieselBerry, BERRY, OIL);
+        registerPool(ExtraCrops.AceticAcidBerry, BERRY);
+        registerPool(ExtraCrops.EthenoneBerry, BERRY);
+        registerPool(ExtraCrops.CombustionPromoterBerry, BERRY, FIERY);
     }
 }

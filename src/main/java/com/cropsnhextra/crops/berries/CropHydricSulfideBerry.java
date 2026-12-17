@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Hydric sulfide berry crop.
@@ -19,6 +20,8 @@ public class CropHydricSulfideBerry extends ExtraCropBaseBerry {
             "hydricSulfideBerry",
             ExtraMaterialLeafVariants.hydricSulfideBerry,
             new Color(0x49DFB9),
-            new Color(0x8AEAD2));
+            new Color(0x8AEAD2),
+            2,
+            VoltageIndex.LV);
     }
 }

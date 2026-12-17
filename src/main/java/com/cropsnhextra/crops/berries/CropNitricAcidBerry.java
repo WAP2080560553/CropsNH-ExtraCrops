@@ -22,11 +22,8 @@ public class CropNitricAcidBerry extends ExtraCropBaseBerry {
             ExtraMaterialLeafVariants.nitricAcidBerry,
             new Color(0x34410B),
             new Color(0x78981B),
-            8);
+            8,
+            VoltageIndex.HV);
     }
 
-    @Override
-    public int getMachineBreedingRecipeTier() {
-        return VoltageIndex.HV;
-    }
 }

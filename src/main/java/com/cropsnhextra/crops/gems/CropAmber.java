@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseGem;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Amber crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropAmber extends ExtraCropBaseGem {
 
     public CropAmber() {
-        super("amber", Materials.Amber, ExtraSubSoils.amber, new Color(0xB87333), new Color(0xF0C060));
-
+        super(
+            "amber",
+            Materials.Amber,
+            ExtraMaterialLeafVariants.amberLeaf,
+            ExtraSubSoils.amber,
+            new Color(0xB87333),
+            new Color(0xF0C060),
+            VoltageIndex.MV);
         this.addLikedBiomes(BiomeDictionary.Type.FOREST, BiomeDictionary.Type.SWAMP);
     }
 

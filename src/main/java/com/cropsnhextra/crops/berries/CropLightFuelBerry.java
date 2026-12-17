@@ -4,6 +4,7 @@ import java.awt.Color;
 
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Light fuel berry crop.
@@ -25,6 +26,12 @@ import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 public class CropLightFuelBerry extends ExtraCropBaseBerry {
 
     public CropLightFuelBerry() {
-        super("lightFuelBerry", ExtraMaterialLeafVariants.lightFuelBerry, new Color(0xB98A2E), new Color(0xE3BC63));
+        super(
+            "lightFuelBerry",
+            ExtraMaterialLeafVariants.lightFuelBerry,
+            new Color(0xB98A2E),
+            new Color(0xE3BC63),
+            2,
+            VoltageIndex.LV);
     }
 }

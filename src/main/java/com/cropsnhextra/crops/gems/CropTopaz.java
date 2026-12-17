@@ -8,6 +8,8 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseGem;
 
 import gregtech.api.enums.Materials;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * Topaz crop.
@@ -19,8 +21,14 @@ import gregtech.api.enums.Materials;
 public class CropTopaz extends ExtraCropBaseGem {
 
     public CropTopaz() {
-        super("topaz", Materials.Topaz, ExtraSubSoils.topaz, new Color(0xD9A520), new Color(0xFFD966));
-
+        super(
+            "topaz",
+            Materials.Topaz,
+            ExtraMaterialLeafVariants.topazLeaf,
+            ExtraSubSoils.topaz,
+            new Color(0xD9A520),
+            new Color(0xFFD966),
+            VoltageIndex.MV);
         this.addLikedBiomes(BiomeDictionary.Type.MOUNTAIN, BiomeDictionary.Type.SANDY);
     }
 
