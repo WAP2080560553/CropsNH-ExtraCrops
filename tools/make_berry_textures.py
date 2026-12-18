@@ -190,27 +190,39 @@ GASES = {
 # the tier's hue and saturation but are pulled apart in lightness, otherwise the seed analyzer would
 # show two identical berries. Every other berry is centred on its tier colour's own lightness.
 #
-# The battery berries have no material leaf item - their drop is a battery - so only the four crop
-# stick stages are written for them, not the item texture.
+# Once the berries became their own materialLeaf items they entered check_berry_contrast.py, and
+# several of the first ramps sat within 50 of an older berry that shares their hue family: UHV was
+# almost dragonBlood, MV was almost lightFuel, HV was almost helium, UMV was almost high cetane
+# diesel, UXV was almost neon, and MAX was literally oxygen's white. The ramps below are the
+# tier-coloured lightness positions that clear every other berry (closest battery pair is 52.9
+# apart, minimum 50): ULV/UMV and UHV/UXV are split by lightness as before, and the shared tier
+# colours stay on their own hue and saturation throughout.
+#
+# The battery berries are harvested as their own materialLeaf items, so both the four crop stick stages
+# and the item sprite are written for them.
 BATTERY_BERRIES = {
     # --- tier colours shared by two tiers: split by lightness ---
-    "ulvBatteryBerry": (  0.0, 1.00, 0.40, 0.70),
-    "lvBatteryBerry":  (120.0, 1.00, 0.12, 0.38),
-    "uhvBatteryBerry": (  0.0, 1.00, 0.10, 0.36),
+    # ULV/UMV share #FF5555: ULV sits on the tier red, UMV is the pale pink version.
+    "ulvBatteryBerry": (  0.0, 1.00, 0.54, 0.84),
+    # LV/UV share #00AA00: LV is the dark tier green, UV the bright green.
+    "lvBatteryBerry":  (120.0, 1.00, 0.10, 0.40),
+    # UHV/UXV share #AA0000: UHV sits on the tier dark red, UXV is the vivid red.
+    "uhvBatteryBerry": (  0.0, 1.00, 0.21, 0.51),
     # --- the single-tier colours ---
-    "mvBatteryBerry":  ( 40.0, 1.00, 0.34, 0.66),
-    "hvBatteryBerry":  ( 60.0, 1.00, 0.50, 0.80),
-    "evBatteryBerry":  (  0.0, 0.00, 0.17, 0.49),
-    "ivBatteryBerry":  (240.0, 1.00, 0.50, 0.80),
+    "mvBatteryBerry":  ( 40.0, 1.00, 0.38, 0.58),
+    "hvBatteryBerry":  ( 60.0, 1.00, 0.67, 0.97),
+    "evBatteryBerry":  (  0.0, 0.00, 0.18, 0.48),
+    "ivBatteryBerry":  (240.0, 1.00, 0.57, 0.87),
     "luvBatteryBerry": (300.0, 1.00, 0.50, 0.80),
     "zpmBatteryBerry": (180.0, 1.00, 0.50, 0.80),
-    "uevBatteryBerry": (300.0, 1.00, 0.17, 0.49),
-    "uivBatteryBerry": (240.0, 1.00, 0.17, 0.49),
-    "maxBatteryBerry": (  0.0, 0.00, 0.74, 1.00),
+    "uevBatteryBerry": (300.0, 1.00, 0.21, 0.51),
+    "uivBatteryBerry": (240.0, 1.00, 0.21, 0.51),
+    # MAX is pure white, so its ramp is nearly flat to stay clear of oxygen's white-grey ramp.
+    "maxBatteryBerry": (  0.0, 0.00, 0.96, 1.00),
     # --- second half of the shared pairs ---
     "uvBatteryBerry":  (120.0, 1.00, 0.36, 0.66),
-    "umvBatteryBerry": (  0.0, 1.00, 0.60, 0.90),
-    "uxvBatteryBerry": (  0.0, 1.00, 0.30, 0.60),
+    "umvBatteryBerry": (  0.0, 1.00, 0.72, 1.00),
+    "uxvBatteryBerry": (  0.0, 1.00, 0.39, 0.59),
 }
 
 
@@ -374,6 +386,10 @@ def main():
             src = os.path.join(REF_CROPS, DONOR, "%d.png" % stage)
             dst = os.path.join(OUT_CROPS, berry_id, "%d.png" % stage)
             report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
+
+        src = os.path.join(REF_ITEMS, "%s.png" % DONOR)
+        dst = os.path.join(OUT_ITEMS, "%s.png" % berry_id)
+        report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
 
         print("wrote %s" % berry_id)
 

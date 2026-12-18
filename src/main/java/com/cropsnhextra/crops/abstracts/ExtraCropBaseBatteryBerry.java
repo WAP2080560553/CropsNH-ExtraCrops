@@ -7,6 +7,8 @@ import net.minecraft.item.ItemStack;
 
 import com.cropsnhextra.crops.ExtraCropCard;
 import com.cropsnhextra.crops.ExtraSoils;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariant;
+import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 import com.gtnewhorizon.cropsnh.api.ICropStickTile;
 import com.gtnewhorizon.cropsnh.api.ISoilList;
 import com.gtnewhorizon.cropsnh.tileentity.TileEntityCropSticks;
@@ -18,18 +20,18 @@ import gregtech.api.enums.VoltageIndex;
  * Base class for the battery berry crops (0.0.19).
  *
  * <p>
- * Every voltage tier from ULV to MAX has its own battery berry, named after the battery hull it drops. The crops can
- * only be planted on GregTech battery buffers (see {@link ExtraSoils#batteryBox}). Their harvest yield is scaled by the
- * battery buffer they stand on: the buffer's side length (1x1..4x4) multiplies the drop count, and every voltage tier
- * above ULV adds 10% (ULV x1.0, LV x1.1, ..., MAX x2.4).
+ * Every voltage tier from ULV to MAX has its own battery berry, named after the battery berry item it drops. The crops
+ * can only be planted on GregTech battery buffers (see {@link ExtraSoils#batteryBox}). Their harvest yield is scaled by
+ * the battery buffer they stand on: the buffer's side length (1x1..4x4) multiplies the drop count, and every voltage
+ * tier above ULV adds 10% (ULV x1.0, LV x1.1, ..., MAX x2.4).
  *
  * <p>
- * The crop's own voltage tier is the product tier: it decides which hull the crop drops and which battery the breeder
- * and the seed generator consume.
+ * The crop's own voltage tier decides which battery berry the crop drops and which battery the breeder and the seed
+ * generator consume.
  */
 public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
 
-    /** Hulls dropped per harvest round before the battery buffer multipliers are applied. */
+    /** Battery berries dropped per harvest round before the battery buffer multipliers are applied. */
     private static final int BASE_DROP_AMOUNT = 2;
     private static final int DROP_CHANCE = 100_00;
     /** Each voltage tier above ULV adds 10% to the harvest yield; MAX (index 14) reaches x2.4. */
@@ -56,7 +58,7 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
         super(id, new Color(TIER_COLORS[voltageIndex]), new Color(lighten(TIER_COLORS[voltageIndex])));
         this.voltageIndex = voltageIndex;
         this.setMachineBreedingTier(voltageIndex);
-        this.addDrop(hullForTier(voltageIndex, BASE_DROP_AMOUNT), DROP_CHANCE);
+        this.addDrop(berryForTier(voltageIndex).get(BASE_DROP_AMOUNT), DROP_CHANCE);
         // The seed generator matches its catalyst stack strictly by NBT, so it consumes the empty hull/capacitor
         // instead of a battery that may carry a GT.ItemCharge tag once it has been charged.
         this.addDuplicationCatalyst(hullForTier(voltageIndex, 1));
@@ -106,8 +108,48 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
     }
 
     /**
-     * The battery hull (or capacitor, for ULV) that the berry of this voltage tier drops. MAX reuses the UXV hull
-     * because there is no separate MAX battery hull in GregTech.
+     * The battery berry item of this voltage tier, which is what the crop drops on harvest.
+     */
+    public static ExtraMaterialLeafVariant berryForTier(int voltageIndex) {
+        switch (voltageIndex) {
+            case VoltageIndex.ULV:
+                return ExtraMaterialLeafVariants.ulvBatteryBerry;
+            case VoltageIndex.LV:
+                return ExtraMaterialLeafVariants.lvBatteryBerry;
+            case VoltageIndex.MV:
+                return ExtraMaterialLeafVariants.mvBatteryBerry;
+            case VoltageIndex.HV:
+                return ExtraMaterialLeafVariants.hvBatteryBerry;
+            case VoltageIndex.EV:
+                return ExtraMaterialLeafVariants.evBatteryBerry;
+            case VoltageIndex.IV:
+                return ExtraMaterialLeafVariants.ivBatteryBerry;
+            case VoltageIndex.LuV:
+                return ExtraMaterialLeafVariants.luvBatteryBerry;
+            case VoltageIndex.ZPM:
+                return ExtraMaterialLeafVariants.zpmBatteryBerry;
+            case VoltageIndex.UV:
+                return ExtraMaterialLeafVariants.uvBatteryBerry;
+            case VoltageIndex.UHV:
+                return ExtraMaterialLeafVariants.uhvBatteryBerry;
+            case VoltageIndex.UEV:
+                return ExtraMaterialLeafVariants.uevBatteryBerry;
+            case VoltageIndex.UIV:
+                return ExtraMaterialLeafVariants.uivBatteryBerry;
+            case VoltageIndex.UMV:
+                return ExtraMaterialLeafVariants.umvBatteryBerry;
+            case VoltageIndex.UXV:
+                return ExtraMaterialLeafVariants.uxvBatteryBerry;
+            case VoltageIndex.MAX:
+                return ExtraMaterialLeafVariants.maxBatteryBerry;
+            default:
+                throw new IllegalArgumentException("Unknown voltage index: " + voltageIndex);
+        }
+    }
+
+    /**
+     * The battery hull (or capacitor, for ULV) used as the seed generator duplication catalyst for this voltage tier.
+     * MAX reuses the UXV hull because there is no separate MAX battery hull in GregTech.
      */
     public static ItemStack hullForTier(int voltageIndex, int amount) {
         switch (voltageIndex) {

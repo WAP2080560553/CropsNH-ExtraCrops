@@ -217,6 +217,21 @@ item.cropsnh:materialLeaf.cosmicNeutroniumLeaf.name=宇宙中子态素叶
 item.cropsnh:materialLeaf.kevlarLeaf.name=凯夫拉叶
 item.cropsnh:materialLeaf.infinityCatalystLeaf.name=无尽催化剂叶
 item.cropsnh:materialLeaf.infinityLeaf.name=无尽叶
+item.cropsnh:materialLeaf.ulvBatteryBerry.name=ULV电池浆果
+item.cropsnh:materialLeaf.lvBatteryBerry.name=LV电池浆果
+item.cropsnh:materialLeaf.mvBatteryBerry.name=MV电池浆果
+item.cropsnh:materialLeaf.hvBatteryBerry.name=HV电池浆果
+item.cropsnh:materialLeaf.evBatteryBerry.name=EV电池浆果
+item.cropsnh:materialLeaf.ivBatteryBerry.name=IV电池浆果
+item.cropsnh:materialLeaf.luvBatteryBerry.name=LuV电池浆果
+item.cropsnh:materialLeaf.zpmBatteryBerry.name=ZPM电池浆果
+item.cropsnh:materialLeaf.uvBatteryBerry.name=UV电池浆果
+item.cropsnh:materialLeaf.uhvBatteryBerry.name=UHV电池浆果
+item.cropsnh:materialLeaf.uevBatteryBerry.name=UEV电池浆果
+item.cropsnh:materialLeaf.uivBatteryBerry.name=UIV电池浆果
+item.cropsnh:materialLeaf.umvBatteryBerry.name=UMV电池浆果
+item.cropsnh:materialLeaf.uxvBatteryBerry.name=UXV电池浆果
+item.cropsnh:materialLeaf.maxBatteryBerry.name=MAX电池浆果
 
 cropsnh_tooltip.leaf.oxygen=氧气来源
 cropsnh_tooltip.leaf.hydrogen=氢气来源
@@ -292,6 +307,7 @@ cropsnh_tooltip.leaf.cosmicNeutronium=宇宙中子态素来源
 cropsnh_tooltip.leaf.kevlar=凯夫拉来源
 cropsnh_tooltip.leaf.infinityCatalyst=无尽催化剂来源
 cropsnh_tooltip.leaf.infinity=无尽来源
+cropsnh_tooltip.leaf.batteryBerry=电池浆果来源
 
 # --------------------------------------------------------------------------- #
 # 底土需求

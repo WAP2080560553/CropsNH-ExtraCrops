@@ -219,6 +219,21 @@ item.cropsnh:materialLeaf.cosmicNeutroniumLeaf.name=Cosmic Neutronium Leaf
 item.cropsnh:materialLeaf.kevlarLeaf.name=Kevlar Leaf
 item.cropsnh:materialLeaf.infinityCatalystLeaf.name=Infinity Catalyst Leaf
 item.cropsnh:materialLeaf.infinityLeaf.name=Infinity Leaf
+item.cropsnh:materialLeaf.ulvBatteryBerry.name=ULV Battery Berry
+item.cropsnh:materialLeaf.lvBatteryBerry.name=LV Battery Berry
+item.cropsnh:materialLeaf.mvBatteryBerry.name=MV Battery Berry
+item.cropsnh:materialLeaf.hvBatteryBerry.name=HV Battery Berry
+item.cropsnh:materialLeaf.evBatteryBerry.name=EV Battery Berry
+item.cropsnh:materialLeaf.ivBatteryBerry.name=IV Battery Berry
+item.cropsnh:materialLeaf.luvBatteryBerry.name=LuV Battery Berry
+item.cropsnh:materialLeaf.zpmBatteryBerry.name=ZPM Battery Berry
+item.cropsnh:materialLeaf.uvBatteryBerry.name=UV Battery Berry
+item.cropsnh:materialLeaf.uhvBatteryBerry.name=UHV Battery Berry
+item.cropsnh:materialLeaf.uevBatteryBerry.name=UEV Battery Berry
+item.cropsnh:materialLeaf.uivBatteryBerry.name=UIV Battery Berry
+item.cropsnh:materialLeaf.umvBatteryBerry.name=UMV Battery Berry
+item.cropsnh:materialLeaf.uxvBatteryBerry.name=UXV Battery Berry
+item.cropsnh:materialLeaf.maxBatteryBerry.name=MAX Battery Berry
 
 cropsnh_tooltip.leaf.oxygen=A source of oxygen
 cropsnh_tooltip.leaf.hydrogen=A source of hydrogen
@@ -293,6 +308,7 @@ cropsnh_tooltip.leaf.cosmicNeutronium=A source of cosmic neutronium
 cropsnh_tooltip.leaf.kevlar=A source of kevlar
 cropsnh_tooltip.leaf.infinityCatalyst=A source of infinity catalyst
 cropsnh_tooltip.leaf.infinity=A source of infinity
+cropsnh_tooltip.leaf.batteryBerry=A source of battery berry
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon

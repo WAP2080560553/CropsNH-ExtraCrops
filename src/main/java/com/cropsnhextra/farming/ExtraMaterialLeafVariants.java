@@ -125,6 +125,25 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant kevlarLeaf             = new ExtraMaterialLeafVariant(FIRST_ID + 70, "kevlarLeaf",             "kevlar");
     public static final ExtraMaterialLeafVariant infinityCatalystLeaf   = new ExtraMaterialLeafVariant(FIRST_ID + 71, "infinityCatalystLeaf",   "infinityCatalyst");
     public static final ExtraMaterialLeafVariant infinityLeaf           = new ExtraMaterialLeafVariant(FIRST_ID + 72, "infinityLeaf",           "infinity");
+
+    // The 0.0.19 battery berries. One berry variant per voltage tier (ULV..MAX), appended after the infinity leaf;
+    // their meta ids continue at 108. They are the harvest product of the battery berry crops and are frozen here for
+    // the same reason: appending is the only allowed edit.
+    public static final ExtraMaterialLeafVariant ulvBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 73, "ulvBatteryBerry", "batteryBerry");
+    public static final ExtraMaterialLeafVariant lvBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 74, "lvBatteryBerry",  "batteryBerry");
+    public static final ExtraMaterialLeafVariant mvBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 75, "mvBatteryBerry",  "batteryBerry");
+    public static final ExtraMaterialLeafVariant hvBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 76, "hvBatteryBerry",  "batteryBerry");
+    public static final ExtraMaterialLeafVariant evBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 77, "evBatteryBerry",  "batteryBerry");
+    public static final ExtraMaterialLeafVariant ivBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 78, "ivBatteryBerry",  "batteryBerry");
+    public static final ExtraMaterialLeafVariant luvBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 79, "luvBatteryBerry", "batteryBerry");
+    public static final ExtraMaterialLeafVariant zpmBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 80, "zpmBatteryBerry", "batteryBerry");
+    public static final ExtraMaterialLeafVariant uvBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 81, "uvBatteryBerry",  "batteryBerry");
+    public static final ExtraMaterialLeafVariant uhvBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 82, "uhvBatteryBerry", "batteryBerry");
+    public static final ExtraMaterialLeafVariant uevBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 83, "uevBatteryBerry", "batteryBerry");
+    public static final ExtraMaterialLeafVariant uivBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 84, "uivBatteryBerry", "batteryBerry");
+    public static final ExtraMaterialLeafVariant umvBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 85, "umvBatteryBerry", "batteryBerry");
+    public static final ExtraMaterialLeafVariant uxvBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 86, "uxvBatteryBerry", "batteryBerry");
+    public static final ExtraMaterialLeafVariant maxBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 87, "maxBatteryBerry", "batteryBerry");
     // spotless:on
 
     /**
@@ -220,5 +239,22 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(kevlarLeaf);
         ItemMaterialLeaf.registerVariant(infinityCatalystLeaf);
         ItemMaterialLeaf.registerVariant(infinityLeaf);
+
+        // The 0.0.19 battery berries.
+        ItemMaterialLeaf.registerVariant(ulvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(lvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(mvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(hvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(evBatteryBerry);
+        ItemMaterialLeaf.registerVariant(ivBatteryBerry);
+        ItemMaterialLeaf.registerVariant(luvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(zpmBatteryBerry);
+        ItemMaterialLeaf.registerVariant(uvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(uhvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(uevBatteryBerry);
+        ItemMaterialLeaf.registerVariant(uivBatteryBerry);
+        ItemMaterialLeaf.registerVariant(umvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(uxvBatteryBerry);
+        ItemMaterialLeaf.registerVariant(maxBatteryBerry);
     }
 }

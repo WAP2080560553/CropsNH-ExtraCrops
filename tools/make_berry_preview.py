@@ -53,6 +53,21 @@ BERRIES = [
     "highCetaneDieselBerry",
     "combustionPromoterBerry",
     "honeyBerry",
+    "ulvBatteryBerry",
+    "lvBatteryBerry",
+    "mvBatteryBerry",
+    "hvBatteryBerry",
+    "evBatteryBerry",
+    "ivBatteryBerry",
+    "luvBatteryBerry",
+    "zpmBatteryBerry",
+    "uvBatteryBerry",
+    "uhvBatteryBerry",
+    "uevBatteryBerry",
+    "uivBatteryBerry",
+    "umvBatteryBerry",
+    "uxvBatteryBerry",
+    "maxBatteryBerry",
 ]
 
 STAGES = (1, 2, 3, 4)
