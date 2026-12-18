@@ -122,6 +122,23 @@ cropsnhextra_crops.empoweringWheat=充能小麦
 cropsnhextra_crops.rejuvenatingWheat.flavour=生长时给 16 格内的神秘时代灵气节点补充要素
 cropsnhextra_crops.empoweringWheat.flavour=生长时给 8 格内的神秘时代灵气节点随机增加要素
 
+# 0.0.19 电池浆果作物
+cropsnhextra_crops.ulvBatteryBerry=ULV电池浆果
+cropsnhextra_crops.lvBatteryBerry=LV电池浆果
+cropsnhextra_crops.mvBatteryBerry=MV电池浆果
+cropsnhextra_crops.hvBatteryBerry=HV电池浆果
+cropsnhextra_crops.evBatteryBerry=EV电池浆果
+cropsnhextra_crops.ivBatteryBerry=IV电池浆果
+cropsnhextra_crops.luvBatteryBerry=LuV电池浆果
+cropsnhextra_crops.zpmBatteryBerry=ZPM电池浆果
+cropsnhextra_crops.uvBatteryBerry=UV电池浆果
+cropsnhextra_crops.uhvBatteryBerry=UHV电池浆果
+cropsnhextra_crops.uevBatteryBerry=UEV电池浆果
+cropsnhextra_crops.uivBatteryBerry=UIV电池浆果
+cropsnhextra_crops.umvBatteryBerry=UMV电池浆果
+cropsnhextra_crops.uxvBatteryBerry=UXV电池浆果
+cropsnhextra_crops.maxBatteryBerry=MAX电池浆果
+
 # 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
 # 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
 # 拼成，两处 MOD_ID 都写死在基础模组代码里。这里只是补上缺失的翻译。

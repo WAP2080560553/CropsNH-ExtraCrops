@@ -19,6 +19,21 @@ import com.cropsnhextra.crops.bee.CropThaumicShards;
 import com.cropsnhextra.crops.berries.CropArgonBerry;
 import com.cropsnhextra.crops.berries.CropAceticAcidBerry;
 import com.cropsnhextra.crops.berries.CropBenzeneBerry;
+import com.cropsnhextra.crops.berries.CropEVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropHVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropIVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropLVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropLuVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropMAXBatteryBerry;
+import com.cropsnhextra.crops.berries.CropMVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropUEVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropUHVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropUIVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropULVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropUMVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropUVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropUXVBatteryBerry;
+import com.cropsnhextra.crops.berries.CropZPMBatteryBerry;
 import com.cropsnhextra.crops.berries.CropChlorineBerry;
 import com.cropsnhextra.crops.berries.CropCombustionPromoterBerry;
 import com.cropsnhextra.crops.berries.CropDieselBerry;
@@ -256,6 +271,23 @@ public final class ExtraCrops {
     public static ExtraCropCard RejuvenatingWheat;
     public static ExtraCropCard EmpoweringWheat;
 
+    // the battery berries (0.0.19): one crop per voltage tier, plantable only on GT battery buffers
+    public static ExtraCropCard ULVBatteryBerry;
+    public static ExtraCropCard LVBatteryBerry;
+    public static ExtraCropCard MVBatteryBerry;
+    public static ExtraCropCard HVBatteryBerry;
+    public static ExtraCropCard EVBatteryBerry;
+    public static ExtraCropCard IVBatteryBerry;
+    public static ExtraCropCard LuVBatteryBerry;
+    public static ExtraCropCard ZPMBatteryBerry;
+    public static ExtraCropCard UVBatteryBerry;
+    public static ExtraCropCard UHVBatteryBerry;
+    public static ExtraCropCard UEVBatteryBerry;
+    public static ExtraCropCard UIVBatteryBerry;
+    public static ExtraCropCard UMVBatteryBerry;
+    public static ExtraCropCard UXVBatteryBerry;
+    public static ExtraCropCard MaxBatteryBerry;
+
     /**
      * Instantiates every crop above.
      *
@@ -369,6 +401,22 @@ public final class ExtraCrops {
         VisWheat = new CropVisWheat();
         RejuvenatingWheat = new CropRejuvenatingWheat();
         EmpoweringWheat = new CropEmpoweringWheat();
+
+        ULVBatteryBerry = new CropULVBatteryBerry();
+        LVBatteryBerry = new CropLVBatteryBerry();
+        MVBatteryBerry = new CropMVBatteryBerry();
+        HVBatteryBerry = new CropHVBatteryBerry();
+        EVBatteryBerry = new CropEVBatteryBerry();
+        IVBatteryBerry = new CropIVBatteryBerry();
+        LuVBatteryBerry = new CropLuVBatteryBerry();
+        ZPMBatteryBerry = new CropZPMBatteryBerry();
+        UVBatteryBerry = new CropUVBatteryBerry();
+        UHVBatteryBerry = new CropUHVBatteryBerry();
+        UEVBatteryBerry = new CropUEVBatteryBerry();
+        UIVBatteryBerry = new CropUIVBatteryBerry();
+        UMVBatteryBerry = new CropUMVBatteryBerry();
+        UXVBatteryBerry = new CropUXVBatteryBerry();
+        MaxBatteryBerry = new CropMAXBatteryBerry();
 
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
@@ -514,6 +562,22 @@ public final class ExtraCrops {
         crops.add(VisWheat);
         crops.add(RejuvenatingWheat);
         crops.add(EmpoweringWheat);
+
+        crops.add(ULVBatteryBerry);
+        crops.add(LVBatteryBerry);
+        crops.add(MVBatteryBerry);
+        crops.add(HVBatteryBerry);
+        crops.add(EVBatteryBerry);
+        crops.add(IVBatteryBerry);
+        crops.add(LuVBatteryBerry);
+        crops.add(ZPMBatteryBerry);
+        crops.add(UVBatteryBerry);
+        crops.add(UHVBatteryBerry);
+        crops.add(UEVBatteryBerry);
+        crops.add(UIVBatteryBerry);
+        crops.add(UMVBatteryBerry);
+        crops.add(UXVBatteryBerry);
+        crops.add(MaxBatteryBerry);
         return crops;
     }
 }

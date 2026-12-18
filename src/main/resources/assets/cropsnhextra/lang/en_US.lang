@@ -125,6 +125,23 @@ cropsnhextra_crops.empoweringWheat=Empowering Wheat
 cropsnhextra_crops.rejuvenatingWheat.flavour=Recharges Thaumcraft aura nodes within 16 blocks while growing
 cropsnhextra_crops.empoweringWheat.flavour=Randomly adds aspects to Thaumcraft aura nodes within 8 blocks while growing
 
+# 0.0.19 battery berry crops
+cropsnhextra_crops.ulvBatteryBerry=ULV Battery Berry
+cropsnhextra_crops.lvBatteryBerry=LV Battery Berry
+cropsnhextra_crops.mvBatteryBerry=MV Battery Berry
+cropsnhextra_crops.hvBatteryBerry=HV Battery Berry
+cropsnhextra_crops.evBatteryBerry=EV Battery Berry
+cropsnhextra_crops.ivBatteryBerry=IV Battery Berry
+cropsnhextra_crops.luvBatteryBerry=LuV Battery Berry
+cropsnhextra_crops.zpmBatteryBerry=ZPM Battery Berry
+cropsnhextra_crops.uvBatteryBerry=UV Battery Berry
+cropsnhextra_crops.uhvBatteryBerry=UHV Battery Berry
+cropsnhextra_crops.uevBatteryBerry=UEV Battery Berry
+cropsnhextra_crops.uivBatteryBerry=UIV Battery Berry
+cropsnhextra_crops.umvBatteryBerry=UMV Battery Berry
+cropsnhextra_crops.uxvBatteryBerry=UXV Battery Berry
+cropsnhextra_crops.maxBatteryBerry=MAX Battery Berry
+
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
 # material type, with both MOD_IDs written in the base mod's code. These entries only fill in the missing translations.

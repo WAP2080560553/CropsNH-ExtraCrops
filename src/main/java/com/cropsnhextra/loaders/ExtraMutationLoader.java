@@ -18,12 +18,16 @@ import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.WHITE;
 
 import com.cropsnhextra.crops.ExtraCropCard;
 import com.cropsnhextra.crops.ExtraCrops;
+import com.cropsnhextra.crops.abstracts.ExtraCropBaseBatteryBerry;
 import com.cropsnhextra.farming.requirements.MoonPhaseBreedingRequirement;
 import com.cropsnhextra.farming.requirements.NodeRangeBreedingRequirement;
 import com.gtnewhorizon.cropsnh.api.CropsNHCrops;
 import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
 import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCatalystRequirement;
 import com.gtnewhorizon.cropsnh.farming.registries.MutationRegistry;
+import com.gtnewhorizon.gtnhlib.util.map.ItemStackMap;
+
+import net.minecraft.item.ItemStack;
 
 import bartworks.system.material.WerkstoffLoader;
 import gregtech.api.enums.Materials;
@@ -68,6 +72,7 @@ public final class ExtraMutationLoader {
         registerVoltageMutations();
         registerEndgameMutations();
         registerWheatMutations();
+        registerBatteryBerryMutations();
     }
 
     private static void registerGemMutations() {
@@ -576,5 +581,34 @@ public final class ExtraMutationLoader {
         registerMutation(
             new CropMutation(ExtraCrops.EmpoweringWheat, ExtraCrops.VisWheat, ExtraCrops.RejuvenatingWheat)
                 .addRequirement(new MoonPhaseBreedingRequirement(0, 0)));
+    }
+
+    /**
+     * The battery berries (0.0.19): one crop per voltage tier from ULV to MAX.
+     *
+     * <p>
+     * The chain is a straight line: the LV berry crosses the honey berry with wheat, and every tier after that crosses
+     * the previous tier's berry with wheat. Each entry is machine-only and consumes the battery of its own tier as the
+     * breeder catalyst; the crop's machine tier is the matching voltage tier (ULV starts at LV because the breeder has
+     * no ULV tier, and UXV/MAX cap at UMV).
+     */
+    private static void registerBatteryBerryMutations() {
+        ExtraCropCard[] berries = { ExtraCrops.ULVBatteryBerry, ExtraCrops.LVBatteryBerry, ExtraCrops.MVBatteryBerry,
+            ExtraCrops.HVBatteryBerry, ExtraCrops.EVBatteryBerry, ExtraCrops.IVBatteryBerry, ExtraCrops.LuVBatteryBerry,
+            ExtraCrops.ZPMBatteryBerry, ExtraCrops.UVBatteryBerry, ExtraCrops.UHVBatteryBerry,
+            ExtraCrops.UEVBatteryBerry, ExtraCrops.UIVBatteryBerry, ExtraCrops.UMVBatteryBerry,
+            ExtraCrops.UXVBatteryBerry, ExtraCrops.MaxBatteryBerry };
+        ExtraCropCard previous = ExtraCrops.HoneyBerry;
+        for (int i = 0; i < berries.length; i++) {
+            // The breeder catalyst is matched by ItemStackMap, so a wildcard NBT tag makes charged and uncharged
+            // batteries interchangeable. (The seed generator matches its catalyst strictly by NBT, so it uses the
+            // empty hull/capacitor registered on the crop card instead.)
+            ItemStack catalyst = ExtraCropBaseBatteryBerry.catalystForTier(i);
+            catalyst.setTagCompound(ItemStackMap.WILDCARD_TAG);
+            registerMutation(
+                new CropMutation(berries[i], previous, CropsNHCrops.Wheat).machineOnly()
+                    .addRequirement(new MachineBreedingCatalystRequirement().addItem(catalyst)));
+            previous = berries[i];
+        }
     }
 }

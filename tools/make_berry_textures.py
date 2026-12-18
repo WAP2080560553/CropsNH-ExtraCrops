@@ -181,6 +181,38 @@ GASES = {
     "dragonBloodBerry": (350.0, 0.90, 0.10, 0.30),
 }
 
+# --- the 0.0.19 battery berries ---
+# One berry per voltage tier from ULV to MAX. The hue and saturation come from GT's own tier colour
+# (TIER_COLORS): red ULV/UMV, dark green LV/UV, gold MV, yellow HV, dark grey EV, blue IV, light
+# purple LuV, aqua ZPM, dark red UHV/UXV, dark purple UEV, dark blue UIV, white MAX.
+#
+# GT gives three pairs of tiers the exact same colour (ULV/UMV, LV/UV, UHV/UXV). Those pairs keep
+# the tier's hue and saturation but are pulled apart in lightness, otherwise the seed analyzer would
+# show two identical berries. Every other berry is centred on its tier colour's own lightness.
+#
+# The battery berries have no material leaf item - their drop is a battery - so only the four crop
+# stick stages are written for them, not the item texture.
+BATTERY_BERRIES = {
+    # --- tier colours shared by two tiers: split by lightness ---
+    "ulvBatteryBerry": (  0.0, 1.00, 0.40, 0.70),
+    "lvBatteryBerry":  (120.0, 1.00, 0.12, 0.38),
+    "uhvBatteryBerry": (  0.0, 1.00, 0.10, 0.36),
+    # --- the single-tier colours ---
+    "mvBatteryBerry":  ( 40.0, 1.00, 0.34, 0.66),
+    "hvBatteryBerry":  ( 60.0, 1.00, 0.50, 0.80),
+    "evBatteryBerry":  (  0.0, 0.00, 0.17, 0.49),
+    "ivBatteryBerry":  (240.0, 1.00, 0.50, 0.80),
+    "luvBatteryBerry": (300.0, 1.00, 0.50, 0.80),
+    "zpmBatteryBerry": (180.0, 1.00, 0.50, 0.80),
+    "uevBatteryBerry": (300.0, 1.00, 0.17, 0.49),
+    "uivBatteryBerry": (240.0, 1.00, 0.17, 0.49),
+    "maxBatteryBerry": (  0.0, 0.00, 0.74, 1.00),
+    # --- second half of the shared pairs ---
+    "uvBatteryBerry":  (120.0, 1.00, 0.36, 0.66),
+    "umvBatteryBerry": (  0.0, 1.00, 0.60, 0.90),
+    "uxvBatteryBerry": (  0.0, 1.00, 0.30, 0.60),
+}
+
 
 def recolour(pixel, hue, sat, l_lo, l_hi):
     """Returns pixel with its fruit redrawn in the gas's colour, stem and foliage untouched."""
@@ -334,6 +366,14 @@ def main():
         src = os.path.join(REF_ITEMS, "%s.png" % DONOR)
         dst = os.path.join(OUT_ITEMS, "%s.png" % berry_id)
         report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
+
+        print("wrote %s" % berry_id)
+
+    for berry_id, (hue, sat, l_lo, l_hi) in BATTERY_BERRIES.items():
+        for stage in STAGES:
+            src = os.path.join(REF_CROPS, DONOR, "%d.png" % stage)
+            dst = os.path.join(OUT_CROPS, berry_id, "%d.png" % stage)
+            report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
 
         print("wrote %s" % berry_id)
 
