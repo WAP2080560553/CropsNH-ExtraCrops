@@ -1,6 +1,7 @@
 package com.cropsnhextra;
 
 import com.cropsnhextra.crops.ExtraCropLoader;
+import com.cropsnhextra.crops.ExtraSoils;
 import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.loaders.ExtraFakeRecipeLoader;
 import com.cropsnhextra.loaders.ExtraGTRecipeLoader;
@@ -29,9 +30,9 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
  * <ol>
  * <li>CropsNH's {@code postInit} runs first and fills in its soil lists, its sub-soil requirements, its own crops, its
  * mutations and the fake NEI recipes for its machines.</li>
- * <li>This addon's {@code postInit} then creates its sub-soil requirements, instantiates and registers its crops, adds
- * its mutations, rebuilds the fake recipes so the new crops appear in the four crop machines, and finally registers the
- * GregTech processing recipes for the crops that have one.</li>
+ * <li>This addon's {@code postInit} then adds its extra soils (battery buffers), creates its sub-soil requirements,
+ * instantiates and registers its crops, adds its mutations, rebuilds the fake recipes so the new crops appear in the
+ * four crop machines, and finally registers the GregTech processing recipes for the crops that have one.</li>
  * </ol>
  *
  * <p>
@@ -76,6 +77,7 @@ public class CropsNHExtra {
 
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
+        ExtraSoils.init();
         ExtraSubSoils.init();
         ExtraCropLoader.postInit();
         ExtraMutationLoader.postInit();
