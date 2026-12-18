@@ -12,9 +12,9 @@ import com.gtnewhorizon.cropsnh.api.ICropStickTile;
 import gregtech.api.enums.VoltageIndex;
 
 /**
- * Rejuvenating wheat. Drops two MagicBees intellect combs ({@code comb} meta 8) and, while it grows, slowly charges
- * aura nodes within 16 blocks back towards their base aspect amounts, the way the Rejuvenating bee does. Its mutation
- * additionally has to happen within 25 blocks of a node.
+ * Rejuvenating wheat. Besides two vanilla wheat it drops eight MagicBees intellect drops ({@code drop} meta 1) and,
+ * while it grows, slowly charges aura nodes within 16 blocks back towards their base aspect amounts, the way the
+ * Rejuvenating bee does. Its mutation additionally has to happen within 25 blocks of a node.
  */
 public class CropRejuvenatingWheat extends ExtraCropBaseWheat {
 
@@ -22,9 +22,8 @@ public class CropRejuvenatingWheat extends ExtraCropBaseWheat {
 
     public CropRejuvenatingWheat() {
         super("rejuvenatingWheat", new Color(0x91D0D9), new Color(0x675ED1), VoltageIndex.LuV);
-        ItemStack comb = ExtraCropUtils.modItem("magicbees", "comb", 2, 8);
-        addProduct(comb);
-        addProductCatalyst(comb);
+        ItemStack drop = ExtraCropUtils.modItem("MagicBees", "drop", 8, 1);
+        addProduct(drop);
     }
 
     @Override
@@ -35,6 +34,11 @@ public class CropRejuvenatingWheat extends ExtraCropBaseWheat {
     @Override
     public int getGrowthDuration() {
         return 1800;
+    }
+
+    @Override
+    public String getFlavourText() {
+        return "cropsnhextra_crops.rejuvenatingWheat.flavour";
     }
 
     @Override

@@ -230,23 +230,23 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 神秘时代小麦作物（0.0.16）
 
-参照神秘时代（Thaumcraft）与魔法蜜蜂（MagicBees）的神奇蜜蜂，新增 13 种小麦类作物（种在耕地上，不要求底土）：充能小麦及其 12 种前置小麦。全部走确定性机器繁殖，不进杂交池；产物为魔法蜜蜂的蜂巢/液滴/花粉，配方电压从 HV 到 LuV。
+参照神秘时代（Thaumcraft）与魔法蜜蜂（MagicBees）的神奇蜜蜂，新增 13 种小麦类作物（种在耕地上，不要求底土）：充能小麦及其 12 种前置小麦。全部走确定性机器繁殖，不进杂交池；配方电压从 HV 到 LuV。0.0.17 修复了 0.0.16 因 MagicBees 的 modid 大小写写错（`magicbees`）导致所有小麦都无掉落的问题，并按需求重写了产物：每种小麦基础掉落 2 个原版小麦，神秘粒/灵宝粒为 GT 的 Thaumium/Ichorium 粒，魔法花粉为 MagicBees 的花粉（meta 0）。
 
 | 作物 | 产物 | 繁殖电压 | 父母本 | 特殊需求 |
 |---|---|---|---|---|
-| 调和小麦 | 平凡蜂巢 ×2 | HV | 小麦 + 魔豆 | 无 |
-| 诡异小麦 | 平凡蜂巢 ×2 | HV | 小麦 + 微光叶 | 无 |
-| 秘法小麦 | 神秘蜂巢 ×2 | HV | 小麦 + 诡异小麦 | 无 |
-| 神秘小麦 | 神秘蜂巢 ×2 | HV | 诡异小麦 + 秘法小麦 | 无 |
-| 奥术小麦 | 神秘蜂巢 ×2 + 蕴魔液滴 | EV | 秘法小麦 + 神秘小麦 | 月相：娥眉月 ~ 盈凸月 |
-| 魅力小麦 | 异界蜂巢 ×2 | EV | 小麦 + 诡异小麦 | 无 |
-| 附魔小麦 | 异界蜂巢 ×2 + 蕴魔液滴 | EV | 诡异小麦 + 魅力小麦 | 无 |
-| 超自然小麦 | 异界蜂巢 ×2 + 魔法花粉 | EV | 魅力小麦 + 附魔小麦 | 月相：亏凸月 ~ 残月 |
-| 空灵小麦 | 神秘蜂巢 ×2 + 异界蜂巢 ×2 | IV | 奥术小麦 + 超自然小麦 | 无 |
-| 炼狱小麦 | 熔融蜂巢 ×2 | IV | 烬珍珠 + 烈焰芦苇 | 无（收获时会伤害实体） |
-| 魔力小麦 | 智慧蜂巢 ×2 | LuV | 空灵小麦 + 炼狱小麦 | 月相：上弦月 ~ 下弦月；生长时 75 格内需有神秘时代灵气节点 |
-| 复兴小麦 | 智慧蜂巢 ×2 | LuV | 调和小麦 + 魔力小麦 | 杂交时 25 格内需有灵气节点；生长时给 16 格内最近的灵气节点补充要素 |
-| 充能小麦 | 智慧蜂巢 ×2 + 水晶花粉 | LuV | 魔力小麦 + 复兴小麦 | 月相：仅满月；生长时给 8 格内的灵气节点随机增加要素 |
+| 调和小麦 | 小麦 ×2 + 6 种元始要素魔豆各 16.66% | HV | 小麦 + 魔豆 | 无 |
+| 诡异小麦 | 小麦 ×2 + 微光叶 ×2 | HV | 小麦 + 微光叶 | 无 |
+| 秘法小麦 | 小麦 ×2 + 魔力蜜蜡 ×2 | HV | 小麦 + 诡异小麦 | 无 |
+| 神秘小麦 | 小麦 ×2 + 神秘粒 ×2 | HV | 诡异小麦 + 秘法小麦 | 无 |
+| 奥术小麦 | 小麦 ×2 + 蕴魔液滴 ×2 | EV | 秘法小麦 + 神秘小麦 | 月相：娥眉月 ~ 盈凸月 |
+| 魅力小麦 | 小麦 ×2 + 灵宝粒 ×2（10%） | EV | 小麦 + 诡异小麦 | 无 |
+| 附魔小麦 | 小麦 ×2 + 灵宝粒 ×4（10%）+ 神秘粒 ×6（50%） | EV | 诡异小麦 + 魅力小麦 | 无 |
+| 超自然小麦 | 小麦 ×2 + 灵宝粒 ×6（10%）+ 魔法花粉 ×1 | EV | 魅力小麦 + 附魔小麦 | 月相：亏凸月 ~ 残月 |
+| 空灵小麦 | 小麦 ×2 + 灵宝粒 ×8（30%）+ 神秘粒 ×9（70%） | IV | 奥术小麦 + 超自然小麦 | 无 |
+| 炼狱小麦 | 小麦 ×2 + 地狱岩/烈焰粉/恶魂之泪各 20% | IV | 烬珍珠 + 烈焰芦苇 | 无（收获时会伤害实体） |
+| 魔力小麦 | 小麦 ×2 + 智慧液滴 ×2 | LuV | 空灵小麦 + 炼狱小麦 | 月相：上弦月 ~ 下弦月；生长时 75 格内需有神秘时代灵气节点 |
+| 复兴小麦 | 小麦 ×2 + 智慧液滴 ×8 | LuV | 调和小麦 + 魔力小麦 | 杂交时 25 格内需有灵气节点；生长时给 16 格内最近的灵气节点补充要素 |
+| 充能小麦 | 小麦 ×2 | LuV | 魔力小麦 + 复兴小麦 | 月相：仅满月；生长时给 8 格内的灵气节点随机增加要素 |
 
 - **充能小麦**：效果与魔法蜜蜂的充能蜂（Empowering）相同，生长时对附近的灵气节点随机增加要素（概率跳过、最多 256 点，仿照 MagicBees 的 `NodeHelper.growNodeInRange`），因此必须靠近灵气节点种植才有意义；它的前置作物依次为：调和小麦 → 诡异小麦 → 秘法小麦 → 神秘小麦 → 奥术小麦 / 魅力小麦 → 附魔小麦 → 超自然小麦 → 空灵小麦 → 炼狱小麦 → 魔力小麦 → 复兴小麦 → 充能小麦。
 - **节点需求**：神秘时代通过反射调用（`thaumcraft.api.nodes.INode`、`thaumcraft.api.aspects.AspectList`、`Aspect.aspects`），不新增编译期依赖；未安装神秘时代时节点需求自动失效（`ThaumcraftCompat.isAvailable()` 为 false），不会崩游戏。
@@ -278,7 +278,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`、`0.0.13-GTNH`、`0.0.14-GTNH`、`0.0.15-GTNH`、`0.0.16-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
+`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`、`0.0.13-GTNH`、`0.0.14-GTNH`、`0.0.15-GTNH`、`0.0.16-GTNH`、`0.0.17-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
 
 ### 许可
 
@@ -510,23 +510,23 @@ The dragon blood berry is an oil berry variant: UEV fluid extraction, 40 s, one 
 
 ### Thaumcraft wheat crops (0.0.16)
 
-Following the magical bees of Thaumcraft and MagicBees, thirteen wheat crops are added (grown on farmland, no sub-soil required): the Empowering Wheat and its twelve prerequisite wheats. All are bred deterministically in the crop breeder (no mutation pool); the products are MagicBees combs, drops and pollen, at breeder tiers HV to LuV.
+Following the magical bees of Thaumcraft and MagicBees, thirteen wheat crops are added (grown on farmland, no sub-soil required): the Empowering Wheat and its twelve prerequisite wheats. All are bred deterministically in the crop breeder (no mutation pool), at breeder tiers HV to LuV. 0.0.17 fixes 0.0.16's wrong-case MagicBees mod id (`magicbees`), which left every wheat with no drops, and reworks the products: each wheat drops two vanilla wheat as its base drop, the Thaumium and Ichorium nuggets are GregTech's, and the magic pollen is MagicBees' pollen (meta 0).
 
 | Crop | Product | Breeder | Parents | Extra requirement |
 |---|---|---|---|---|
-| Attuned Wheat | Mundane Comb x2 | HV | Wheat + Mana Bean | none |
-| Eldritch Wheat | Mundane Comb x2 | HV | Wheat + Shimmerleaf | none |
-| Esoteric Wheat | Occult Comb x2 | HV | Wheat + Eldritch Wheat | none |
-| Mysterious Wheat | Occult Comb x2 | HV | Eldritch Wheat + Esoteric Wheat | none |
-| Arcane Wheat | Occult Comb x2 + Enchanted Drop | EV | Esoteric Wheat + Mysterious Wheat | Moon phase: Waxing Crescent ~ Waxing Gibbous |
-| Charmed Wheat | Otherworldly Comb x2 | EV | Wheat + Eldritch Wheat | none |
-| Enchanted Wheat | Otherworldly Comb x2 + Enchanted Drop | EV | Eldritch Wheat + Charmed Wheat | none |
-| Supernatural Wheat | Otherworldly Comb x2 + Magic Pollen | EV | Charmed Wheat + Enchanted Wheat | Moon phase: Waning Gibbous ~ Waning Crescent |
-| Ethereal Wheat | Occult Comb x2 + Otherworldly Comb x2 | IV | Arcane Wheat + Supernatural Wheat | none |
-| Infernal Wheat | Molten Comb x2 | IV | Cinderpearl + Blazereed | none (harvest damages entities) |
-| Vis Wheat | Intellect Comb x2 | LuV | Ethereal Wheat + Infernal Wheat | Moon phase: Waxing Half ~ Waning Half; needs a Thaumcraft aura node within 75 blocks to grow |
-| Rejuvenating Wheat | Intellect Comb x2 | LuV | Attuned Wheat + Vis Wheat | Must be bred within 25 blocks of a node; growth recharges the nearest node within 16 blocks |
-| Empowering Wheat | Intellect Comb x2 + Crystalline Pollen | LuV | Vis Wheat + Rejuvenating Wheat | Moon phase: Full Moon only; growth randomly adds aspects to nodes within 8 blocks |
+| Attuned Wheat | Wheat x2 + one mana bean of each primal aspect at 16.66% | HV | Wheat + Mana Bean | none |
+| Eldritch Wheat | Wheat x2 + Shimmerleaf x2 | HV | Wheat + Shimmerleaf | none |
+| Esoteric Wheat | Wheat x2 + Magic Wax x2 | HV | Wheat + Eldritch Wheat | none |
+| Mysterious Wheat | Wheat x2 + Thaumium Nugget x2 | HV | Eldritch Wheat + Esoteric Wheat | none |
+| Arcane Wheat | Wheat x2 + Enchanting Drop x2 | EV | Esoteric Wheat + Mysterious Wheat | Moon phase: Waxing Crescent ~ Waxing Gibbous |
+| Charmed Wheat | Wheat x2 + Ichorium Nugget x2 (10%) | EV | Wheat + Eldritch Wheat | none |
+| Enchanted Wheat | Wheat x2 + Ichorium Nugget x4 (10%) + Thaumium Nugget x6 (50%) | EV | Eldritch Wheat + Charmed Wheat | none |
+| Supernatural Wheat | Wheat x2 + Ichorium Nugget x6 (10%) + Magic Pollen x1 | EV | Charmed Wheat + Enchanted Wheat | Moon phase: Waning Gibbous ~ Waning Crescent |
+| Ethereal Wheat | Wheat x2 + Ichorium Nugget x8 (30%) + Thaumium Nugget x9 (70%) | IV | Arcane Wheat + Supernatural Wheat | none |
+| Infernal Wheat | Wheat x2 + Netherrack / Blaze Powder / Ghast Tear x1 each (20%) | IV | Cinderpearl + Blazereed | none (harvest damages entities) |
+| Vis Wheat | Wheat x2 + Intellect Drop x2 | LuV | Ethereal Wheat + Infernal Wheat | Moon phase: Waxing Half ~ Waning Half; needs a Thaumcraft aura node within 75 blocks to grow |
+| Rejuvenating Wheat | Wheat x2 + Intellect Drop x8 | LuV | Attuned Wheat + Vis Wheat | Must be bred within 25 blocks of a node; growth recharges the nearest node within 16 blocks |
+| Empowering Wheat | Wheat x2 | LuV | Vis Wheat + Rejuvenating Wheat | Moon phase: Full Moon only; growth randomly adds aspects to nodes within 8 blocks |
 
 - **Empowering Wheat**: its effect matches MagicBees' Empowering bee: while growing it randomly adds aspects to nearby aura nodes (chance to skip, capped at 256 per aspect, mirroring MagicBees' `NodeHelper.growNodeInRange`), so it only pays off planted near a node. Its prerequisite chain is: Attuned -> Eldritch -> Esoteric -> Mysterious -> Arcane / Charmed -> Enchanted -> Supernatural -> Ethereal -> Infernal -> Vis -> Rejuvenating -> Empowering.
 - **Node requirements**: Thaumcraft is accessed by reflection (`thaumcraft.api.nodes.INode`, `thaumcraft.api.aspects.AspectList`, `Aspect.aspects`), adding no compile-time dependency; when Thaumcraft is absent the node requirements are automatically disabled (`ThaumcraftCompat.isAvailable()` is false) instead of crashing.
@@ -557,7 +557,7 @@ Following the magical bees of Thaumcraft and MagicBees, thirteen wheat crops are
 
 ### Versioning
 
-`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, `0.0.13-GTNH`, `0.0.14-GTNH`, `0.0.15-GTNH`, `0.0.16-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
+`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, `0.0.13-GTNH`, `0.0.14-GTNH`, `0.0.15-GTNH`, `0.0.16-GTNH`, `0.0.17-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
 
 ### License
 

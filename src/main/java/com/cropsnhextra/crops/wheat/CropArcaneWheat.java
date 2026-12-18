@@ -9,19 +9,16 @@ import com.cropsnhextra.utility.ExtraCropUtils;
 import gregtech.api.enums.VoltageIndex;
 
 /**
- * Arcane wheat. Drops two MagicBees occult combs ({@code comb} meta 2) and, as a specialty drop, two enchanting drops
- * ({@code drop} meta 0) at 9%, like the Arcane bee. Its mutation gets a second, moon-phase-limited entry so breeding
- * succeeds twice as often during the waxing gibbous phase, the Arcane bee's favourite.
+ * Arcane wheat. Besides two vanilla wheat it drops two MagicBees enchanting drops ({@code drop} meta 0). Its mutation
+ * gets a second, moon-phase-limited entry so breeding succeeds twice as often during the waxing gibbous phase, the
+ * Arcane bee's favourite.
  */
 public class CropArcaneWheat extends ExtraCropBaseWheat {
 
     public CropArcaneWheat() {
         super("arcaneWheat", new Color(0xD242DF), new Color(0xFF9D60), VoltageIndex.EV);
-        ItemStack comb = ExtraCropUtils.modItem("magicbees", "comb", 2, 2);
-        addProduct(comb);
-        addProductCatalyst(comb);
-        ItemStack drop = ExtraCropUtils.modItem("magicbees", "drop", 2, 0);
-        addProduct(drop, 900);
+        ItemStack drop = ExtraCropUtils.modItem("MagicBees", "drop", 2, 0);
+        addProduct(drop);
     }
 
     @Override

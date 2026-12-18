@@ -122,6 +122,8 @@ cropsnhextra_crops.infernalWheat=Infernal Wheat
 cropsnhextra_crops.visWheat=Vis Wheat
 cropsnhextra_crops.rejuvenatingWheat=Rejuvenating Wheat
 cropsnhextra_crops.empoweringWheat=Empowering Wheat
+cropsnhextra_crops.rejuvenatingWheat.flavour=Recharges Thaumcraft aura nodes within 16 blocks while growing
+cropsnhextra_crops.empoweringWheat.flavour=Randomly adds aspects to Thaumcraft aura nodes within 8 blocks while growing
 
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +

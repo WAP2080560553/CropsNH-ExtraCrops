@@ -2,26 +2,24 @@ package com.cropsnhextra.crops.wheat;
 
 import java.awt.Color;
 
-import net.minecraft.item.ItemStack;
-
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseWheat;
-import com.cropsnhextra.utility.ExtraCropUtils;
+import com.cropsnhextra.utility.ThaumcraftCompat;
 import gregtech.api.enums.VoltageIndex;
 
 /**
  * Attuned wheat, the entry crop of the Thaumcraft wheat line.
  *
  * <p>
- * Drops two MagicBees mundane combs ({@code comb} meta 0). In the bee line Attuned is the deep-hive species; here it
- * is the first cross of the base mod's wheat and mana bean.
+ * Besides two vanilla wheat it drops random mana beans, copying the base mod's mana bean crop: one bean of each primal
+ * aspect (air, fire, water, earth, order, entropy) with a 16.66% chance each.
  */
 public class CropAttunedWheat extends ExtraCropBaseWheat {
 
     public CropAttunedWheat() {
         super("attunedWheat", new Color(0x0086A8), new Color(0x8D75A0), VoltageIndex.HV);
-        ItemStack comb = ExtraCropUtils.modItem("magicbees", "comb", 2, 0);
-        addProduct(comb);
-        addProductCatalyst(comb);
+        for (String aspect : ThaumcraftCompat.PRIMAL_ASPECTS) {
+            addProduct(ThaumcraftCompat.createManaBean(aspect, 1), 16_66);
+        }
     }
 
     @Override

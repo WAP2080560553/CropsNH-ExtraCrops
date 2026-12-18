@@ -2,25 +2,21 @@ package com.cropsnhextra.crops.wheat;
 
 import java.awt.Color;
 
-import net.minecraft.item.ItemStack;
-
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseWheat;
 import com.cropsnhextra.utility.ExtraCropUtils;
+import gregtech.api.enums.Materials;
 import gregtech.api.enums.VoltageIndex;
 
 /**
- * Enchanted wheat. Drops two MagicBees otherworldly combs ({@code comb} meta 3) and, as a specialty drop, two
- * enchanting drops ({@code drop} meta 0) at 9%, like the Enchanted bee.
+ * Enchanted wheat. Besides two vanilla wheat it drops four Ichorium nuggets with a 10% chance and six Thaumium
+ * nuggets with a 50% chance.
  */
 public class CropEnchantedWheat extends ExtraCropBaseWheat {
 
     public CropEnchantedWheat() {
         super("enchantedWheat", new Color(0x18E726), new Color(0xFF9D60), VoltageIndex.EV);
-        ItemStack comb = ExtraCropUtils.modItem("magicbees", "comb", 2, 3);
-        addProduct(comb);
-        addProductCatalyst(comb);
-        ItemStack drop = ExtraCropUtils.modItem("magicbees", "drop", 2, 0);
-        addProduct(drop, 900);
+        addProduct(ExtraCropUtils.nugget(Materials.Ichorium, 4), 1000);
+        addProduct(ExtraCropUtils.nugget(Materials.Thaumium, 6), 5000);
     }
 
     @Override

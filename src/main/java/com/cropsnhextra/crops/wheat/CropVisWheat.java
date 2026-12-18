@@ -10,16 +10,15 @@ import com.cropsnhextra.utility.ExtraCropUtils;
 import gregtech.api.enums.VoltageIndex;
 
 /**
- * Vis wheat. Drops two MagicBees intellect combs ({@code comb} meta 8), the Vis bee's product, and needs a Thaumcraft
- * aura node within 75 blocks to grow, the same range the Vis bee needs to work.
+ * Vis wheat. Besides two vanilla wheat it drops two MagicBees intellect drops ({@code drop} meta 1) and needs a
+ * Thaumcraft aura node within 75 blocks to grow, the same range the Vis bee needs to work.
  */
 public class CropVisWheat extends ExtraCropBaseWheat {
 
     public CropVisWheat() {
         super("visWheat", new Color(0x004C99), new Color(0x675ED1), VoltageIndex.LuV);
-        ItemStack comb = ExtraCropUtils.modItem("magicbees", "comb", 2, 8);
-        addProduct(comb);
-        addProductCatalyst(comb);
+        ItemStack drop = ExtraCropUtils.modItem("MagicBees", "drop", 2, 1);
+        addProduct(drop);
         this.addGrowthRequirement(new NodeRangeGrowthRequirement(75));
     }
 

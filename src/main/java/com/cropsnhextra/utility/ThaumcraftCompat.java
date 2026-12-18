@@ -2,15 +2,20 @@ package com.cropsnhextra.utility;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+
+import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
  * Reflection bridge to Thaumcraft's aura node API.
@@ -36,6 +41,9 @@ public final class ThaumcraftCompat {
     /** Aspect tags of the six primal aspects, used for the weighted random aspect pick. */
     private static final String[] PRIMAL_TAGS = { "earth", "water", "fire", "air", "order", "entropy" };
 
+    /** Aspect tags of the six primal aspects in the order used for the mana bean drop. */
+    public static final String[] PRIMAL_ASPECTS = { "air", "fire", "water", "earth", "order", "entropy" };
+
     private static boolean checked = false;
     private static boolean available = false;
 
@@ -50,6 +58,12 @@ public final class ThaumcraftCompat {
     private static Method listVisSize;
     private static Method listGetAspects;
     private static Field aspectMapField;
+
+    private static boolean manaChecked = false;
+    private static boolean manaAvailable = false;
+    private static Method manaBeanSetAspects;
+    private static Constructor<?> aspectListCtor;
+    private static Field[] primalAspectFields;
 
     private ThaumcraftCompat() {}
 
@@ -215,4 +229,64 @@ public final class ThaumcraftCompat {
     }
 
     // endregion node effects
+
+    // region mana beans
+
+    /**
+     * Builds a Thaumcraft mana bean carrying one point of the given primal aspect, or null when Thaumcraft is absent.
+     *
+     * <p>
+     * Mirrors the base mod's mana bean crop: the bean is an {@code ItemManaBean} whose aspects are set through
+     * {@code setAspects(ItemStack, AspectList)}. Everything is done reflectively so Thaumcraft stays optional at
+     * compile time.
+     */
+    public static ItemStack createManaBean(String aspectTag, int amount) {
+        if (!initManaBean()) return null;
+        int index = primalAspectIndex(aspectTag);
+        if (index < 0) return null;
+        try {
+            Item item = GameRegistry.findItem("Thaumcraft", "ItemManaBean");
+            if (item == null) return null;
+            Object aspect = primalAspectFields[index].get(null);
+            if (aspect == null) return null;
+            Object list = aspectListCtor.newInstance();
+            listAdd.invoke(list, aspect, 1);
+            ItemStack stack = new ItemStack(item, amount, 0);
+            manaBeanSetAspects.invoke(item, stack, list);
+            return stack;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static int primalAspectIndex(String tag) {
+        if (tag == null) return -1;
+        for (int i = 0; i < PRIMAL_ASPECTS.length; i++) {
+            if (PRIMAL_ASPECTS[i].equalsIgnoreCase(tag)) return i;
+        }
+        return -1;
+    }
+
+    private static boolean initManaBean() {
+        if (manaChecked) return manaAvailable;
+        manaChecked = true;
+        try {
+            Class<?> beanClass = Class.forName("thaumcraft.common.items.ItemManaBean");
+            Class<?> aspectClass = Class.forName("thaumcraft.api.aspects.Aspect");
+            Class<?> aspectListClass = Class.forName("thaumcraft.api.aspects.AspectList");
+            manaBeanSetAspects = beanClass.getMethod("setAspects", ItemStack.class, aspectListClass);
+            aspectListCtor = aspectListClass.getConstructor();
+            listAdd = aspectListClass.getMethod("add", aspectClass, int.class);
+            primalAspectFields = new Field[PRIMAL_ASPECTS.length];
+            for (int i = 0; i < PRIMAL_ASPECTS.length; i++) {
+                primalAspectFields[i] = aspectClass.getField(PRIMAL_ASPECTS[i].toUpperCase(java.util.Locale.ROOT));
+            }
+            manaAvailable = true;
+        } catch (Throwable t) {
+            manaAvailable = false;
+        }
+        return manaAvailable;
+    }
+
+    // endregion mana beans
 }

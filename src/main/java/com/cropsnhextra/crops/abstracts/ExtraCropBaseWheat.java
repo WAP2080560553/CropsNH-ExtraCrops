@@ -2,6 +2,7 @@ package com.cropsnhextra.crops.abstracts;
 
 import java.awt.Color;
 
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
 import com.cropsnhextra.crops.ExtraCropCard;
@@ -12,36 +13,27 @@ import com.cropsnhextra.utility.ExtraCropUtils;
  * Empowering wheat.
  *
  * <p>
- * All of them are item crops in the same sense as {@link ExtraCropBaseBee}: the product is an item from another mod
- * (MagicBees combs, drops and pollen, or Forestry crystalline pollen) resolved by registry name so the addon keeps no
- * compile-time dependency on those mods. Unlike the bee crops they grow on farmland like the base mod's wheat, and
- * their products use the standard two-item drop.
+ * All of them are item crops: the product is an item from another mod resolved by registry name (MagicBees combs,
+ * drops, wax and pollen, Thaumcraft shimmerleaf and mana beans, GregTech Thaumium and Ichorium nuggets) or a vanilla
+ * item, so the addon keeps no compile-time dependency on those mods. Unlike the bee crops they grow on farmland like
+ * the base mod's wheat. Every harvest yields two vanilla wheat, plus the crop's own themed drops.
  */
 public abstract class ExtraCropBaseWheat extends ExtraCropCard {
 
     protected ExtraCropBaseWheat(String id, Color color1, Color color2, int breedingTier) {
         super(id, color1, color2);
         this.setMachineBreedingTier(breedingTier);
+        // Every wheat crop drops two vanilla wheat as its base harvest.
+        ExtraCropUtils.addDrop(this, new ItemStack(Items.wheat, 2), 100_00);
     }
 
-    /** Adds the standard two-item drop at full chance, skipping it when the item is absent. */
+    /** Adds a drop at full chance, skipping it when the item is absent. */
     protected void addProduct(ItemStack stack) {
-        if (stack == null) return;
-        ItemStack drop = stack.copy();
-        drop.stackSize = 2;
-        ExtraCropUtils.addDrop(this, drop, 100_00);
+        addProduct(stack, 100_00);
     }
 
     /** Adds a drop at the given chance in ten-thousandths, skipping it when the item is absent. */
     protected void addProduct(ItemStack stack, int chance) {
         ExtraCropUtils.addDrop(this, stack, chance);
-    }
-
-    /** Adds the product as a single-item seed duplication catalyst when it is present. */
-    protected void addProductCatalyst(ItemStack stack) {
-        if (stack == null) return;
-        ItemStack catalyst = stack.copy();
-        catalyst.stackSize = 1;
-        this.addDuplicationCatalyst(catalyst);
     }
 }

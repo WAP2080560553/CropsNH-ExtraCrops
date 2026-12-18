@@ -9,15 +9,14 @@ import com.cropsnhextra.utility.ExtraCropUtils;
 import gregtech.api.enums.VoltageIndex;
 
 /**
- * Esoteric wheat. Drops two MagicBees occult combs ({@code comb} meta 2), matching the Esoteric bee's product.
+ * Esoteric wheat. Besides two vanilla wheat it drops two MagicBees magic wax ({@code wax} meta 0).
  */
 public class CropEsotericWheat extends ExtraCropBaseWheat {
 
     public CropEsotericWheat() {
         super("esotericWheat", new Color(0xFF9D60), new Color(0x762BC2), VoltageIndex.HV);
-        ItemStack comb = ExtraCropUtils.modItem("magicbees", "comb", 2, 2);
-        addProduct(comb);
-        addProductCatalyst(comb);
+        ItemStack wax = ExtraCropUtils.modItem("MagicBees", "wax", 2, 0);
+        addProduct(wax);
     }
 
     @Override

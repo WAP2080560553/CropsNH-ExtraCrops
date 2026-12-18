@@ -2,25 +2,21 @@ package com.cropsnhextra.crops.wheat;
 
 import java.awt.Color;
 
-import net.minecraft.item.ItemStack;
-
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseWheat;
 import com.cropsnhextra.utility.ExtraCropUtils;
+import gregtech.api.enums.Materials;
 import gregtech.api.enums.VoltageIndex;
 
 /**
- * Ethereal wheat. Drops two MagicBees occult combs ({@code comb} meta 2) and two otherworldly combs
- * ({@code comb} meta 3), the two products of the Ethereal bee.
+ * Ethereal wheat. Besides two vanilla wheat it drops eight Ichorium nuggets with a 30% chance and nine Thaumium
+ * nuggets with a 70% chance.
  */
 public class CropEtherealWheat extends ExtraCropBaseWheat {
 
     public CropEtherealWheat() {
         super("etherealWheat", new Color(0xBA3B3B), new Color(0xEFF8FF), VoltageIndex.IV);
-        ItemStack occult = ExtraCropUtils.modItem("magicbees", "comb", 2, 2);
-        addProduct(occult);
-        addProductCatalyst(occult);
-        ItemStack otherworldly = ExtraCropUtils.modItem("magicbees", "comb", 2, 3);
-        addProduct(otherworldly);
+        addProduct(ExtraCropUtils.nugget(Materials.Ichorium, 8), 3000);
+        addProduct(ExtraCropUtils.nugget(Materials.Thaumium, 9), 7000);
     }
 
     @Override

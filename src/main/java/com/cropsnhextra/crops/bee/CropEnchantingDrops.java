@@ -18,7 +18,7 @@ public class CropEnchantingDrops extends ExtraCropBaseBee {
 
     public CropEnchantingDrops() {
         super("enchantingDrops", new Color(0x4A90D9), new Color(0xA0D0FF), VoltageIndex.MV);
-        ItemStack drop = ExtraCropUtils.modItem("magicbees", "drop", 2, 0);
+        ItemStack drop = ExtraCropUtils.modItem("MagicBees", "drop", 2, 0);
         addProduct(drop);
         addProductCatalyst(drop);
     }

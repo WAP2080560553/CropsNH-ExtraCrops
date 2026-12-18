@@ -9,16 +9,14 @@ import com.cropsnhextra.utility.ExtraCropUtils;
 import gregtech.api.enums.VoltageIndex;
 
 /**
- * Eldritch wheat. Drops two MagicBees mundane combs ({@code comb} meta 0), the same product as the Eldritch bee's
- * base comb.
+ * Eldritch wheat. Besides two vanilla wheat it drops two shimmerleaf, the Thaumcraft plant item.
  */
 public class CropEldritchWheat extends ExtraCropBaseWheat {
 
     public CropEldritchWheat() {
         super("eldritchWheat", new Color(0x8D75A0), new Color(0xFF9D60), VoltageIndex.HV);
-        ItemStack comb = ExtraCropUtils.modItem("magicbees", "comb", 2, 0);
-        addProduct(comb);
-        addProductCatalyst(comb);
+        ItemStack shimmerleaf = ExtraCropUtils.modItem("Thaumcraft", "blockCustomPlant", 2, 2);
+        addProduct(shimmerleaf);
     }
 
     @Override
