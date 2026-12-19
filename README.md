@@ -307,7 +307,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`、`0.0.13-GTNH`、`0.0.14-GTNH`、`0.0.15-GTNH`、`0.0.16-GTNH`、`0.0.17-GTNH`、`0.0.18-GTNH`、`0.0.19-GTNH`、`0.0.20-GTNH`、`0.0.21-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，所以下一次发布用 `0.2.2-GTNH`，之后 `0.2.3` … `0.2.9`、`0.3.0` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
@@ -615,7 +615,7 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 
 ### Versioning
 
-`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, `0.0.13-GTNH`, `0.0.14-GTNH`, `0.0.15-GTNH`, `0.0.16-GTNH`, `0.0.17-GTNH`, `0.0.18-GTNH`, `0.0.19-GTNH`, `0.0.20-GTNH`, `0.0.21-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`, so the next release is `0.2.2-GTNH`, then `0.2.3` … `0.2.9`, `0.3.0`, and so on; the jar name and the release tag always match the version.
 
 ### License
 
