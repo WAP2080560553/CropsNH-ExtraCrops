@@ -584,26 +584,26 @@ public final class ExtraMutationLoader {
     }
 
     /**
-     * The battery berries (0.0.19): one crop per voltage tier from ULV to MAX.
+     * The battery berries (0.0.19): one crop per voltage tier from LV to MAX (the ULV tier was retired in 0.0.21 and the
+     * LV berry took over its recipe).
      *
      * <p>
      * The chain is a straight line: the LV berry crosses the honey berry with wheat, and every tier after that crosses
      * the previous tier's berry with wheat. Each entry is machine-only and consumes the battery of its own tier as the
-     * breeder catalyst; the crop's machine tier is the matching voltage tier (ULV starts at LV because the breeder has
-     * no ULV tier, and UXV/MAX cap at UMV).
+     * breeder catalyst; the crop's machine tier is the matching voltage tier (UXV/MAX cap at UMV).
      */
     private static void registerBatteryBerryMutations() {
-        ExtraCropCard[] berries = { ExtraCrops.ULVBatteryBerry, ExtraCrops.LVBatteryBerry, ExtraCrops.MVBatteryBerry,
-            ExtraCrops.HVBatteryBerry, ExtraCrops.EVBatteryBerry, ExtraCrops.IVBatteryBerry, ExtraCrops.LuVBatteryBerry,
-            ExtraCrops.ZPMBatteryBerry, ExtraCrops.UVBatteryBerry, ExtraCrops.UHVBatteryBerry,
-            ExtraCrops.UEVBatteryBerry, ExtraCrops.UIVBatteryBerry, ExtraCrops.UMVBatteryBerry,
-            ExtraCrops.UXVBatteryBerry, ExtraCrops.MaxBatteryBerry };
+        ExtraCropCard[] berries = { ExtraCrops.LVBatteryBerry, ExtraCrops.MVBatteryBerry, ExtraCrops.HVBatteryBerry,
+            ExtraCrops.EVBatteryBerry, ExtraCrops.IVBatteryBerry, ExtraCrops.LuVBatteryBerry, ExtraCrops.ZPMBatteryBerry,
+            ExtraCrops.UVBatteryBerry, ExtraCrops.UHVBatteryBerry, ExtraCrops.UEVBatteryBerry,
+            ExtraCrops.UIVBatteryBerry, ExtraCrops.UMVBatteryBerry, ExtraCrops.UXVBatteryBerry,
+            ExtraCrops.MaxBatteryBerry };
         ExtraCropCard previous = ExtraCrops.HoneyBerry;
         for (int i = 0; i < berries.length; i++) {
             // The breeder catalyst is matched by ItemStackMap, so a wildcard NBT tag makes charged and uncharged
             // batteries interchangeable. (The seed generator matches its catalyst strictly by NBT, so it uses the
-            // empty hull/capacitor registered on the crop card instead.)
-            ItemStack catalyst = ExtraCropBaseBatteryBerry.catalystForTier(i);
+            // empty hull registered on the crop card instead.)
+            ItemStack catalyst = ExtraCropBaseBatteryBerry.catalystForTier(i + 1);
             catalyst.setTagCompound(ItemStackMap.WILDCARD_TAG);
             registerMutation(
                 new CropMutation(berries[i], previous, CropsNHCrops.Wheat).machineOnly()

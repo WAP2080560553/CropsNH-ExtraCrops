@@ -29,7 +29,6 @@ import com.cropsnhextra.crops.berries.CropMVBatteryBerry;
 import com.cropsnhextra.crops.berries.CropUEVBatteryBerry;
 import com.cropsnhextra.crops.berries.CropUHVBatteryBerry;
 import com.cropsnhextra.crops.berries.CropUIVBatteryBerry;
-import com.cropsnhextra.crops.berries.CropULVBatteryBerry;
 import com.cropsnhextra.crops.berries.CropUMVBatteryBerry;
 import com.cropsnhextra.crops.berries.CropUVBatteryBerry;
 import com.cropsnhextra.crops.berries.CropUXVBatteryBerry;
@@ -271,8 +270,8 @@ public final class ExtraCrops {
     public static ExtraCropCard RejuvenatingWheat;
     public static ExtraCropCard EmpoweringWheat;
 
-    // the battery berries (0.0.19): one crop per voltage tier, plantable only on GT battery buffers
-    public static ExtraCropCard ULVBatteryBerry;
+    // the battery berries (0.0.19): one crop per voltage tier (LV..MAX), plantable only on a GT battery buffer of the
+    // same voltage tier
     public static ExtraCropCard LVBatteryBerry;
     public static ExtraCropCard MVBatteryBerry;
     public static ExtraCropCard HVBatteryBerry;
@@ -402,7 +401,6 @@ public final class ExtraCrops {
         RejuvenatingWheat = new CropRejuvenatingWheat();
         EmpoweringWheat = new CropEmpoweringWheat();
 
-        ULVBatteryBerry = new CropULVBatteryBerry();
         LVBatteryBerry = new CropLVBatteryBerry();
         MVBatteryBerry = new CropMVBatteryBerry();
         HVBatteryBerry = new CropHVBatteryBerry();
@@ -563,7 +561,6 @@ public final class ExtraCrops {
         crops.add(RejuvenatingWheat);
         crops.add(EmpoweringWheat);
 
-        crops.add(ULVBatteryBerry);
         crops.add(LVBatteryBerry);
         crops.add(MVBatteryBerry);
         crops.add(HVBatteryBerry);

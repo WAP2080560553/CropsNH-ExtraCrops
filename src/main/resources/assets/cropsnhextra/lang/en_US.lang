@@ -126,7 +126,6 @@ cropsnhextra_crops.rejuvenatingWheat.flavour=Recharges Thaumcraft aura nodes wit
 cropsnhextra_crops.empoweringWheat.flavour=Randomly adds aspects to Thaumcraft aura nodes within 8 blocks while growing
 
 # 0.0.19 battery berry crops
-cropsnhextra_crops.ulvBatteryBerry=ULV Battery Berry
 cropsnhextra_crops.lvBatteryBerry=LV Battery Berry
 cropsnhextra_crops.mvBatteryBerry=MV Battery Berry
 cropsnhextra_crops.hvBatteryBerry=HV Battery Berry
@@ -219,7 +218,6 @@ item.cropsnh:materialLeaf.cosmicNeutroniumLeaf.name=Cosmic Neutronium Leaf
 item.cropsnh:materialLeaf.kevlarLeaf.name=Kevlar Leaf
 item.cropsnh:materialLeaf.infinityCatalystLeaf.name=Infinity Catalyst Leaf
 item.cropsnh:materialLeaf.infinityLeaf.name=Infinity Leaf
-item.cropsnh:materialLeaf.ulvBatteryBerry.name=ULV Battery Berry
 item.cropsnh:materialLeaf.lvBatteryBerry.name=LV Battery Berry
 item.cropsnh:materialLeaf.mvBatteryBerry.name=MV Battery Berry
 item.cropsnh:materialLeaf.hvBatteryBerry.name=HV Battery Berry
@@ -309,6 +307,36 @@ cropsnh_tooltip.leaf.kevlar=A source of kevlar
 cropsnh_tooltip.leaf.infinityCatalyst=A source of infinity catalyst
 cropsnh_tooltip.leaf.infinity=A source of infinity
 cropsnh_tooltip.leaf.batteryBerry=A source of battery berry
+
+# 0.0.21 battery berry juices and solid electricity items
+fluid.cropsnhextra.batteryBerryJuice.lv=LV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.mv=MV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.hv=HV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.ev=EV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.iv=IV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.luv=LuV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.zpm=ZPM Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.uv=UV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.uhv=UHV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.uev=UEV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.uiv=UIV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.umv=UMV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.uxv=UXV Battery Berry Juice
+fluid.cropsnhextra.batteryBerryJuice.max=MAX Battery Berry Juice
+item.cropsnhextra.electricSolid.lv.name=LV Electric Solid Block
+item.cropsnhextra.electricSolid.mv.name=MV Electric Solid Block
+item.cropsnhextra.electricSolid.hv.name=HV Electric Solid Block
+item.cropsnhextra.electricSolid.ev.name=EV Electric Solid Block
+item.cropsnhextra.electricSolid.iv.name=IV Electric Solid Block
+item.cropsnhextra.electricSolid.luv.name=LuV Electric Solid Block
+item.cropsnhextra.electricSolid.zpm.name=ZPM Electric Solid Block
+item.cropsnhextra.electricSolid.uv.name=UV Electric Solid Block
+item.cropsnhextra.electricSolid.uhv.name=UHV Electric Solid Block
+item.cropsnhextra.electricSolid.uev.name=UEV Electric Solid Block
+item.cropsnhextra.electricSolid.uiv.name=UIV Electric Solid Block
+item.cropsnhextra.electricSolid.umv.name=UMV Electric Solid Block
+item.cropsnhextra.electricSolid.uxv.name=UXV Electric Solid Block
+item.cropsnhextra.electricSolid.max.name=MAX Electric Solid Block
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon

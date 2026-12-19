@@ -53,7 +53,6 @@ BERRIES = [
     "highCetaneDieselBerry",
     "combustionPromoterBerry",
     "honeyBerry",
-    "ulvBatteryBerry",
     "lvBatteryBerry",
     "mvBatteryBerry",
     "hvBatteryBerry",

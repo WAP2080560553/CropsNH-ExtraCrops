@@ -182,11 +182,12 @@ GASES = {
 }
 
 # --- the 0.0.19 battery berries ---
-# One berry per voltage tier from ULV to MAX. The hue and saturation come from GT's own tier colour
-# (TIER_COLORS): red ULV/UMV, dark green LV/UV, gold MV, yellow HV, dark grey EV, blue IV, light
-# purple LuV, aqua ZPM, dark red UHV/UXV, dark purple UEV, dark blue UIV, white MAX.
+# One berry per voltage tier from LV to MAX (the ULV tier was retired in 0.0.21). The hue and
+# saturation come from GT's own tier colour (TIER_COLORS): red UMV, dark green LV/UV, gold MV,
+# yellow HV, dark grey EV, blue IV, light purple LuV, aqua ZPM, dark red UHV/UXV, dark purple UEV,
+# dark blue UIV, white MAX.
 #
-# GT gives three pairs of tiers the exact same colour (ULV/UMV, LV/UV, UHV/UXV). Those pairs keep
+# GT gives two remaining pairs of tiers the exact same colour (LV/UV, UHV/UXV). Those pairs keep
 # the tier's hue and saturation but are pulled apart in lightness, otherwise the seed analyzer would
 # show two identical berries. Every other berry is centred on its tier colour's own lightness.
 #
@@ -195,15 +196,13 @@ GASES = {
 # almost dragonBlood, MV was almost lightFuel, HV was almost helium, UMV was almost high cetane
 # diesel, UXV was almost neon, and MAX was literally oxygen's white. The ramps below are the
 # tier-coloured lightness positions that clear every other berry (closest battery pair is 52.9
-# apart, minimum 50): ULV/UMV and UHV/UXV are split by lightness as before, and the shared tier
+# apart, minimum 50): UHV/UXV are split by lightness as before, and the shared tier
 # colours stay on their own hue and saturation throughout.
 #
 # The battery berries are harvested as their own materialLeaf items, so both the four crop stick stages
 # and the item sprite are written for them.
 BATTERY_BERRIES = {
     # --- tier colours shared by two tiers: split by lightness ---
-    # ULV/UMV share #FF5555: ULV sits on the tier red, UMV is the pale pink version.
-    "ulvBatteryBerry": (  0.0, 1.00, 0.54, 0.84),
     # LV/UV share #00AA00: LV is the dark tier green, UV the bright green.
     "lvBatteryBerry":  (120.0, 1.00, 0.10, 0.40),
     # UHV/UXV share #AA0000: UHV sits on the tier dark red, UXV is the vivid red.
@@ -219,7 +218,7 @@ BATTERY_BERRIES = {
     "uivBatteryBerry": (240.0, 1.00, 0.21, 0.51),
     # MAX is pure white, so its ramp is nearly flat to stay clear of oxygen's white-grey ramp.
     "maxBatteryBerry": (  0.0, 0.00, 0.96, 1.00),
-    # --- second half of the shared pairs ---
+    # --- second half of the shared pairs (UMV keeps the pale pink version of #FF5555) ---
     "uvBatteryBerry":  (120.0, 1.00, 0.36, 0.66),
     "umvBatteryBerry": (  0.0, 1.00, 0.72, 1.00),
     "uxvBatteryBerry": (  0.0, 1.00, 0.39, 0.59),

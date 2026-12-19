@@ -19,15 +19,15 @@ import gregtech.api.enums.MetaTileEntityIDs;
  * Soil lists added by this addon.
  *
  * <p>
- * GregTech's battery buffers (1x1/2x2/3x3/4x4 at every voltage tier) are registered as a soil list of their own, so
- * that crop sticks can be placed on top of them and the battery berry crops (and nothing else) can be planted there.
- * The list also remembers each buffer meta's size and voltage tier; the battery berry crops read those back when
+ * GregTech's battery buffers (1x1/2x2/3x3/4x4 at every voltage tier) are registered as one soil list per voltage tier,
+ * so that crop sticks can be placed on top of them and only the battery berry crop of that tier can be planted there.
+ * The lists also remember each buffer meta's size and voltage tier; the battery berry crops read those back when
  * harvested to scale their yield.
  */
 public final class ExtraSoils {
 
-    /** Registry id of the dedicated battery buffer soil list. */
-    public static final String BATTERY_BOX_SOIL_ID = "batteryBox";
+    /** Prefix of the per-tier battery buffer soil list registry ids (e.g. {@code batteryBoxLV}). */
+    public static final String BATTERY_BOX_SOIL_ID_PREFIX = "batteryBox";
 
     private static final String BATTERY_BUFFER_PREFIX = "BATTERY_BUFFER_";
 
@@ -35,8 +35,8 @@ public final class ExtraSoils {
     private static final String[] TIER_NAMES = { "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV",
         "UIV", "UMV", "UXV", "MAX" };
 
-    /** Dedicated soil list holding every GT battery buffer; set by {@link #init()}. */
-    public static ISoilList batteryBox;
+    /** Per-tier battery buffer soil lists, indexed by {@code VoltageIndex}; filled by {@link #init()}. */
+    private static final ISoilList[] BATTERY_BOXES = new ISoilList[TIER_NAMES.length];
 
     /** Buffer size (1..4) keyed by the block meta of the battery buffer. */
     private static final Map<Integer, Integer> BUFFER_SIZE = new HashMap<>();
@@ -46,33 +46,67 @@ public final class ExtraSoils {
     private ExtraSoils() {}
 
     public static void init() {
-        batteryBox = SoilRegistry.instance.get(BATTERY_BOX_SOIL_ID);
         BUFFER_SIZE.clear();
         BUFFER_TIER.clear();
+        for (int i = 0; i < BATTERY_BOXES.length; i++) {
+            BATTERY_BOXES[i] = null;
+        }
 
         Block gtMachines = GregTechAPI.sBlockMachines;
         if (gtMachines == null) return;
 
-        List<BlockWithMeta> blocks = new ArrayList<>();
+        Map<Integer, List<BlockWithMeta>> blocksByTier = new HashMap<>();
         for (MetaTileEntityIDs id : MetaTileEntityIDs.values()) {
             if (!id.name()
                 .startsWith(BATTERY_BUFFER_PREFIX)) continue;
             int size = parseSize(id.name());
             int tier = parseTier(id.name());
             if (size < 0 || tier < 0) continue;
-            blocks.add(new BlockWithMeta(gtMachines, id.ID));
+            blocksByTier.computeIfAbsent(tier, k -> new ArrayList<>())
+                .add(new BlockWithMeta(gtMachines, id.ID));
             BUFFER_SIZE.put(id.ID, size);
             BUFFER_TIER.put(id.ID, tier);
         }
 
-        if (blocks.isEmpty()) return;
-
-        BlockWithMeta[] soils = blocks.toArray(new BlockWithMeta[0]);
-        batteryBox.registerBlock(soils);
-        // Metal casings should not be trampled.
-        for (BlockWithMeta soil : soils) {
-            SoilTramplingResistanceRegistry.instance.setResistance(soil, SoilTramplingResistanceRegistry.IMMUNE);
+        for (Map.Entry<Integer, List<BlockWithMeta>> entry : blocksByTier.entrySet()) {
+            int tier = entry.getKey();
+            ISoilList soilList = soilForTier(tier);
+            BlockWithMeta[] soils = entry.getValue()
+                .toArray(new BlockWithMeta[0]);
+            soilList.registerBlock(soils);
+            // Metal casings should not be trampled.
+            for (BlockWithMeta soil : soils) {
+                SoilTramplingResistanceRegistry.instance.setResistance(soil, SoilTramplingResistanceRegistry.IMMUNE);
+            }
         }
+    }
+
+    /**
+     * The dedicated battery buffer soil list for {@code voltageIndex} (0 = ULV .. 14 = MAX). Only battery berry crops
+     * of this tier accept it, so the crop can only be planted on a battery buffer of the same voltage tier.
+     */
+    public static ISoilList getBatteryBoxSoil(int voltageIndex) {
+        return soilForTier(voltageIndex);
+    }
+
+    /** The GregTech voltage tier name (e.g. {@code "LV"}) of {@code voltageIndex} (0 = ULV .. 14 = MAX). */
+    public static String tierName(int voltageIndex) {
+        if (voltageIndex < 0 || voltageIndex >= TIER_NAMES.length) {
+            throw new IllegalArgumentException("Unknown voltage index: " + voltageIndex);
+        }
+        return TIER_NAMES[voltageIndex];
+    }
+
+    private static ISoilList soilForTier(int voltageIndex) {
+        if (voltageIndex < 0 || voltageIndex >= BATTERY_BOXES.length) {
+            throw new IllegalArgumentException("Unknown voltage index: " + voltageIndex);
+        }
+        ISoilList soilList = BATTERY_BOXES[voltageIndex];
+        if (soilList == null) {
+            soilList = SoilRegistry.instance.get(BATTERY_BOX_SOIL_ID_PREFIX + TIER_NAMES[voltageIndex]);
+            BATTERY_BOXES[voltageIndex] = soilList;
+        }
+        return soilList;
     }
 
     /**

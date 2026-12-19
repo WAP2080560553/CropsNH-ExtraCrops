@@ -3,11 +3,13 @@ package com.cropsnhextra;
 import com.cropsnhextra.crops.ExtraCropLoader;
 import com.cropsnhextra.crops.ExtraSoils;
 import com.cropsnhextra.crops.ExtraSubSoils;
+import com.cropsnhextra.items.ExtraItems;
 import com.cropsnhextra.loaders.ExtraFakeRecipeLoader;
 import com.cropsnhextra.loaders.ExtraGTRecipeLoader;
 import com.cropsnhextra.loaders.ExtraMutationLoader;
 import com.cropsnhextra.proxy.CommonProxy;
 import com.cropsnhextra.reference.ExtraReference;
+import com.cropsnhextra.utility.ExtraBatteryBerryFluids;
 
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
@@ -20,9 +22,10 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
  * Entry point for CropsNH Extra Crops.
  *
  * <p>
- * This addon adds crops only. It registers no blocks, no items and no tile entities of its own: every crop grows on
- * CropsNH's crop sticks and every seed is an instance of CropsNH's generic seed item, so all the rendering, harvesting
- * and machine logic stays in the base mod and this addon only has to supply crop definitions and recipes.
+ * This addon adds crops, the battery berry juices (14 fluids) and the battery berry solid electricity items (14 plain
+ * items). It registers no blocks and no tile entities of its own: every crop grows on CropsNH's crop sticks and every
+ * seed is an instance of CropsNH's generic seed item, so all the rendering, harvesting and machine logic stays in the
+ * base mod and this addon only has to supply crop definitions, fluids, items and recipes.
  *
  * <p>
  * The load order is the whole design of this class, and it is why {@code required-after:cropsnh} is not optional:
@@ -58,7 +61,7 @@ public class CropsNHExtra {
     public static CommonProxy proxy;
 
     /**
-     * Nothing to do here beyond the client renderer hook.
+     * Registers the client renderer hook, the battery berry juices and the battery berry solid electricity items.
      *
      * <p>
      * Sub-soil requirements are created in {@code postInit} rather than here on purpose: their ore dictionary entries
@@ -67,12 +70,14 @@ public class CropsNHExtra {
      */
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        ExtraBatteryBerryFluids.preInit();
+        ExtraItems.preInit();
         proxy.registerRenderers();
     }
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        // Intentionally empty: this addon has no blocks, items, fluids or tile entities to register.
+        // Intentionally empty: everything this addon registers is registered in preInit or postInit.
     }
 
     @Mod.EventHandler

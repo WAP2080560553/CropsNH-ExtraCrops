@@ -20,10 +20,11 @@ import gregtech.api.enums.VoltageIndex;
  * Base class for the battery berry crops (0.0.19).
  *
  * <p>
- * Every voltage tier from ULV to MAX has its own battery berry, named after the battery berry item it drops. The crops
- * can only be planted on GregTech battery buffers (see {@link ExtraSoils#batteryBox}). Their harvest yield is scaled by
- * the battery buffer they stand on: the buffer's side length (1x1..4x4) multiplies the drop count, and every voltage
- * tier above ULV adds 10% (ULV x1.0, LV x1.1, ..., MAX x2.4).
+ * Every voltage tier from LV to MAX has its own battery berry, named after the battery berry item it drops. The crops
+ * can only be planted on a GregTech battery buffer of the same voltage tier (see
+ * {@link ExtraSoils#getBatteryBoxSoil(int)}). Their harvest yield is scaled by the battery buffer they stand on: the
+ * buffer's side length (1x1..4x4) multiplies the drop count, and every voltage tier above ULV adds 10% (LV x1.1, ...,
+ * MAX x2.4).
  *
  * <p>
  * The crop's own voltage tier decides which battery berry the crop drops and which battery the breeder and the seed
@@ -76,7 +77,12 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
 
     @Override
     public ISoilList getSoilTypes() {
-        return ExtraSoils.batteryBox;
+        return ExtraSoils.getBatteryBoxSoil(this.voltageIndex);
+    }
+
+    /** The GT voltage tier colour of {@code voltageIndex} (0 = ULV .. 14 = MAX) as an RGB int. */
+    public static int tierColor(int voltageIndex) {
+        return TIER_COLORS[voltageIndex];
     }
 
     @Override
@@ -112,8 +118,6 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
      */
     public static ExtraMaterialLeafVariant berryForTier(int voltageIndex) {
         switch (voltageIndex) {
-            case VoltageIndex.ULV:
-                return ExtraMaterialLeafVariants.ulvBatteryBerry;
             case VoltageIndex.LV:
                 return ExtraMaterialLeafVariants.lvBatteryBerry;
             case VoltageIndex.MV:
@@ -148,13 +152,12 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
     }
 
     /**
-     * The battery hull (or capacitor, for ULV) used as the seed generator duplication catalyst for this voltage tier.
-     * MAX reuses the UXV hull because there is no separate MAX battery hull in GregTech.
+     * The empty battery hull used as the seed generator duplication catalyst for this voltage tier. LV..HV use the
+     * small/medium/large battery hulls, EV..UXV the empty battery hulls, and MAX reuses the UXV hull because there is
+     * no separate MAX battery hull in GregTech.
      */
     public static ItemStack hullForTier(int voltageIndex, int amount) {
         switch (voltageIndex) {
-            case VoltageIndex.ULV:
-                return ItemList.Battery_RE_ULV_Tantalum.get(amount);
             case VoltageIndex.LV:
                 return ItemList.Battery_Hull_LV.get(amount);
             case VoltageIndex.MV:
@@ -188,8 +191,8 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
     }
 
     /**
-     * The battery consumed as the breeder catalyst for this voltage tier. ULV uses the tantalum capacitor, LV..HV the
-     * lithium batteries and EV..MAX the full (charged) battery hulls; MAX reuses the UXV battery.
+     * The battery consumed as the breeder catalyst for this voltage tier. LV..HV use the lithium batteries and EV..MAX
+     * the full (charged) battery hulls; MAX reuses the UXV battery.
      *
      * <p>
      * The breeder catalyst requirement is registered with {@code ItemStackMap.WILDCARD_TAG}, so charged and uncharged
@@ -197,8 +200,6 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
      */
     public static ItemStack catalystForTier(int voltageIndex) {
         switch (voltageIndex) {
-            case VoltageIndex.ULV:
-                return ItemList.Battery_RE_ULV_Tantalum.get(1);
             case VoltageIndex.LV:
                 return ItemList.Battery_RE_LV_Lithium.get(1);
             case VoltageIndex.MV:

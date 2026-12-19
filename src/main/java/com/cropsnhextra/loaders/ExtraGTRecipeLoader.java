@@ -6,7 +6,10 @@ import static gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
+import com.cropsnhextra.crops.abstracts.ExtraCropBaseBatteryBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import com.cropsnhextra.items.ExtraItems;
+import com.cropsnhextra.utility.ExtraBatteryBerryFluids;
 import com.cropsnhextra.utility.ExtraCropUtils;
 import com.cropsnhextra.utility.ExtraGasFluids;
 import com.gtnewhorizon.cropsnh.farming.materialleaf.MaterialLeafVariant;
@@ -16,6 +19,7 @@ import bartworks.system.material.WerkstoffLoader;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
+import gregtech.api.enums.VoltageIndex;
 
 /**
  * GregTech recipes for the gas berries and the two fuel berries.
@@ -68,6 +72,7 @@ public final class ExtraGTRecipeLoader {
     public static void postInit() {
         registerGasExtraction();
         registerLeafCentrifuging();
+        registerBatteryBerryProcessing();
     }
 
     /**
@@ -225,5 +230,68 @@ public final class ExtraGTRecipeLoader {
         // GregTech material, so it is looked up by its potion fluid registry name. Forty seconds puts it above every
         // other berry, matching its UEV tier.
         extraction(ExtraMaterialLeafVariants.dragonBloodBerry, ExtraGasFluids.byName("potion.dragonblood", 1000), 40);
+    }
+
+    /**
+     * The battery berries (0.0.21): one juice fluid and one solid electricity item per voltage tier (LV .. MAX).
+     *
+     * <p>
+     * A battery berry extracts into 1000 mB of its tier's juice, and two berries centrifuge into one solid electricity
+     * item. The recipes run at the voltage of the crop's own tier, so the LV recipes (30 EU/t) can also be run in the
+     * steam centrifuge and the other steam multi-block machines; higher tiers need a machine of that voltage tier.
+     */
+    private static void registerBatteryBerryProcessing() {
+        for (int voltageIndex = VoltageIndex.LV; voltageIndex <= VoltageIndex.MAX; voltageIndex++) {
+            MaterialLeafVariant berry = ExtraCropBaseBatteryBerry.berryForTier(voltageIndex);
+            long eut = recipeEutForTier(voltageIndex);
+            GTValues.RA.stdBuilder()
+                .itemInputs(berry.get(1))
+                .fluidOutputs(ExtraBatteryBerryFluids.getFluidStack(voltageIndex, 1000))
+                .eut(eut)
+                .duration(20 * 20)
+                .addTo(fluidExtractionRecipes);
+            GTValues.RA.stdBuilder()
+                .itemInputs(berry.get(2))
+                .itemOutputs(ExtraItems.getElectricSolidStack(voltageIndex, 1))
+                .eut(eut)
+                .duration(20 * 20)
+                .addTo(centrifugeRecipes);
+        }
+    }
+
+    /** The GregTech recipe voltage of the battery berry recipes for {@code voltageIndex} (LV .. MAX). */
+    private static long recipeEutForTier(int voltageIndex) {
+        switch (voltageIndex) {
+            case VoltageIndex.LV:
+                return TierEU.RECIPE_LV;
+            case VoltageIndex.MV:
+                return TierEU.RECIPE_MV;
+            case VoltageIndex.HV:
+                return TierEU.RECIPE_HV;
+            case VoltageIndex.EV:
+                return TierEU.RECIPE_EV;
+            case VoltageIndex.IV:
+                return TierEU.RECIPE_IV;
+            case VoltageIndex.LuV:
+                return TierEU.RECIPE_LuV;
+            case VoltageIndex.ZPM:
+                return TierEU.RECIPE_ZPM;
+            case VoltageIndex.UV:
+                return TierEU.RECIPE_UV;
+            case VoltageIndex.UHV:
+                return TierEU.RECIPE_UHV;
+            case VoltageIndex.UEV:
+                return TierEU.RECIPE_UEV;
+            case VoltageIndex.UIV:
+                return TierEU.RECIPE_UIV;
+            case VoltageIndex.UMV:
+                return TierEU.RECIPE_UMV;
+            case VoltageIndex.UXV:
+                return TierEU.RECIPE_UXV;
+            case VoltageIndex.MAX:
+                return TierEU.RECIPE_MAX;
+            default:
+                throw new IllegalArgumentException("No battery berry recipe tier for voltage index " + voltageIndex);
+        }
     }
 }

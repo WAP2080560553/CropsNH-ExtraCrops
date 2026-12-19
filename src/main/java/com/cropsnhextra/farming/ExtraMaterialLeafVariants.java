@@ -126,10 +126,9 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant infinityCatalystLeaf   = new ExtraMaterialLeafVariant(FIRST_ID + 71, "infinityCatalystLeaf",   "infinityCatalyst");
     public static final ExtraMaterialLeafVariant infinityLeaf           = new ExtraMaterialLeafVariant(FIRST_ID + 72, "infinityLeaf",           "infinity");
 
-    // The 0.0.19 battery berries. One berry variant per voltage tier (ULV..MAX), appended after the infinity leaf;
-    // their meta ids continue at 108. They are the harvest product of the battery berry crops and are frozen here for
-    // the same reason: appending is the only allowed edit.
-    public static final ExtraMaterialLeafVariant ulvBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 73, "ulvBatteryBerry", "batteryBerry");
+    // The 0.0.19 battery berries. One berry variant per voltage tier (LV..MAX), appended after the infinity leaf; their
+    // meta ids continue at 109 (meta 108 was the ULV battery berry, retired in 0.0.21). They are the harvest product of
+    // the battery berry crops and are frozen here for the same reason: appending is the only allowed edit.
     public static final ExtraMaterialLeafVariant lvBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 74, "lvBatteryBerry",  "batteryBerry");
     public static final ExtraMaterialLeafVariant mvBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 75, "mvBatteryBerry",  "batteryBerry");
     public static final ExtraMaterialLeafVariant hvBatteryBerry  = new ExtraMaterialLeafVariant(FIRST_ID + 76, "hvBatteryBerry",  "batteryBerry");
@@ -241,7 +240,6 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(infinityLeaf);
 
         // The 0.0.19 battery berries.
-        ItemMaterialLeaf.registerVariant(ulvBatteryBerry);
         ItemMaterialLeaf.registerVariant(lvBatteryBerry);
         ItemMaterialLeaf.registerVariant(mvBatteryBerry);
         ItemMaterialLeaf.registerVariant(hvBatteryBerry);

@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 111 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的十五种电池浆果（ULV电池浆果 ~ MAX电池浆果，只能种在 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.19 起电池箱改为电池浆果专用土壤；0.0.20 起 15 种电池浆果的收获产物改为电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色）。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 110 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@
 
 CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 111 种：
+这个附属模组补上 110 种：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
@@ -27,7 +27,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 矿物/金属主题（0.0.14） | 氟气浆果；炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子 | 16 |
 | 矿物/金属主题（0.0.15） | 稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽 | 13 |
 | 神秘时代小麦（0.0.16） | 调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦 | 13 |
-| 电池浆果（0.0.19） | ULV电池浆果、LV电池浆果、MV电池浆果、HV电池浆果、EV电池浆果、IV电池浆果、LuV电池浆果、ZPM电池浆果、UV电池浆果、UHV电池浆果、UEV电池浆果、UIV电池浆果、UMV电池浆果、UXV电池浆果、MAX电池浆果 | 15 |
+| 电池浆果（0.0.19，0.0.21 起 LV~MAX） | LV电池浆果、MV电池浆果、HV电池浆果、EV电池浆果、IV电池浆果、LuV电池浆果、ZPM电池浆果、UV电池浆果、UHV电池浆果、UEV电池浆果、UIV电池浆果、UMV电池浆果、UXV电池浆果、MAX电池浆果 | 14 |
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
@@ -254,15 +254,12 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 - **月相**：使用原版 `World#getMoonPhase()`（0=满月、1=亏凸月、2=下弦月、3=残月、4=新月、5=娥眉月、6=上弦月、7=盈凸月），支持跨新月环绕区间。
 - **贴图**：13 种小麦各用 4 阶段贴图（由 `tools/make_textures.py` 用未使用过的 donor 作物改色生成），`docs/crop-textures-preview.png` 更新为 96 种作物预览。
 
-### 电池浆果作物（0.0.19，0.0.20 改为掉落浆果）
+### 电池浆果作物（0.0.19，0.0.21 改为分级土壤与分级产物）
 
-0.0.20 起，15 种电池浆果的产物改为对应的电池浆果物品（`item.cropsnh:materialLeaf.<name>`，复用 CropsNH 的 materialLeaf 物品、使用本模组贴图，基础每次收获 2 个），不再直接掉电池/电池外壳；培育机用的电池催化剂（LV 为 LV 锂电池，之后每级用对应电压的电池）和种子生成机的空电池外壳/空电池催化剂保持不变。
-
-0.0.19 新增 15 种电池浆果，每个电压等级（ULV~MAX）各一种，只能种在 GregTech 电池箱（Battery Buffer）上。0.0.18 时电池箱被加入全部 14 个基础土壤列表，任何作物都能种；从 0.0.19 起电池箱改为独立的 `batteryBox` 土壤列表，只有这 15 种电池浆果能种在上面（ProjectRed 电池盒不再作为土壤）。全部走确定性机器繁殖、不进杂交池。
+0.0.21 起：ULV 电池浆果移除，LV 电池浆果继承其配方（蜂蜜浆果 + 小麦，在 LV 培育机里用 LV 锂电池作催化剂）；现在共有 14 种电池浆果（LV~MAX），每种只能种在同电压等级的 GregTech 电池箱上（`batteryBoxLV` ~ `batteryBoxMAX`，各自独立的土壤列表）。每次收获基础掉 2 个对应等级的电池浆果（`item.cropsnh:materialLeaf.<name>`），并按电池箱格子边长与电压等级缩放；电池浆果可流体提取为 1000 mB 对应电压颜色的电池浆果汁（`fluid.cropsnhextra.batteryBerryJuice.<tier>`），2 个电池浆果可在离心机中离心为 1 个对应电压颜色的电力固态方块（`item.cropsnhextra.electricSolid.<tier>.name`，石头贴图染色、不可放置）。配方 EU/t 为该作物等级的 `TierEU.RECIPE_<tier>`：LV 为 30 EU/t，可由蒸汽离心机等蒸汽多方块执行；MV 及以上需要对应电压等级的机器。全部走确定性机器繁殖、不进杂交池。
 
 | 作物 | 产物（基础每次收获 2 个） | 种子生成机复制催化剂 | 培育机等级 | 父母本 |
 |---|---|---|---|---|
-| ULV电池浆果 | ULV电池浆果（`item.cropsnh:materialLeaf.ulvBatteryBerry`） | 钽电容 | LV（培育机没有 ULV 档） | 蜂蜜浆果 + 小麦 |
 | LV电池浆果 | LV电池浆果（`item.cropsnh:materialLeaf.lvBatteryBerry`） | 小型电池外壳（`Battery_Hull_LV`） | LV | 蜂蜜浆果 + 小麦 |
 | MV电池浆果 | MV电池浆果（`item.cropsnh:materialLeaf.mvBatteryBerry`） | 中型电池外壳（`Battery_Hull_MV`） | MV | LV电池浆果 + 小麦 |
 | HV电池浆果 | HV电池浆果（`item.cropsnh:materialLeaf.hvBatteryBerry`） | 大型电池外壳（`Battery_Hull_HV`） | HV | MV电池浆果 + 小麦 |
@@ -278,10 +275,12 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | UXV电池浆果 | UXV电池浆果（`item.cropsnh:materialLeaf.uxvBatteryBerry`） | 大型等离子电池（空）（`BatteryHull_UxV`） | UMV（封顶） | UMV电池浆果 + 小麦 |
 | MAX电池浆果 | MAX电池浆果（`item.cropsnh:materialLeaf.maxBatteryBerry`） | 大型等离子电池（空）（`BatteryHull_UxV`） | UMV（封顶） | UXV电池浆果 + 小麦 |
 
-- **产量**：每种电池浆果每次收获基础掉 2 个对应等级的电池浆果；种在电池箱上时，按电池箱的格子边长（1x1 ×1、2x2 ×2、3x3 ×3、4x4 ×4）和电压等级（ULV ×1.0，每升一级 +10%，MAX ×2.4）相乘。例如 4x4 的 EV 电池箱（×4 × ×1.4）平均每次收获 11.2 个 EV 电池浆果。
-- **培育**：LV 电池浆果 = 蜂蜜浆果 + 小麦，在 LV 培育机里用 LV 锂电池作催化剂；之后每一级 = 上一级电池浆果 + 小麦，在对应电压的培育机里用对应电压的电池作催化剂。ULV 电池浆果用 LV 培育机（培育机没有 ULV 档），UXV 与 MAX 封顶在 UMV 培育机。
-- **复制种子**：种子生成机的复制催化剂是该电压等级的空电池外壳/空电池（ULV 为钽电容，LV~HV 为电池外壳，EV 及以上为空的阳光合金/硅岩/中子/等离子电池），不带 NBT、任何状态都能匹配；作物自身的产物是电池浆果，不再直接掉电池外壳。培育机用的电池催化剂带 NBT 通配，充过电的电池也能用。基础模组的种子生成机没有按作物限制机器等级，因此低电压种子生成机也能跑高电压种子的复制（只是会过载变慢），真正的门槛是催化剂本身。
-- **贴图**：沿用石油浆果的植株轮廓，果肉使用 GT 电压等级颜色（ULV 红、LV 深绿、MV 金、HV 黄、EV 深灰、IV 蓝、LuV 粉紫、ZPM 青、UV 深绿、UHV 深红、UEV 深紫、UIV 深蓝、UMV 红、UXV 深红、MAX 白）；GT 给 ULV/UMV、LV/UV、UHV/UXV 三对等级相同的颜色，这几对用不同明度区分。0.0.20 起电池浆果是独立的 materialLeaf 物品，物品贴图也由 `tools/make_berry_textures.py` 按同样的等级色生成，并经 `tools/check_berry_contrast.py` 校准到与其它所有浆果至少相距 50。
+- **种植**：只能种在对应电压等级的电池箱上（1x1/2x2/3x3/4x4 均可），各电压等级的电池箱土壤列表互相独立。
+- **产量**：每种电池浆果每次收获基础掉 2 个对应等级的电池浆果；按电池箱的格子边长（1x1 ×1、2x2 ×2、3x3 ×3、4x4 ×4）和电池箱电压等级（LV ×1.1，每升一级 +10%，MAX ×2.4）相乘。例如 4x4 的 EV 电池箱（×4 × ×1.4）平均每次收获 11.2 个 EV 电池浆果。
+- **培育**：LV 电池浆果 = 蜂蜜浆果 + 小麦，在 LV 培育机里用 LV 锂电池作催化剂；之后每一级 = 上一级电池浆果 + 小麦，在对应电压的培育机里用对应电压的电池作催化剂。UXV 与 MAX 封顶在 UMV 培育机。
+- **复制种子**：种子生成机的复制催化剂是该电压等级的空电池外壳/空电池（LV~HV 为电池外壳，EV 及以上为空的阳光合金/硅岩/中子/等离子电池，MAX 复用 UXV 空电池），不带 NBT、任何状态都能匹配。培育机用的电池催化剂带 NBT 通配，充过电的电池也能用。基础模组的种子生成机没有按作物限制机器等级，因此低电压种子生成机也能跑高电压种子的复制（只是会过载变慢），真正的门槛是催化剂本身。
+- **电池浆果汁与电力固态方块**：1 个电池浆果流体提取为 1000 mB 对应等级的电池浆果汁（EU/t 为该等级 `TierEU.RECIPE_<tier>`，20 秒）；2 个电池浆果离心为 1 个对应等级的电力固态方块（同样 EU/t，20 秒）。流体与物品颜色取 GT 电压等级颜色，配方在 NEI 可查。
+- **贴图**：沿用石油浆果的植株轮廓，果肉使用 GT 电压等级颜色（LV 深绿、MV 金、HV 黄、EV 深灰、IV 蓝、LuV 粉紫、ZPM 青、UV 深绿、UHV 深红、UEV 深紫、UIV 深蓝、UMV 红、UXV 深红、MAX 白）；GT 给 LV/UV、UHV/UXV 两对等级相同的颜色，这两对用不同明度区分。电池浆果是独立的 materialLeaf 物品，物品贴图也由 `tools/make_berry_textures.py` 按同样的等级色生成，并经 `tools/check_berry_contrast.py` 校准到与其它所有浆果至少相距 50；电力固态方块的 14 个贴图由 `tools/make_electric_solid_textures.py` 用原版石头贴图按等级颜色染色生成。
 
 
 ### 需要什么
@@ -301,14 +300,14 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 怎么玩
 
-- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。46 种固体作物（原 15 种 + 0.0.13 的 5 种 + 0.0.14 的 14 种 + 0.0.15 的 12 种）每次收获 4 个对应材料的叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉；0.0.13 的物品作物种在泥土/草方块上，每次收获 2 个对应物品（神秘碎片为 7 种均分、平均 2 个）；0.0.14 的氟气浆果流体提取 HV、24 秒换 1000 mB 氟，0.0.14 的物品作物兰波顿种在泥土/草方块上、每次收获 2 个兰波顿水晶；0.0.15 的龙血浆果流体提取 40 秒换 1000 mB 龙血。0.0.16 的 13 种小麦作物种在耕地上（farmland），不要求底土；魔力小麦生长时 75 格内需有灵气节点，复兴小麦杂交时 25 格内需有节点、生长时给 16 格内的节点补充要素，充能小麦生长时给 8 格内的节点随机增加要素。0.0.18 起，GT 电池箱（Battery Buffer）与 ProjectRed 电池盒（Battery Box）也可以放置作物架且不会被踩踏；0.0.19 起电池箱改为独立的 `batteryBox` 土壤列表，只有 15 种电池浆果能种在上面（ProjectRed 电池盒不再作为土壤），产量按电池箱的格子边长与电压等级缩放。
+- **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。46 种固体作物（原 15 种 + 0.0.13 的 5 种 + 0.0.14 的 14 种 + 0.0.15 的 12 种）每次收获 4 个对应材料的叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉；0.0.13 的物品作物种在泥土/草方块上，每次收获 2 个对应物品（神秘碎片为 7 种均分、平均 2 个）；0.0.14 的氟气浆果流体提取 HV、24 秒换 1000 mB 氟，0.0.14 的物品作物兰波顿种在泥土/草方块上、每次收获 2 个兰波顿水晶；0.0.15 的龙血浆果流体提取 40 秒换 1000 mB 龙血。0.0.16 的 13 种小麦作物种在耕地上（farmland），不要求底土；魔力小麦生长时 75 格内需有灵气节点，复兴小麦杂交时 25 格内需有节点、生长时给 16 格内的节点补充要素，充能小麦生长时给 8 格内的节点随机增加要素。0.0.18 起，GT 电池箱（Battery Buffer）与 ProjectRed 电池盒（Battery Box）也可以放置作物架且不会被踩踏；0.0.21 起电池箱按电压等级分为独立的土壤列表（`batteryBoxLV` ~ `batteryBoxMAX`），每级电池浆果只能种在同级电池箱上（ProjectRed 电池盒不再作为土壤），产量按电池箱的格子边长与电压等级缩放；电池浆果可提取为电池浆果汁、2 个浆果可离心为 1 个电力固态方块（LV 配方 30 EU/t，蒸汽离心机等蒸汽多方块可执行）。
 - **杂交**：钙铝榴石在成瘾物池（`ADDICTIVE`），铬、镁在矿物池和金属池里；LV/MV 的 15 种入门浆果（氧气、氢气、氯气、氮气、氦气、天然气、苯、轻燃油、重燃油、硫化氢、硫酸、柴油、乙酸、乙烯酮、助燃剂）加入了浆果池（部分另在石油/硫/烈焰池），可以靠普通杂交获得。其余 12 种宝石/工业矿物作物（紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、硼砂、冰晶石、锂辉石、锂云母、沸石、滑石）目前没有任何配方，也不进任何杂交池，玩家无法获得，只在 NEI 的作物页里显示。
 - **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）；气体浆果和燃油浆果的父母本已改成花主题（见上文表格），化学浆果和助燃剂浆果沿用原父母本。燃油浆果和硝酸浆果是三亲本配方，乙酸浆果需要碳粉作催化剂，助燃剂浆果需要硝石粉或硝酸钠粉作催化剂。HV 及以上的浆果（硝酸、四硝基甲烷、高十六烷值柴油、氩气、氡、氖、氪、氙、奥加涅松）**只有**机器繁殖这一条路。0.0.13 的 15 种蜜蜂主题作物、0.0.14 的 16 种、0.0.15 的 13 种矿物/金属主题作物与 0.0.16 的 13 种神秘时代小麦作物同样只走确定性机器繁殖（不进杂交池），父母本见上表。
-- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（原有 27 种 + 0.0.13 的 15 种 + 0.0.14 的 16 种 + 0.0.15 的 13 种 + 0.0.16 的 13 种 + 0.0.19 的 15 种，共 99 种），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。46 个叶子离心配方（1 叶 → 9 粉，LV，20 秒）同样能在 NEI 查到。
+- **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（原有 27 种 + 0.0.13 的 15 种 + 0.0.14 的 16 种 + 0.0.15 的 13 种 + 0.0.16 的 13 种 + 0.0.21 的 14 种，共 98 种），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。46 个叶子离心配方（1 叶 → 9 粉，LV，20 秒）、14 个电池浆果汁流体提取配方与 14 个电力固态方块离心配方同样能在 NEI 查到。
 
 ### 版本号
 
-`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`、`0.0.13-GTNH`、`0.0.14-GTNH`、`0.0.15-GTNH`、`0.0.16-GTNH`、`0.0.17-GTNH`、`0.0.18-GTNH`、`0.0.19-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
+`0.0.1-GTNH`、`0.0.2-GTNH`、`0.0.3-GTNH`、`0.0.4-GTNH`、`0.0.5-GTNH`、`0.0.6-GTNH`、`0.0.7-GTNH`、`0.0.8-GTNH`、`0.0.9-GTNH`、`0.0.10-GTNH`、`0.0.11-GTNH`、`0.0.12-GTNH`、`0.0.13-GTNH`、`0.0.14-GTNH`、`0.0.15-GTNH`、`0.0.16-GTNH`、`0.0.17-GTNH`、`0.0.18-GTNH`、`0.0.19-GTNH`、`0.0.20-GTNH`、`0.0.21-GTNH`…… 每次改动加一，jar 名字和 release 标签一致。
 
 ### 许可
 
@@ -322,7 +321,7 @@ LGPL-3.0，和 CropsNH 一致。这个模组只调用 CropsNH 的公开 API，�
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 111 more:
+This addon adds 110 more:
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -337,7 +336,7 @@ This addon adds 111 more:
 | Mineral and metal themed (0.0.14) | Fluorine Berry; Pyrotheum, Cryotheum, Energetic Alloy, Vibrant Alloy, Neodymium, Uranium, Plutonium, Thorium, Indium, Lapotron, Sunnarium, Enderium, Bedrockium, Naquadah, Quantium | 16 |
 | Mineral and metal themed (0.0.15) | Rare Earth, Europium, Trinium, Oriharukon, Dragon Blood Berry, Lutetium, Americium, Naquadria, Neutronium, Cosmic Neutronium, Kevlar, Infinity Catalyst, Infinity | 13 |
 | Thaumcraft wheat (0.0.16) | Attuned Wheat, Eldritch Wheat, Esoteric Wheat, Mysterious Wheat, Arcane Wheat, Charmed Wheat, Enchanted Wheat, Supernatural Wheat, Ethereal Wheat, Infernal Wheat, Vis Wheat, Rejuvenating Wheat, Empowering Wheat | 13 |
-| Battery berries (0.0.19) | ULV Battery Berry, LV Battery Berry, MV Battery Berry, HV Battery Berry, EV Battery Berry, IV Battery Berry, LuV Battery Berry, ZPM Battery Berry, UV Battery Berry, UHV Battery Berry, UEV Battery Berry, UIV Battery Berry, UMV Battery Berry, UXV Battery Berry, MAX Battery Berry | 15 |
+| Battery berries (0.0.19, LV~MAX since 0.0.21) | LV Battery Berry, MV Battery Berry, HV Battery Berry, EV Battery Berry, IV Battery Berry, LuV Battery Berry, ZPM Battery Berry, UV Battery Berry, UHV Battery Berry, UEV Battery Berry, UIV Battery Berry, UMV Battery Berry, UXV Battery Berry, MAX Battery Berry | 14 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
 
@@ -564,15 +563,12 @@ Following the magical bees of Thaumcraft and MagicBees, thirteen wheat crops are
 - **Moon phases**: uses vanilla `World#getMoonPhase()` (0=full, 1=waning gibbous, 2=waning half, 3=waning crescent, 4=new, 5=waxing crescent, 6=waxing half, 7=waxing gibbous) with wrap-around ranges.
 - **Textures**: each wheat has 4-stage textures generated by `tools/make_textures.py` from previously unused donor crops; `docs/crop-textures-preview.png` now covers 96 crops.
 
-### Battery berry crops (0.0.19, berry products since 0.0.20)
+### Battery berry crops (0.0.19, per-tier soils and products since 0.0.21)
 
-Since 0.0.20 the fifteen battery berries drop their own battery berry items (`item.cropsnh:materialLeaf.<name>`, CropsNH's materialLeaf item with this addon's sprites, 2 per harvest before multipliers) instead of batteries or hulls; the breeder battery catalysts (LV lithium battery for LV, the matching battery for each tier after that) and the seed generator's empty hull/battery catalysts are unchanged.
-
-0.0.19 adds fifteen battery berries, one per voltage tier (ULV~MAX), which can only be planted on GregTech battery buffers. 0.0.18 added battery buffers to all 14 base soil lists so any crop could grow there; from 0.0.19 the buffers are a dedicated `batteryBox` soil list that only these fifteen crops accept (ProjectRed's Battery Box is no longer soil). All are bred deterministically in the crop breeder and none joins a mutation pool.
+Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits its recipe (Honey Berry + Wheat in an LV breeder with an LV lithium battery as catalyst); there are now fourteen battery berries (LV~MAX), and each can only be planted on a GregTech battery buffer of its own voltage tier (`batteryBoxLV` ~ `batteryBoxMAX`, one soil list per tier). Every harvest drops 2 battery berries of the tier (`item.cropsnh:materialLeaf.<name>`) before multipliers. A battery berry extracts into 1000 mB of its tier's juice (`fluid.cropsnhextra.batteryBerryJuice.<tier>`), and two berries centrifuge into one solid electricity item (`item.cropsnhextra.electricSolid.<tier>.name`, a stone sprite tinted with the tier colour, not placeable). The recipe EU/t is the crop tier's `TierEU.RECIPE_<tier>`: LV is 30 EU/t and can also be run in the steam centrifuge and the other steam multi-block machines; MV and above need a machine of that voltage tier. All are bred deterministically in the crop breeder and none joins a mutation pool.
 
 | Crop | Product (2 per harvest before multipliers) | Seed generator duplication catalyst | Breeder tier | Parents |
 |---|---|---|---|---|
-| ULV Battery Berry | ULV Battery Berry (`item.cropsnh:materialLeaf.ulvBatteryBerry`) | Tantalum Capacitor | LV (no ULV breeder) | Honey Berry + Wheat |
 | LV Battery Berry | LV Battery Berry (`item.cropsnh:materialLeaf.lvBatteryBerry`) | Small Battery Hull (`Battery_Hull_LV`) | LV | Honey Berry + Wheat |
 | MV Battery Berry | MV Battery Berry (`item.cropsnh:materialLeaf.mvBatteryBerry`) | Medium Battery Hull (`Battery_Hull_MV`) | MV | LV Battery Berry + Wheat |
 | HV Battery Berry | HV Battery Berry (`item.cropsnh:materialLeaf.hvBatteryBerry`) | Large Battery Hull (`Battery_Hull_HV`) | HV | MV Battery Berry + Wheat |
@@ -588,10 +584,12 @@ Since 0.0.20 the fifteen battery berries drop their own battery berry items (`it
 | UXV Battery Berry | UXV Battery Berry (`item.cropsnh:materialLeaf.uxvBatteryBerry`) | Large Plasma Battery (Empty) (`BatteryHull_UxV`) | UMV (capped) | UMV Battery Berry + Wheat |
 | MAX Battery Berry | MAX Battery Berry (`item.cropsnh:materialLeaf.maxBatteryBerry`) | Large Plasma Battery (Empty) (`BatteryHull_UxV`) | UMV (capped) | UXV Battery Berry + Wheat |
 
-- **Yield**: every battery berry drops 2 battery berries of its own tier per harvest before multipliers; grown on a battery buffer, that is multiplied by the buffer's side length (1x1 x1, 2x2 x2, 3x3 x3, 4x4 x4) and its voltage tier (ULV x1.0, +10% per tier, MAX x2.4). A 4x4 EV buffer (x4 x x1.4) averages 11.2 EV Battery Berries per harvest.
-- **Breeding**: the LV berry is Honey Berry + Wheat in an LV breeder with an LV lithium battery as catalyst; each tier after that is the previous tier's berry + Wheat in the matching breeder with the matching battery as catalyst. The ULV berry uses an LV breeder (there is no ULV breeder) and UXV/MAX cap at UMV.
-- **Duplicating seeds**: the seed generator's duplication catalyst is the empty battery hull of that voltage tier (tantalum capacitor for ULV, the battery hulls for LV~HV, the empty Sunnarium/Naquadria/Neutronium/Plasma batteries for EV and above) — it carries no NBT and matches in any state; the crop itself now drops battery berries rather than hulls. The breeder's battery catalyst uses an NBT wildcard, so charged batteries work there too. The base mod's seed generator does not gate its machine tier per crop, so a lower-tier generator can still run a higher-tier seed (overclocked slower); the catalyst itself is the real gate.
-- **Textures**: the oil berry silhouette with the fruit in GT's voltage tier colours (ULV red, LV dark green, MV gold, HV yellow, EV dark grey, IV blue, LuV light purple, ZPM aqua, UV dark green, UHV dark red, UEV dark purple, UIV dark blue, UMV red, UXV dark red, MAX white); the three pairs GT colours identically (ULV/UMV, LV/UV, UHV/UXV) are separated by lightness. Since 0.0.20 the berries are their own materialLeaf items; their item sprites are generated by `tools/make_berry_textures.py` in the same tier colours and tuned with `tools/check_berry_contrast.py` so every berry is at least 50 away from every other.
+- **Planting**: each crop only accepts a battery buffer of its own voltage tier (1x1/2x2/3x3/4x4 all work); the per-tier soil lists are independent.
+- **Yield**: every battery berry drops 2 battery berries of its own tier per harvest before multipliers; grown on a battery buffer, that is multiplied by the buffer's side length (1x1 x1, 2x2 x2, 3x3 x3, 4x4 x4) and its voltage tier (LV x1.1, +10% per tier, MAX x2.4). A 4x4 EV buffer (x4 x x1.4) averages 11.2 EV Battery Berries per harvest.
+- **Breeding**: the LV berry is Honey Berry + Wheat in an LV breeder with an LV lithium battery as catalyst; each tier after that is the previous tier's berry + Wheat in the matching breeder with the matching battery as catalyst. UXV/MAX cap at UMV.
+- **Duplicating seeds**: the seed generator's duplication catalyst is the empty battery hull of that voltage tier (the battery hulls for LV~HV, the empty Sunnarium/Naquadria/Neutronium/Plasma batteries for EV and above, MAX reusing the UXV hull) — it carries no NBT and matches in any state. The breeder's battery catalyst uses an NBT wildcard, so charged batteries work there too. The base mod's seed generator does not gate its machine tier per crop, so a lower-tier generator can still run a higher-tier seed (overclocked slower); the catalyst itself is the real gate.
+- **Juice and solid electricity**: one battery berry extracts into 1000 mB of its tier's juice (EU/t = that tier's `TierEU.RECIPE_<tier>`, 20 s); two berries centrifuge into one solid electricity item (same EU/t, 20 s). The fluid and item colours are GT's voltage tier colours, and both recipes are visible in NEI.
+- **Textures**: the oil berry silhouette with the fruit in GT's voltage tier colours (LV dark green, MV gold, HV yellow, EV dark grey, IV blue, LuV light purple, ZPM aqua, UV dark green, UHV dark red, UEV dark purple, UIV dark blue, UMV red, UXV dark red, MAX white); the two pairs GT colours identically (LV/UV, UHV/UXV) are separated by lightness. The berries are their own materialLeaf items; their item sprites are generated by `tools/make_berry_textures.py` in the same tier colours and tuned with `tools/check_berry_contrast.py` so every berry is at least 50 away from every other. The 14 solid electricity sprites are generated by `tools/make_electric_solid_textures.py` from vanilla's stone texture tinted with each tier colour.
 
 ### Requirements
 
@@ -610,14 +608,14 @@ Since 0.0.20 the fifteen battery berries drop their own battery berry items (`it
 
 ### How it plays
 
-- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too. The 46 solid crops (the original 15, the five from 0.0.13, the fourteen from 0.0.14 and the twelve from 0.0.15) harvest 4 material leaves each, and a centrifuge turns one leaf into 9 dust (LV, 20 s); the 0.0.13 item crops grow on dirt and grass and drop two items per harvest (the thaumic shards crop splits its two between the seven shards); the 0.0.14 fluorine berry extracts to 1000 mB fluorine at HV in 24 s, and the 0.0.14 item crop lapotron grows on dirt and grass and drops two lapotron crystals; the 0.0.15 dragon blood berry extracts to 1000 mB dragon blood in 40 s. The 13 wheat crops of 0.0.16 grow on farmland and need no sub-soil; Vis Wheat needs a node within 75 blocks to grow, Rejuvenating Wheat must be bred within 25 blocks of a node and recharges the nearest node within 16 blocks as it grows, and Empowering Wheat randomly adds aspects to nodes within 8 blocks as it grows. Since 0.0.18, GregTech battery buffers and ProjectRed's Battery Box can hold crop sticks and are trample-immune; since 0.0.19 the buffers are a dedicated `batteryBox` soil list that only the 15 battery berries accept (ProjectRed's Battery Box is no longer soil), with yield scaled by the buffer's grid size and voltage tier. Since 0.0.20 the 15 battery berries harvest as their own battery berry items (materialLeaf items in the voltage tier's colour) instead of batteries and hulls.
+- **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too. The 46 solid crops (the original 15, the five from 0.0.13, the fourteen from 0.0.14 and the twelve from 0.0.15) harvest 4 material leaves each, and a centrifuge turns one leaf into 9 dust (LV, 20 s); the 0.0.13 item crops grow on dirt and grass and drop two items per harvest (the thaumic shards crop splits its two between the seven shards); the 0.0.14 fluorine berry extracts to 1000 mB fluorine at HV in 24 s, and the 0.0.14 item crop lapotron grows on dirt and grass and drops two lapotron crystals; the 0.0.15 dragon blood berry extracts to 1000 mB dragon blood in 40 s. The 13 wheat crops of 0.0.16 grow on farmland and need no sub-soil; Vis Wheat needs a node within 75 blocks to grow, Rejuvenating Wheat must be bred within 25 blocks of a node and recharges the nearest node within 16 blocks as it grows, and Empowering Wheat randomly adds aspects to nodes within 8 blocks as it grows. Since 0.0.18, GregTech battery buffers and ProjectRed's Battery Box can hold crop sticks and are trample-immune; since 0.0.21 the buffers are split into per-tier soil lists (`batteryBoxLV` ~ `batteryBoxMAX`) that only the battery berry of the same voltage tier accepts (ProjectRed's Battery Box is no longer soil), with yield scaled by the buffer's grid size and voltage tier. Since 0.0.21 the battery berries harvest as their own battery berry items (materialLeaf items in the voltage tier's colour), extract into per-tier battery berry juice fluids and centrifuge two-for-one into solid electricity items (stone sprites tinted with the tier colour, not placeable; LV recipes are 30 EU/t and run in the steam multi-block machines).
 - **Crossbreeding**: grossular sits in the addictive pool (`ADDICTIVE`), chrome and magnesium in the mineral and metal pools; the 15 LV/MV entry berries (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide, sulfuric acid, diesel, acetic acid, ethenone and combustion promoter) join the berry pool (some also the oil, sulfur or fiery pools) and can be crossbred in world. The other twelve gem and industrial-mineral crops (amethyst, topaz, opal, jade, amber, blue topaz, borax, cryolite, spodumene, lepidolite, zeolite, talc) have no recipes and join no pool right now: they are unobtainable and only appear on NEI's crop pages.
 - **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant; the gas and fuel berries have flower-themed parents now (see the tables above), while the chemical berries and the combustion promoter berry keep their original parents. The fuel berries and the nitric acid berry are three-parent recipes, the acetic acid berry needs carbon dust as a catalyst, and the combustion promoter berry needs saltpeter or sodium nitrate dust as a catalyst. The HV and above berries (nitric acid, tetranitromethane, high cetane diesel, argon, radon, neon, krypton, xenon and oganesson) are **only** obtainable through the breeder. The 15 bee themed crops of 0.0.13, the 16 mineral and metal themed crops of 0.0.14, the 13 LuV~UEV crops of 0.0.15 and the 13 Thaumcraft wheat crops of 0.0.16 are breeder-only too (no mutation pool); their parent pairs are in the tables above.
-- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (the original 27, the 15 from 0.0.13, the 16 from 0.0.14, the 13 from 0.0.15, the 13 from 0.0.16 and the 15 from 0.0.19, 99 in all), with full NEI recipes; the twelve placeholder crops never appear in machine recipes. The 46 leaf centrifuge recipes (1 leaf → 9 dust, LV, 20 s) show up in NEI as well.
+- **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (the original 27, the 15 from 0.0.13, the 16 from 0.0.14, the 13 from 0.0.15, the 13 from 0.0.16 and the 14 from 0.0.21, 98 in all), with full NEI recipes; the twelve placeholder crops never appear in machine recipes. The 46 leaf centrifuge recipes (1 leaf → 9 dust, LV, 20 s), the 14 battery berry juice fluid extraction recipes and the 14 solid electricity centrifuge recipes show up in NEI as well.
 
 ### Versioning
 
-`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, `0.0.13-GTNH`, `0.0.14-GTNH`, `0.0.15-GTNH`, `0.0.16-GTNH`, `0.0.17-GTNH`, `0.0.18-GTNH`, `0.0.19-GTNH`, `0.0.20-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
+`0.0.1-GTNH`, `0.0.2-GTNH`, `0.0.3-GTNH`, `0.0.4-GTNH`, `0.0.5-GTNH`, `0.0.6-GTNH`, `0.0.7-GTNH`, `0.0.8-GTNH`, `0.0.9-GTNH`, `0.0.10-GTNH`, `0.0.11-GTNH`, `0.0.12-GTNH`, `0.0.13-GTNH`, `0.0.14-GTNH`, `0.0.15-GTNH`, `0.0.16-GTNH`, `0.0.17-GTNH`, `0.0.18-GTNH`, `0.0.19-GTNH`, `0.0.20-GTNH`, `0.0.21-GTNH`, … The patch digit goes up by one for every change; the jar name and the release tag always match.
 
 ### License
 

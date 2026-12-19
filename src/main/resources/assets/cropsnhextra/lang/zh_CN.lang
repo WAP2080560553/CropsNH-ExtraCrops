@@ -123,7 +123,6 @@ cropsnhextra_crops.rejuvenatingWheat.flavour=生长时给 16 格内的神秘时�
 cropsnhextra_crops.empoweringWheat.flavour=生长时给 8 格内的神秘时代灵气节点随机增加要素
 
 # 0.0.19 电池浆果作物
-cropsnhextra_crops.ulvBatteryBerry=ULV电池浆果
 cropsnhextra_crops.lvBatteryBerry=LV电池浆果
 cropsnhextra_crops.mvBatteryBerry=MV电池浆果
 cropsnhextra_crops.hvBatteryBerry=HV电池浆果
@@ -217,7 +216,6 @@ item.cropsnh:materialLeaf.cosmicNeutroniumLeaf.name=宇宙中子态素叶
 item.cropsnh:materialLeaf.kevlarLeaf.name=凯夫拉叶
 item.cropsnh:materialLeaf.infinityCatalystLeaf.name=无尽催化剂叶
 item.cropsnh:materialLeaf.infinityLeaf.name=无尽叶
-item.cropsnh:materialLeaf.ulvBatteryBerry.name=ULV电池浆果
 item.cropsnh:materialLeaf.lvBatteryBerry.name=LV电池浆果
 item.cropsnh:materialLeaf.mvBatteryBerry.name=MV电池浆果
 item.cropsnh:materialLeaf.hvBatteryBerry.name=HV电池浆果
@@ -308,6 +306,36 @@ cropsnh_tooltip.leaf.kevlar=凯夫拉来源
 cropsnh_tooltip.leaf.infinityCatalyst=无尽催化剂来源
 cropsnh_tooltip.leaf.infinity=无尽来源
 cropsnh_tooltip.leaf.batteryBerry=电池浆果来源
+
+# 0.0.21 电池浆果汁与电力固态方块
+fluid.cropsnhextra.batteryBerryJuice.lv=LV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.mv=MV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.hv=HV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.ev=EV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.iv=IV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.luv=LuV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.zpm=ZPM电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.uv=UV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.uhv=UHV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.uev=UEV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.uiv=UIV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.umv=UMV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.uxv=UXV电池浆果汁
+fluid.cropsnhextra.batteryBerryJuice.max=MAX电池浆果汁
+item.cropsnhextra.electricSolid.lv.name=LV电力固态方块
+item.cropsnhextra.electricSolid.mv.name=MV电力固态方块
+item.cropsnhextra.electricSolid.hv.name=HV电力固态方块
+item.cropsnhextra.electricSolid.ev.name=EV电力固态方块
+item.cropsnhextra.electricSolid.iv.name=IV电力固态方块
+item.cropsnhextra.electricSolid.luv.name=LuV电力固态方块
+item.cropsnhextra.electricSolid.zpm.name=ZPM电力固态方块
+item.cropsnhextra.electricSolid.uv.name=UV电力固态方块
+item.cropsnhextra.electricSolid.uhv.name=UHV电力固态方块
+item.cropsnhextra.electricSolid.uev.name=UEV电力固态方块
+item.cropsnhextra.electricSolid.uiv.name=UIV电力固态方块
+item.cropsnhextra.electricSolid.umv.name=UMV电力固态方块
+item.cropsnhextra.electricSolid.uxv.name=UXV电力固态方块
+item.cropsnhextra.electricSolid.max.name=MAX电力固态方块
 
 # --------------------------------------------------------------------------- #
 # 底土需求
