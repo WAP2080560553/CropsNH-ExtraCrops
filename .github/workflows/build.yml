@@ -92,7 +92,9 @@ jobs:
             exit 1
           fi
           gh release create "$TAG" \
-            "${{ steps.jar.outputs.path }}" \
+            "build/libs/CropsNH-ExtraCrops-1.7.10-${TAG}.jar" \
+            "build/libs/CropsNH-ExtraCrops-1.7.10-${TAG}-dev.jar" \
+            "build/libs/CropsNH-ExtraCrops-1.7.10-${TAG}-sources.jar" \
             --title "v${TAG} — CropsNH额外作物" \
             --notes-file "$NOTES" \
             --verify-tag
