@@ -6,6 +6,7 @@ import com.cropsnhextra.crops.ExtraSubSoils;
 import com.cropsnhextra.items.ExtraItems;
 import com.cropsnhextra.loaders.ExtraFakeRecipeLoader;
 import com.cropsnhextra.loaders.ExtraGTRecipeLoader;
+import com.cropsnhextra.loaders.ExtraGeneratorLoader;
 import com.cropsnhextra.loaders.ExtraMutationLoader;
 import com.cropsnhextra.proxy.CommonProxy;
 import com.cropsnhextra.reference.ExtraReference;
@@ -72,6 +73,7 @@ public class CropsNHExtra {
     public void preInit(FMLPreInitializationEvent event) {
         ExtraBatteryBerryFluids.preInit();
         ExtraItems.preInit();
+        ExtraGeneratorLoader.preInit();
         proxy.registerRenderers();
     }
 
@@ -88,6 +90,7 @@ public class CropsNHExtra {
         ExtraMutationLoader.postInit();
         ExtraFakeRecipeLoader.postInit();
         ExtraGTRecipeLoader.postInit();
+        ExtraGeneratorLoader.postInit();
     }
 
     @Mod.EventHandler
