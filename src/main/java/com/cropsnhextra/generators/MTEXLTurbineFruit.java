@@ -1,22 +1,19 @@
 package com.cropsnhextra.generators;
 
 import java.util.ArrayList;
-import java.util.Locale;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
-import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
-import com.cropsnhextra.loaders.ExtraGeneratorLoader;
-import com.cropsnhextra.utility.ExtraBatteryBerryFluids;
-
 import gregtech.GTLoggers;
+import gregtech.api.enums.VoltageIndex;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.items.MetaGeneratedTool;
 import gregtech.api.recipe.check.CheckRecipeResult;
 import gregtech.api.recipe.check.CheckRecipeResultRegistry;
+import gregtech.api.recipe.check.SimpleCheckRecipeResult;
 import gregtech.api.util.GTUtility;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.TurbineStatCalculator;
@@ -25,13 +22,18 @@ import gregtech.common.tileentities.machines.multi.xlturbines.MTEXLTurbineSteam;
 import gtPlusPlus.core.util.math.MathUtils;
 
 /**
- * XL fruit juice turbine (HV to LuV), a copy of GregTech's XL steam turbine that burns only the battery berry juice of
- * its own voltage tier.
+ * XL fruit juice turbine (HV to LuV), a copy of GregTech's XL steam turbine that burns the battery berry juice of any
+ * voltage tier in the HV .. LuV range.
  *
  * <p>
  * The turbine rotor formula is GregTech's, with the rotor efficiency raised by 25 %. Every mB of juice gives
  * {@code 0.5 * rotor efficiency * 1.25} EU, with the same optimal flow, loose-fit and flow-overflow behaviour as the
  * copied XL steam turbine.
+ *
+ * <p>
+ * The burned juice tier caps the output voltage: every installed dynamo hatch must output at least HV and at most the
+ * lowest tier among the juices burned in the current tick. A higher tier juice is downward compatible (a LuV juice can
+ * run an HV, EV, IV or LuV dynamo), a lower tier juice only allows its own tier (an HV juice only allows an HV dynamo).
  *
  * <p>
  * {@code MTEXLTurbineBase.fluidIntoPower} is package-private, so the fuel handling cannot be overridden directly. This
@@ -43,20 +45,17 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
     /** The rotor efficiency bonus over the copied GregTech XL turbine. */
     protected static final float ROTOR_EFFICIENCY_BONUS = 1.25f;
 
-    protected final int voltageIndex;
+    /** The lowest voltage tier this turbine burns and outputs (HV). */
+    public static final int MIN_VOLTAGE_INDEX = VoltageIndex.HV;
+    /** The highest voltage tier this turbine burns and outputs (LuV). */
+    public static final int MAX_VOLTAGE_INDEX = VoltageIndex.LuV;
 
-    public MTEXLTurbineFruit(int aID, int aVoltageIndex) {
-        super(
-            aID,
-            "cropsnhextra.xlturbinefruit." + ExtraGeneratorLoader.tierNameLower(aVoltageIndex),
-            ExtraGeneratorLoader.tierNameLower(aVoltageIndex)
-                .toUpperCase(Locale.ROOT) + " XL Fruit Juice Turbine");
-        this.voltageIndex = aVoltageIndex;
+    public MTEXLTurbineFruit(int aID) {
+        super(aID, "cropsnhextra.xlturbinefruit", "XL Fruit Juice Turbine");
     }
 
     public MTEXLTurbineFruit(String aName) {
         super(aName);
-        this.voltageIndex = ExtraGeneratorLoader.voltageIndexForTierName(aName);
     }
 
     @Override
@@ -66,7 +65,7 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
 
     @Override
     public String getLocalNameKey() {
-        return "cropsnhextra.generators.xlFruitTurbine." + ExtraGeneratorLoader.tierNameLower(voltageIndex) + ".name";
+        return "cropsnhextra.generators.xlFruitTurbine.name";
     }
 
     @Override
@@ -74,6 +73,7 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
         MultiblockTooltipBuilder tt = new MultiblockTooltipBuilder();
         tt.addMachineType(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.machineType"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.1"))
+            .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.3"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.2"))
             .toolTipFinisher();
         return tt;
@@ -81,7 +81,7 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
 
     /**
      * Copied from {@code MTEXLTurbineBase.checkProcessing()} with the fuel power replaced by
-     * {@link #fruitFluidIntoPower(ArrayList, TurbineStatCalculator)}.
+     * {@link #fruitFluidIntoPower(ArrayList, TurbineStatCalculator)} and the output voltage cap check added.
      */
     @Override
     public CheckRecipeResult checkProcessing() {
@@ -97,6 +97,15 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
             }
             TurbineStatCalculator stat = new TurbineStatCalculator((MetaGeneratedTool) turbine.getItem(), turbine);
             if (!fluids.isEmpty()) {
+                int capTier = FruitTurbineHelper
+                    .resolveOutputCapTier(fluids, computeRealOptFlow(stat), MIN_VOLTAGE_INDEX, MAX_VOLTAGE_INDEX, -1);
+                if (capTier >= 0 && !FruitTurbineHelper
+                    .dynamosWithinOutputRange(mDynamoHatches, mExoticDynamoHatches, MIN_VOLTAGE_INDEX, capTier)) {
+                    lEUt = 0;
+                    mEfficiency = 0;
+                    stopMachine(ShutDownReasonRegistry.INSUFFICIENT_DYNAMO);
+                    return SimpleCheckRecipeResult.ofFailure(FruitTurbineHelper.DYNAMO_INVALID_FAILURE_KEY);
+                }
                 if (baseEff == 0 || optFlow == 0 || counter >= 512
                     || getBaseMetaTileEntity().hasWorkJustBeenEnabled()
                     || getBaseMetaTileEntity().hasInventoryBeenModified()) {
@@ -138,20 +147,24 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
         }
     }
 
+    /** The optimal flow of the rotor at the current speed multiplier, matching the copied fuel calculation. */
+    protected double computeRealOptFlow(TurbineStatCalculator aTurbineStats) {
+        return (double) ((float) getSpeedMultiplier()
+            * (looseFit ? aTurbineStats.getOptimalLooseSteamFlow() : aTurbineStats.getOptimalSteamFlow()));
+    }
+
     /**
-     * The copied XL steam turbine fuel calculation, restricted to the battery berry juice of this turbine's voltage
-     * tier, with the rotor efficiency raised by 25 %.
+     * The copied XL steam turbine fuel calculation, burning the battery berry juice of any voltage tier in the
+     * HV .. LuV range, with the rotor efficiency raised by 25 %.
      */
     protected long fruitFluidIntoPower(ArrayList<FluidStack> aFluids, TurbineStatCalculator aTurbineStats) {
         if (aFluids.size() == 0) {
             return 0L;
         }
-        realOptFlow = (double) ((float) getSpeedMultiplier()
-            * (looseFit ? aTurbineStats.getOptimalLooseSteamFlow() : aTurbineStats.getOptimalSteamFlow()));
+        realOptFlow = computeRealOptFlow(aTurbineStats);
         int optFlowLeft = MathUtils.safeInt((long) (realOptFlow * 1.25d));
         storedFluid = 0;
         int totalFlow = 0;
-        Fluid juice = ExtraBatteryBerryFluids.getFluid(voltageIndex);
         for (FluidStack fs : aFluids) {
             if (optFlowLeft <= 0) {
                 break;
@@ -159,9 +172,8 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
             if (fs == null || fs.getFluid() == null) {
                 continue;
             }
-            if (!juice.getName()
-                .equals(fs.getFluid()
-                    .getName())) {
+            int tier = FruitTurbineHelper.juiceVoltageIndex(fs.getFluid());
+            if (tier < MIN_VOLTAGE_INDEX || tier > MAX_VOLTAGE_INDEX) {
                 continue;
             }
             int consumed = Math.min(fs.amount, optFlowLeft);

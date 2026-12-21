@@ -281,10 +281,10 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 - **复制种子**：种子生成机的复制催化剂是该电压等级的空电池外壳/空电池（LV~HV 为电池外壳，EV 及以上为空的阳光合金/硅岩/中子/等离子电池，MAX 复用 UXV 空电池），不带 NBT、任何状态都能匹配。培育机用的电池催化剂带 NBT 通配，充过电的电池也能用。基础模组的种子生成机没有按作物限制机器等级，因此低电压种子生成机也能跑高电压种子的复制（只是会过载变慢），真正的门槛是催化剂本身。
 - **电池浆果汁与电力固态方块**：1 个电池浆果流体提取为 1000 mB 对应等级的电池浆果汁（EU/t 为该等级 `TierEU.RECIPE_<tier>`，20 秒）；2 个电池浆果离心为 1 个对应等级的电力固态方块（同样 EU/t，20 秒；0.2.4 起电力固态方块只保留 LV~IV 五种，LuV 及以上的离心配方已移除）。流体与物品颜色取 GT 电压等级颜色，配方在 NEI 可查。
 - **植物电池发电机（单方块，0.2.4）**：LV~IV 五级单方块（`MTEBasicGenerator`，沿用内燃发电机的贴图与 GUI，每级独立燃料配方图，NEI 可查），只燃烧本级电池浆果汁（1 mB = 20 × V[tier] EU）或本级电力固态方块（1 个 = 40,000 × V[tier] EU），再乘机器效率：LV 200%、MV 160%、HV 120%、EV 80%、IV 40%（0.2.2 的 UHV~MAX 内爆压缩机式多方块已删除）。
-- **果浆涡轮（多方块，0.2.4）**：抄自 GT 的三款蒸汽涡轮（结构、贴图、GUI、转子/松紧模式沿用），只认本级电池浆果汁（其它流体直接忽略/排空），转子效率比原版高 25%：
-  - 特大果浆涡轮 HV~LuV（抄特大蒸汽涡轮 `MTEXLTurbineSteam`）：每 mB 果汁 0.5 EU × 效率系数 × 转子效率 × 1.25，不产出流体；
-  - 特大高压果浆涡轮 ZPM~UEV（抄特大高压蒸汽涡轮 `MTEXLTurbineHPSteam`）：每 mB 果汁 1 EU × 效率系数 × 转子效率 × 1.25，不产出流体，另可输入新增的过热果浆汁（`fluid.cropsnhextra.superheatedFruitJuice`，ZPM~UEV）；
-  - 大型超临界果浆涡轮 UIV~MAX（抄大型超临界蒸汽涡轮 `MTELargeTurbineSCSteam`）：每 mB 果汁 1 EU × 效率系数 × 转子效率 × 1.25，并把等量果汁产出为过热果浆汁（1 mB 果汁 → 1 mB 过热果浆汁）。
+- **果浆涡轮（多方块，0.2.4；0.2.5 起每类只保留一台）**：抄自 GT 的三款蒸汽涡轮（结构、贴图、GUI、转子/松紧模式沿用），只认本涡轮电压范围内的电池浆果汁（其它流体直接忽略/排空），转子效率比原版高 25%；输出电压受所燃烧果汁等级限制——每个动力仓等级必须 ≥ 涡轮最低等级且 ≤ 本刻燃烧果汁的最低等级（高等级果汁向下兼容，低等级果汁只允许同级输出），否则停机并提示；每类一台：
+  - 特大果浆涡轮 HV~LuV（抄特大蒸汽涡轮 `MTEXLTurbineSteam`）：可烧 HV~LuV 任意等级果汁，每 mB 果汁 0.5 EU × 效率系数 × 转子效率 × 1.25，不产出流体；
+  - 特大高压果浆涡轮 ZPM~UEV（抄特大高压蒸汽涡轮 `MTEXLTurbineHPSteam`）：可烧 ZPM~UEV 任意等级果汁，每 mB 果汁 1 EU × 效率系数 × 转子效率 × 1.25，不产出流体，另可输入新增的过热果浆汁（`fluid.cropsnhextra.superheatedFruitJuice`，按最高等级 UEV 计算输出上限）；
+  - 大型超临界果浆涡轮 UIV~MAX（抄大型超临界蒸汽涡轮 `MTELargeTurbineSCSteam`）：可烧 UIV~MAX 任意等级果汁，每 mB 果汁 1 EU × 效率系数 × 转子效率 × 1.25，并把等量果汁产出为过热果浆汁（1 mB 果汁 → 1 mB 过热果浆汁）。
 - **贴图**：沿用石油浆果的植株轮廓，果肉使用 GT 电压等级颜色（LV 深绿、MV 金、HV 黄、EV 深灰、IV 蓝、LuV 粉紫、ZPM 青、UV 深绿、UHV 深红、UEV 深紫、UIV 深蓝、UMV 红、UXV 深红、MAX 白）；GT 给 LV/UV、UHV/UXV 两对等级相同的颜色，这两对用不同明度区分。电池浆果是独立的 materialLeaf 物品，物品贴图也由 `tools/make_berry_textures.py` 按同样的等级色生成，并经 `tools/check_berry_contrast.py` 校准到与其它所有浆果至少相距 50；电力固态方块（LV~IV 5 个）的贴图由 `tools/make_electric_solid_textures.py` 用原版石头贴图按等级颜色染色生成。
 
 
@@ -312,7 +312,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH`、`0.2.3-GTNH`、`0.2.4-GTNH` 已发布，下一次发布用 `0.2.5-GTNH`，之后 `0.2.6` … `0.2.9`、`0.3.0` … 依次类推；jar 名字和 release 标签始终与版本号一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH`、`0.2.3-GTNH`、`0.2.4-GTNH`、`0.2.5-GTNH` 已发布，下一次发布用 `0.2.6-GTNH`，之后 `0.2.7` … `0.2.9`、`0.3.0` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
@@ -595,10 +595,10 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 - **Duplicating seeds**: the seed generator's duplication catalyst is the empty battery hull of that voltage tier (the battery hulls for LV~HV, the empty Sunnarium/Naquadria/Neutronium/Plasma batteries for EV and above, MAX reusing the UXV hull) — it carries no NBT and matches in any state. The breeder's battery catalyst uses an NBT wildcard, so charged batteries work there too. The base mod's seed generator does not gate its machine tier per crop, so a lower-tier generator can still run a higher-tier seed (overclocked slower); the catalyst itself is the real gate.
 - **Juice and solid electricity**: one battery berry extracts into 1000 mB of its tier's juice (EU/t = that tier's `TierEU.RECIPE_<tier>`, 20 s); two berries centrifuge into one solid electricity item (same EU/t, 20 s; since 0.2.4 solid electricity is only kept for LV~IV and the LuV+ centrifuge recipes are gone). The fluid and item colours are GT's voltage tier colours, and both recipes are visible in NEI.
 - **Plant battery generators (single-block, 0.2.4)**: five single-block generators for LV~IV (`MTEBasicGenerator`, reusing the diesel generator's textures and GUI, one fuel recipe map per tier visible in NEI) burning only their tier's battery berry juice (1 mB = 20 x V[tier] EU) or electric solid item (1 item = 40,000 x V[tier] EU), scaled by the machine efficiency: LV 200%, MV 160%, HV 120%, EV 80%, IV 40% (the 0.2.2 UHV~MAX implosion-compressor-style multiblocks are gone).
-- **Fruit juice turbines (multiblock, 0.2.4)**: copied from GT's three steam turbines (same structure, textures, GUI, rotor and loose mode), accepting only their tier's battery berry juice (other fluids are ignored/voided), with rotor efficiency raised by 25%:
-  - HV~LuV XL Fruit Juice Turbine (copied from the XL steam turbine `MTEXLTurbineSteam`): 0.5 EU per mB of juice x efficiency factor x rotor efficiency x 1.25, no fluid output;
-  - ZPM~UEV XL High Pressure Fruit Juice Turbine (copied from the XL HP steam turbine `MTEXLTurbineHPSteam`): 1 EU per mB of juice x efficiency factor x rotor efficiency x 1.25, no fluid output, and additionally accepts the new Superheated Fruit Juice (`fluid.cropsnhextra.superheatedFruitJuice`, ZPM~UEV);
-  - UIV~MAX Large Supercritical Fruit Juice Turbine (copied from the large SC steam turbine `MTELargeTurbineSCSteam`): 1 EU per mB of juice x efficiency factor x rotor efficiency x 1.25, and outputs an equal amount of Superheated Fruit Juice (1 mB juice -> 1 mB superheated juice).
+- **Fruit juice turbines (multiblock, 0.2.4; one machine per family since 0.2.5)**: copied from GT's three steam turbines (same structure, textures, GUI, rotor and loose mode), burning the battery berry juice of any tier in their own voltage range (other fluids are ignored/voided), with rotor efficiency raised by 25%; the burned juice tier caps the output voltage — every dynamo hatch must be at least the turbine's minimum tier and at most the lowest tier among the juices burned in the current tick (a higher tier juice is downward compatible, a lower tier juice only allows its own tier), otherwise the turbine stops with an error; one machine each:
+  - HV~LuV XL Fruit Juice Turbine (copied from the XL steam turbine `MTEXLTurbineSteam`): burns any juice tier in HV~LuV, 0.5 EU per mB of juice x efficiency factor x rotor efficiency x 1.25, no fluid output;
+  - ZPM~UEV XL High Pressure Fruit Juice Turbine (copied from the XL HP steam turbine `MTEXLTurbineHPSteam`): burns any juice tier in ZPM~UEV, 1 EU per mB of juice x efficiency factor x rotor efficiency x 1.25, no fluid output, and additionally accepts the new Superheated Fruit Juice (`fluid.cropsnhextra.superheatedFruitJuice`, counted as the highest tier UEV for the output cap);
+  - UIV~MAX Large Supercritical Fruit Juice Turbine (copied from the large SC steam turbine `MTELargeTurbineSCSteam`): burns any juice tier in UIV~MAX, 1 EU per mB of juice x efficiency factor x rotor efficiency x 1.25, and outputs an equal amount of Superheated Fruit Juice (1 mB juice -> 1 mB superheated juice).
 - **Textures**: the oil berry silhouette with the fruit in GT's voltage tier colours (LV dark green, MV gold, HV yellow, EV dark grey, IV blue, LuV light purple, ZPM aqua, UV dark green, UHV dark red, UEV dark purple, UIV dark blue, UMV red, UXV dark red, MAX white); the two pairs GT colours identically (LV/UV, UHV/UXV) are separated by lightness. The berries are their own materialLeaf items; their item sprites are generated by `tools/make_berry_textures.py` in the same tier colours and tuned with `tools/check_berry_contrast.py` so every berry is at least 50 away from every other. The solid electricity sprites (5 for LV~IV) are generated by `tools/make_electric_solid_textures.py` from vanilla's stone texture tinted with each tier colour.
 
 ### Requirements
@@ -625,7 +625,7 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 
 ### Versioning
 
-`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH`, `0.2.3-GTNH` and `0.2.4-GTNH` are released, so the next release is `0.2.5-GTNH`, then `0.2.6` … `0.2.9`, `0.3.0`, and so on; the jar name and the release tag always match the version.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH`, `0.2.3-GTNH`, `0.2.4-GTNH` and `0.2.5-GTNH` are released, so the next release is `0.2.6-GTNH`, then `0.2.7` … `0.2.9`, `0.3.0`, and so on; the jar name and the release tag always match the version.
 
 ### License
 
