@@ -328,15 +328,6 @@ item.cropsnhextra.electricSolid.mv.name=MV Electric Solid Block
 item.cropsnhextra.electricSolid.hv.name=HV Electric Solid Block
 item.cropsnhextra.electricSolid.ev.name=EV Electric Solid Block
 item.cropsnhextra.electricSolid.iv.name=IV Electric Solid Block
-item.cropsnhextra.electricSolid.luv.name=LuV Electric Solid Block
-item.cropsnhextra.electricSolid.zpm.name=ZPM Electric Solid Block
-item.cropsnhextra.electricSolid.uv.name=UV Electric Solid Block
-item.cropsnhextra.electricSolid.uhv.name=UHV Electric Solid Block
-item.cropsnhextra.electricSolid.uev.name=UEV Electric Solid Block
-item.cropsnhextra.electricSolid.uiv.name=UIV Electric Solid Block
-item.cropsnhextra.electricSolid.umv.name=UMV Electric Solid Block
-item.cropsnhextra.electricSolid.uxv.name=UXV Electric Solid Block
-item.cropsnhextra.electricSolid.max.name=MAX Electric Solid Block
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon
@@ -400,29 +391,34 @@ cropsnhextra_moonPhase.waxingCrescent=Waxing Crescent
 cropsnhextra_moonPhase.waxingHalf=Waxing Half
 cropsnhextra_moonPhase.waxingGibbous=Waxing Gibbous
 
-# Plant Battery Generators (0.2.2)
+fluid.cropsnhextra.superheatedFruitJuice=Superheated Fruit Juice
+
+# Plant Battery Generators (0.2.4)
 cropsnhextra.generators.plantBatteryGenerator.lv.name=LV Plant Battery Generator
 cropsnhextra.generators.plantBatteryGenerator.mv.name=MV Plant Battery Generator
 cropsnhextra.generators.plantBatteryGenerator.hv.name=HV Plant Battery Generator
 cropsnhextra.generators.plantBatteryGenerator.ev.name=EV Plant Battery Generator
 cropsnhextra.generators.plantBatteryGenerator.iv.name=IV Plant Battery Generator
-cropsnhextra.generators.plantBatteryGenerator.luv.name=LuV Plant Battery Generator
-cropsnhextra.generators.plantBatteryGenerator.zpm.name=ZPM Plant Battery Generator
-cropsnhextra.generators.plantBatteryGenerator.uv.name=UV Plant Battery Generator
 cropsnhextra.generators.plantBatteryGenerator.tooltip=Burns only the battery berry juice and electric solid of its own voltage tier.
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.uhv.name=UHV Plant Battery Generator
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.uev.name=UEV Plant Battery Generator
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.uiv.name=UIV Plant Battery Generator
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.umv.name=UMV Plant Battery Generator
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.uxv.name=UXV Plant Battery Generator
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.max.name=MAX Plant Battery Generator
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.tooltip.1=Burns only the battery berry juice and electric solid of its own voltage tier.
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.tooltip.2=1 mB of juice gives 20 * V[tier] EU; one electric solid gives 40,000 * V[tier] EU.
+cropsnhextra.generators.fruitTurbine.machineType=Fruit Juice Turbine
+cropsnhextra.generators.fruitTurbine.tooltip.1=Burns only the battery berry juice of its own voltage tier; uses GregTech's turbine rotor formula with the rotor efficiency raised by 25 %.
+cropsnhextra.generators.fruitTurbine.tooltip.2=Build the turbine structure and insert turbine rotors into the rotor holder.
+cropsnhextra.generators.xlFruitTurbine.hv.name=HV XL Fruit Juice Turbine
+cropsnhextra.generators.xlFruitTurbine.ev.name=EV XL Fruit Juice Turbine
+cropsnhextra.generators.xlFruitTurbine.iv.name=IV XL Fruit Juice Turbine
+cropsnhextra.generators.xlFruitTurbine.luv.name=LuV XL Fruit Juice Turbine
+cropsnhextra.generators.fruitTurbineHP.tooltip.1=Also burns the superheated fruit juice from the large supercritical fruit juice turbine.
+cropsnhextra.generators.xlFruitTurbineHP.zpm.name=ZPM XL High Pressure Fruit Juice Turbine
+cropsnhextra.generators.xlFruitTurbineHP.uv.name=UV XL High Pressure Fruit Juice Turbine
+cropsnhextra.generators.xlFruitTurbineHP.uhv.name=UHV XL High Pressure Fruit Juice Turbine
+cropsnhextra.generators.xlFruitTurbineHP.uev.name=UEV XL High Pressure Fruit Juice Turbine
+cropsnhextra.generators.largeScFruitTurbine.tooltip.1=Outputs superheated fruit juice one to one while running.
+cropsnhextra.generators.largeScFruitTurbine.uiv.name=UIV Large Supercritical Fruit Juice Turbine
+cropsnhextra.generators.largeScFruitTurbine.umv.name=UMV Large Supercritical Fruit Juice Turbine
+cropsnhextra.generators.largeScFruitTurbine.uxv.name=UXV Large Supercritical Fruit Juice Turbine
+cropsnhextra.generators.largeScFruitTurbine.max.name=MAX Large Supercritical Fruit Juice Turbine
 cropsnhextra.recipe.plantbatterygenerator.lv=Plant Battery Generator (LV)
 cropsnhextra.recipe.plantbatterygenerator.mv=Plant Battery Generator (MV)
 cropsnhextra.recipe.plantbatterygenerator.hv=Plant Battery Generator (HV)
 cropsnhextra.recipe.plantbatterygenerator.ev=Plant Battery Generator (EV)
 cropsnhextra.recipe.plantbatterygenerator.iv=Plant Battery Generator (IV)
-cropsnhextra.recipe.plantbatterygenerator.luv=Plant Battery Generator (LuV)
-cropsnhextra.recipe.plantbatterygenerator.zpm=Plant Battery Generator (ZPM)
-cropsnhextra.recipe.plantbatterygenerator.uv=Plant Battery Generator (UV)

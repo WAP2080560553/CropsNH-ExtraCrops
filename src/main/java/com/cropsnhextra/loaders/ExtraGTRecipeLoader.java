@@ -236,9 +236,10 @@ public final class ExtraGTRecipeLoader {
      * The battery berries (0.0.21): one juice fluid and one solid electricity item per voltage tier (LV .. MAX).
      *
      * <p>
-     * A battery berry extracts into 1000 mB of its tier's juice, and two berries centrifuge into one solid electricity
-     * item. The recipes run at the voltage of the crop's own tier, so the LV recipes (30 EU/t) can also be run in the
-     * steam centrifuge and the other steam multi-block machines; higher tiers need a machine of that voltage tier.
+     * A battery berry extracts into 1000 mB of its tier's juice, and from LV to IV two berries centrifuge into one solid
+     * electricity item (there is no electric solid above IV). The recipes run at the voltage of the crop's own tier, so
+     * the LV recipes (30 EU/t) can also be run in the steam centrifuge and the other steam multi-block machines; higher
+     * tiers need a machine of that voltage tier.
      */
     private static void registerBatteryBerryProcessing() {
         for (int voltageIndex = VoltageIndex.LV; voltageIndex <= VoltageIndex.MAX; voltageIndex++) {
@@ -250,12 +251,14 @@ public final class ExtraGTRecipeLoader {
                 .eut(eut)
                 .duration(20 * 20)
                 .addTo(fluidExtractionRecipes);
-            GTValues.RA.stdBuilder()
-                .itemInputs(berry.get(2))
-                .itemOutputs(ExtraItems.getElectricSolidStack(voltageIndex, 1))
-                .eut(eut)
-                .duration(20 * 20)
-                .addTo(centrifugeRecipes);
+            if (voltageIndex <= VoltageIndex.IV) {
+                GTValues.RA.stdBuilder()
+                    .itemInputs(berry.get(2))
+                    .itemOutputs(ExtraItems.getElectricSolidStack(voltageIndex, 1))
+                    .eut(eut)
+                    .duration(20 * 20)
+                    .addTo(centrifugeRecipes);
+            }
         }
     }
 

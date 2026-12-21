@@ -14,8 +14,8 @@ public final class ExtraItems {
 
     /** First voltage index with an electric solid (LV). */
     private static final int FIRST_VOLTAGE_INDEX = 1;
-    /** Number of voltage tiers with an electric solid (LV .. MAX). */
-    private static final int TIER_COUNT = 14;
+    /** Number of voltage tiers with an electric solid (LV .. IV). */
+    private static final int TIER_COUNT = 5;
 
     private static final Item[] ELECTRIC_SOLIDS = new Item[TIER_COUNT];
 
@@ -31,12 +31,12 @@ public final class ExtraItems {
         }
     }
 
-    /** The electric solid item of {@code voltageIndex} (LV .. MAX). */
+    /** The electric solid item of {@code voltageIndex} (LV .. IV). */
     public static Item getElectricSolid(int voltageIndex) {
         return ELECTRIC_SOLIDS[voltageIndex - FIRST_VOLTAGE_INDEX];
     }
 
-    /** A stack of {@code amount} electric solids of {@code voltageIndex} (LV .. MAX). */
+    /** A stack of {@code amount} electric solids of {@code voltageIndex} (LV .. IV). */
     public static ItemStack getElectricSolidStack(int voltageIndex, int amount) {
         return new ItemStack(getElectricSolid(voltageIndex), amount);
     }

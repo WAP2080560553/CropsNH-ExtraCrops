@@ -19,12 +19,13 @@ import gregtech.api.recipe.RecipeMap;
 import gregtech.api.render.TextureFactory;
 
 /**
- * Single-block plant battery generator (LV to UV).
+ * Single-block plant battery generator (LV to IV).
  *
  * <p>
  * It is a {@link MTEBasicGenerator} so it reuses the combustion generator GUI and fuel handling, and it copies the
  * diesel generator's casing textures. The only fuel it accepts is the battery berry juice (and the solid electricity
- * item) of its own voltage tier: every tier has its own fuel recipe map.
+ * item) of its own voltage tier: every tier has its own fuel recipe map. The efficiency drops as the tier rises (200 %
+ * at LV down to 40 % at IV).
  */
 public class MTEPlantBatteryGenerator extends MTEBasicGenerator {
 
@@ -64,7 +65,7 @@ public class MTEPlantBatteryGenerator extends MTEBasicGenerator {
 
     @Override
     public int getEfficiency() {
-        return 100;
+        return ExtraGeneratorLoader.singleBlockEfficiency(voltageIndex);
     }
 
     @Override
@@ -87,7 +88,7 @@ public class MTEPlantBatteryGenerator extends MTEBasicGenerator {
      */
     @Override
     public long maxEUStore() {
-        return 40_000L * GTValues.V[voltageIndex];
+        return 40_000L * GTValues.V[voltageIndex] * getEfficiency() / 100;
     }
 
     @Override

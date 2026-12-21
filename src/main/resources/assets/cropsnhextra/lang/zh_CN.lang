@@ -327,15 +327,6 @@ item.cropsnhextra.electricSolid.mv.name=MV电力固态方块
 item.cropsnhextra.electricSolid.hv.name=HV电力固态方块
 item.cropsnhextra.electricSolid.ev.name=EV电力固态方块
 item.cropsnhextra.electricSolid.iv.name=IV电力固态方块
-item.cropsnhextra.electricSolid.luv.name=LuV电力固态方块
-item.cropsnhextra.electricSolid.zpm.name=ZPM电力固态方块
-item.cropsnhextra.electricSolid.uv.name=UV电力固态方块
-item.cropsnhextra.electricSolid.uhv.name=UHV电力固态方块
-item.cropsnhextra.electricSolid.uev.name=UEV电力固态方块
-item.cropsnhextra.electricSolid.uiv.name=UIV电力固态方块
-item.cropsnhextra.electricSolid.umv.name=UMV电力固态方块
-item.cropsnhextra.electricSolid.uxv.name=UXV电力固态方块
-item.cropsnhextra.electricSolid.max.name=MAX电力固态方块
 
 # --------------------------------------------------------------------------- #
 # 底土需求
@@ -397,29 +388,34 @@ cropsnhextra_moonPhase.waxingCrescent=娥眉月
 cropsnhextra_moonPhase.waxingHalf=上弦月
 cropsnhextra_moonPhase.waxingGibbous=盈凸月
 
-# Plant Battery Generators (0.2.2)
+fluid.cropsnhextra.superheatedFruitJuice=过热果浆汁
+
+# Plant Battery Generators (0.2.4)
 cropsnhextra.generators.plantBatteryGenerator.lv.name=LV植物电池发电机
 cropsnhextra.generators.plantBatteryGenerator.mv.name=MV植物电池发电机
 cropsnhextra.generators.plantBatteryGenerator.hv.name=HV植物电池发电机
 cropsnhextra.generators.plantBatteryGenerator.ev.name=EV植物电池发电机
 cropsnhextra.generators.plantBatteryGenerator.iv.name=IV植物电池发电机
-cropsnhextra.generators.plantBatteryGenerator.luv.name=LuV植物电池发电机
-cropsnhextra.generators.plantBatteryGenerator.zpm.name=ZPM植物电池发电机
-cropsnhextra.generators.plantBatteryGenerator.uv.name=UV植物电池发电机
 cropsnhextra.generators.plantBatteryGenerator.tooltip=只能燃烧本电压等级的电池浆果汁与电力固态方块。
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.uhv.name=UHV植物电池发电机
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.uev.name=UEV植物电池发电机
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.uiv.name=UIV植物电池发电机
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.umv.name=UMV植物电池发电机
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.uxv.name=UXV植物电池发电机
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.max.name=MAX植物电池发电机
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.tooltip.1=只能燃烧本电压等级的电池浆果汁与电力固态方块。
-cropsnhextra.generators.plantBatteryGeneratorMultiblock.tooltip.2=每 1 mB 果汁产生 20×V[等级] EU；每块电力固态方块产生 40,000×V[等级] EU。
+cropsnhextra.generators.fruitTurbine.machineType=果浆涡轮
+cropsnhextra.generators.fruitTurbine.tooltip.1=只能燃烧本电压等级的电池浆果汁；沿用格雷科技涡轮转子公式，转子效率提高 25%。
+cropsnhextra.generators.fruitTurbine.tooltip.2=搭建涡轮结构，并把涡轮转子放入转子仓。
+cropsnhextra.generators.xlFruitTurbine.hv.name=HV 特大果浆涡轮
+cropsnhextra.generators.xlFruitTurbine.ev.name=EV 特大果浆涡轮
+cropsnhextra.generators.xlFruitTurbine.iv.name=IV 特大果浆涡轮
+cropsnhextra.generators.xlFruitTurbine.luv.name=LuV 特大果浆涡轮
+cropsnhextra.generators.fruitTurbineHP.tooltip.1=也可燃烧大型超临界果浆涡轮产出的过热果浆汁。
+cropsnhextra.generators.xlFruitTurbineHP.zpm.name=ZPM 特大高压果浆涡轮
+cropsnhextra.generators.xlFruitTurbineHP.uv.name=UV 特大高压果浆涡轮
+cropsnhextra.generators.xlFruitTurbineHP.uhv.name=UHV 特大高压果浆涡轮
+cropsnhextra.generators.xlFruitTurbineHP.uev.name=UEV 特大高压果浆涡轮
+cropsnhextra.generators.largeScFruitTurbine.tooltip.1=工作时按 1:1 产出过热果浆汁。
+cropsnhextra.generators.largeScFruitTurbine.uiv.name=UIV 大型超临界果浆涡轮
+cropsnhextra.generators.largeScFruitTurbine.umv.name=UMV 大型超临界果浆涡轮
+cropsnhextra.generators.largeScFruitTurbine.uxv.name=UXV 大型超临界果浆涡轮
+cropsnhextra.generators.largeScFruitTurbine.max.name=MAX 大型超临界果浆涡轮
 cropsnhextra.recipe.plantbatterygenerator.lv=植物电池发电机 (LV)
 cropsnhextra.recipe.plantbatterygenerator.mv=植物电池发电机 (MV)
 cropsnhextra.recipe.plantbatterygenerator.hv=植物电池发电机 (HV)
 cropsnhextra.recipe.plantbatterygenerator.ev=植物电池发电机 (EV)
 cropsnhextra.recipe.plantbatterygenerator.iv=植物电池发电机 (IV)
-cropsnhextra.recipe.plantbatterygenerator.luv=植物电池发电机 (LuV)
-cropsnhextra.recipe.plantbatterygenerator.zpm=植物电池发电机 (ZPM)
-cropsnhextra.recipe.plantbatterygenerator.uv=植物电池发电机 (UV)
