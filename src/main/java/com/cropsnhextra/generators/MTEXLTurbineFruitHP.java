@@ -36,6 +36,15 @@ import gtPlusPlus.core.util.math.MathUtils;
  * lowest tier among the burned fluids in the current tick. The superheated fruit juice counts as the highest tier (UEV).
  *
  * <p>
+ * While running it also outputs normal fruit juice ({@code cropsnhextra.normalFruitJuice}) one to one, which is burned
+ * by the XL fruit juice turbine (HV .. LuV).
+ *
+ * <p>
+ * Only one kind of juice may be present in the input hatches at a time. When several kinds of juice are present, the
+ * turbine does not work and the controller GUI reports {@link FruitTurbineHelper#MULTIPLE_JUICES_FAILURE_KEY}; the
+ * turbine has to be restarted with a soft hammer after the extra juice is cleared.
+ *
+ * <p>
  * {@code MTEXLTurbineBase.fluidIntoPower} is package-private, so the fuel handling cannot be overridden directly. This
  * class overrides the public {@code checkProcessing()} with the copied base logic and computes the power in
  * {@link #fruitFluidIntoPower(ArrayList, TurbineStatCalculator)}.
@@ -75,6 +84,7 @@ public class MTEXLTurbineFruitHP extends MTEXLTurbineHPSteam {
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.1"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbineHP.tooltip.1"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.3"))
+            .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.4"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.2"))
             .toolTipFinisher();
         return tt;
@@ -98,12 +108,19 @@ public class MTEXLTurbineFruitHP extends MTEXLTurbineHPSteam {
             }
             TurbineStatCalculator stat = new TurbineStatCalculator((MetaGeneratedTool) turbine.getItem(), turbine);
             if (!fluids.isEmpty()) {
+                if (FruitTurbineHelper.countJuiceKinds(fluids) > 1) {
+                    lEUt = 0;
+                    mEfficiency = 0;
+                    stopMachine(ShutDownReasonRegistry.NONE);
+                    return SimpleCheckRecipeResult.ofFailure(FruitTurbineHelper.MULTIPLE_JUICES_FAILURE_KEY);
+                }
                 int capTier = FruitTurbineHelper.resolveOutputCapTier(
                     fluids,
                     computeRealOptFlow(stat),
                     MIN_VOLTAGE_INDEX,
                     MAX_VOLTAGE_INDEX,
-                    MAX_VOLTAGE_INDEX);
+                    MAX_VOLTAGE_INDEX,
+                    -1);
                 if (capTier >= 0 && !FruitTurbineHelper
                     .dynamosWithinOutputRange(mDynamoHatches, mExoticDynamoHatches, MIN_VOLTAGE_INDEX, capTier)) {
                     lEUt = 0;
@@ -193,6 +210,8 @@ public class MTEXLTurbineFruitHP extends MTEXLTurbineHPSteam {
         if (totalFlow <= 0) {
             return 0L;
         }
+        addOutputPartial(
+            com.cropsnhextra.utility.ExtraBatteryBerryFluids.getNormalJuiceStack(totalFlow));
         long power = (long) totalFlow;
         float efficiency = looseFit ? aTurbineStats.getLooseSteamEfficiency() : aTurbineStats.getSteamEfficiency();
         if ((double) totalFlow != realOptFlow) {

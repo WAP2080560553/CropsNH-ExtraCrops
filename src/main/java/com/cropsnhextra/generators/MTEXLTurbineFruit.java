@@ -14,6 +14,7 @@ import gregtech.api.items.MetaGeneratedTool;
 import gregtech.api.recipe.check.CheckRecipeResult;
 import gregtech.api.recipe.check.CheckRecipeResultRegistry;
 import gregtech.api.recipe.check.SimpleCheckRecipeResult;
+import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.TurbineStatCalculator;
@@ -31,9 +32,19 @@ import gtPlusPlus.core.util.math.MathUtils;
  * copied XL steam turbine.
  *
  * <p>
+ * It also burns the normal fruit juice ({@code cropsnhextra.normalFruitJuice}) produced one to one by the XL high
+ * pressure fruit juice turbine; the normal fruit juice counts as the highest tier (LuV). While running it outputs plain
+ * water at 160:1 (one mB of water per 160 mB of juice).
+ *
+ * <p>
  * The burned juice tier caps the output voltage: every installed dynamo hatch must output at least HV and at most the
  * lowest tier among the juices burned in the current tick. A higher tier juice is downward compatible (a LuV juice can
  * run an HV, EV, IV or LuV dynamo), a lower tier juice only allows its own tier (an HV juice only allows an HV dynamo).
+ *
+ * <p>
+ * Only one kind of juice may be present in the input hatches at a time. When several kinds of juice are present, the
+ * turbine does not work and the controller GUI reports {@link FruitTurbineHelper#MULTIPLE_JUICES_FAILURE_KEY}; the
+ * turbine has to be restarted with a soft hammer after the extra juice is cleared.
  *
  * <p>
  * {@code MTEXLTurbineBase.fluidIntoPower} is package-private, so the fuel handling cannot be overridden directly. This
@@ -49,6 +60,9 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
     public static final int MIN_VOLTAGE_INDEX = VoltageIndex.HV;
     /** The highest voltage tier this turbine burns and outputs (LuV). */
     public static final int MAX_VOLTAGE_INDEX = VoltageIndex.LuV;
+
+    /** Accumulated water remainder, in mB, for the 160:1 plain water output. */
+    private float waterRemainder;
 
     public MTEXLTurbineFruit(int aID) {
         super(aID, "cropsnhextra.xlturbinefruit", "XL Fruit Juice Turbine");
@@ -73,7 +87,9 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
         MultiblockTooltipBuilder tt = new MultiblockTooltipBuilder();
         tt.addMachineType(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.machineType"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.1"))
+            .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.xlFruitTurbine.tooltip.1"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.3"))
+            .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.4"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.2"))
             .toolTipFinisher();
         return tt;
@@ -97,8 +113,20 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
             }
             TurbineStatCalculator stat = new TurbineStatCalculator((MetaGeneratedTool) turbine.getItem(), turbine);
             if (!fluids.isEmpty()) {
+                if (FruitTurbineHelper.countJuiceKinds(fluids) > 1) {
+                    lEUt = 0;
+                    mEfficiency = 0;
+                    stopMachine(ShutDownReasonRegistry.NONE);
+                    return SimpleCheckRecipeResult.ofFailure(FruitTurbineHelper.MULTIPLE_JUICES_FAILURE_KEY);
+                }
                 int capTier = FruitTurbineHelper
-                    .resolveOutputCapTier(fluids, computeRealOptFlow(stat), MIN_VOLTAGE_INDEX, MAX_VOLTAGE_INDEX, -1);
+                    .resolveOutputCapTier(
+                        fluids,
+                        computeRealOptFlow(stat),
+                        MIN_VOLTAGE_INDEX,
+                        MAX_VOLTAGE_INDEX,
+                        -1,
+                        MAX_VOLTAGE_INDEX);
                 if (capTier >= 0 && !FruitTurbineHelper
                     .dynamosWithinOutputRange(mDynamoHatches, mExoticDynamoHatches, MIN_VOLTAGE_INDEX, capTier)) {
                     lEUt = 0;
@@ -155,7 +183,8 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
 
     /**
      * The copied XL steam turbine fuel calculation, burning the battery berry juice of any voltage tier in the
-     * HV .. LuV range, with the rotor efficiency raised by 25 %.
+     * HV .. LuV range and the normal fruit juice, with the rotor efficiency raised by 25 %. While burning it outputs
+     * plain water at 160:1.
      */
     protected long fruitFluidIntoPower(ArrayList<FluidStack> aFluids, TurbineStatCalculator aTurbineStats) {
         if (aFluids.size() == 0) {
@@ -173,7 +202,8 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
                 continue;
             }
             int tier = FruitTurbineHelper.juiceVoltageIndex(fs.getFluid());
-            if (tier < MIN_VOLTAGE_INDEX || tier > MAX_VOLTAGE_INDEX) {
+            boolean isNormal = FruitTurbineHelper.isNormalJuice(fs.getFluid());
+            if ((tier < MIN_VOLTAGE_INDEX || tier > MAX_VOLTAGE_INDEX) && !isNormal) {
                 continue;
             }
             int consumed = Math.min(fs.amount, optFlowLeft);
@@ -187,6 +217,10 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
         }
         if (totalFlow <= 0) {
             return 0L;
+        }
+        int waterAmount = accumulateWater(totalFlow / 160.0f);
+        if (waterAmount > 0) {
+            addOutputPartial(GTModHandler.getWater(waterAmount));
         }
         long power = (long) ((float) totalFlow * 0.5f);
         if ((double) totalFlow != realOptFlow) {
@@ -206,5 +240,13 @@ public class MTEXLTurbineFruit extends MTEXLTurbineSteam {
                     * ROTOR_EFFICIENCY_BONUS));
         }
         return power;
+    }
+
+    /** Accumulates the fractional water remainder and returns the whole mB of water produced this tick. */
+    private int accumulateWater(float aAmount) {
+        waterRemainder += aAmount;
+        int whole = (int) waterRemainder;
+        waterRemainder -= whole;
+        return whole;
     }
 }

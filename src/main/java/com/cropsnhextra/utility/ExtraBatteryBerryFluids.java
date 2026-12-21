@@ -17,6 +17,10 @@ import com.cropsnhextra.reference.ExtraReference;
  * There is also a single superheated fruit juice fluid ({@code cropsnhextra.superheatedFruitJuice}), produced by the
  * large supercritical fruit juice turbine from its own voltage tier's juice and burned by the XL high pressure fruit
  * juice turbine.
+ *
+ * <p>
+ * The XL high pressure fruit juice turbine also produces a single normal fruit juice fluid
+ * ({@code cropsnhextra.normalFruitJuice}) one to one, which is burned by the XL fruit juice turbine (HV .. LuV).
  */
 public final class ExtraBatteryBerryFluids {
 
@@ -29,9 +33,14 @@ public final class ExtraBatteryBerryFluids {
     public static final String SUPERHEATED_JUICE_NAME = ExtraReference.MOD_ID + ".superheatedFruitJuice";
     /** Colour of the superheated fruit juice (orange red). */
     private static final int SUPERHEATED_JUICE_COLOR = 0xFF4500;
+    /** Registry name of the single normal fruit juice fluid. */
+    public static final String NORMAL_JUICE_NAME = ExtraReference.MOD_ID + ".normalFruitJuice";
+    /** Colour of the normal fruit juice (amber). */
+    private static final int NORMAL_JUICE_COLOR = 0xFFC107;
 
     private static final Fluid[] FLUIDS = new Fluid[TIER_COUNT];
     private static Fluid superheatedJuice;
+    private static Fluid normalJuice;
 
     private ExtraBatteryBerryFluids() {}
 
@@ -42,6 +51,7 @@ public final class ExtraBatteryBerryFluids {
             FLUIDS[i] = new BatteryBerryFluid(name, ExtraCropBaseBatteryBerry.tierColor(voltageIndex));
         }
         superheatedJuice = new BatteryBerryFluid(SUPERHEATED_JUICE_NAME, SUPERHEATED_JUICE_COLOR);
+        normalJuice = new BatteryBerryFluid(NORMAL_JUICE_NAME, NORMAL_JUICE_COLOR);
     }
 
     /** The battery berry juice fluid of {@code voltageIndex} (LV .. MAX). */
@@ -62,6 +72,16 @@ public final class ExtraBatteryBerryFluids {
     /** A stack of {@code amount} mB of the superheated fruit juice. */
     public static FluidStack getSuperheatedJuiceStack(int amount) {
         return new FluidStack(superheatedJuice, amount);
+    }
+
+    /** The single normal fruit juice fluid produced by the XL high pressure fruit juice turbine. */
+    public static Fluid getNormalJuice() {
+        return normalJuice;
+    }
+
+    /** A stack of {@code amount} mB of the normal fruit juice. */
+    public static FluidStack getNormalJuiceStack(int amount) {
+        return new FluidStack(normalJuice, amount);
     }
 
     /** The lower-case voltage tier name used in registry names and lang keys (e.g. {@code lv}, {@code zpm}). */

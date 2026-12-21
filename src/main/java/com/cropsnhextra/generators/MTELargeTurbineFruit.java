@@ -35,6 +35,11 @@ import gregtech.common.tileentities.machines.multi.turbines.MTELargeTurbineSCSte
  * The burned juice tier caps the output voltage: every installed dynamo hatch must output at least UIV and at most the
  * lowest tier among the juices burned in the current tick. A higher tier juice is downward compatible, a lower tier
  * juice only allows its own tier.
+ *
+ * <p>
+ * Only one kind of juice may be present in the input hatches at a time. When several kinds of juice are present, the
+ * turbine does not work and the controller GUI reports {@link FruitTurbineHelper#MULTIPLE_JUICES_FAILURE_KEY}; the
+ * turbine has to be restarted with a soft hammer after the extra juice is cleared.
  */
 public class MTELargeTurbineFruit extends MTELargeTurbineSCSteam {
 
@@ -71,6 +76,7 @@ public class MTELargeTurbineFruit extends MTELargeTurbineSCSteam {
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.1"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.largeScFruitTurbine.tooltip.1"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.3"))
+            .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.4"))
             .addInfo(StatCollector.translateToLocal("cropsnhextra.generators.fruitTurbine.tooltip.2"))
             .toolTipFinisher();
         return tt;
@@ -91,6 +97,12 @@ public class MTELargeTurbineFruit extends MTELargeTurbineSCSteam {
         TurbineStatCalculator stat = new TurbineStatCalculator((MetaGeneratedTool) stack.getItem(), stack);
         ArrayList<FluidStack> fluids = getStoredFluids();
         if (!fluids.isEmpty()) {
+            if (FruitTurbineHelper.countJuiceKinds(fluids) > 1) {
+                lEUt = 0;
+                mEfficiency = 0;
+                stopMachine(ShutDownReasonRegistry.NONE);
+                return SimpleCheckRecipeResult.ofFailure(FruitTurbineHelper.MULTIPLE_JUICES_FAILURE_KEY);
+            }
             if (baseEff == 0 || optFlow == 0 || counter >= 512
                 || getBaseMetaTileEntity().hasWorkJustBeenEnabled()
                 || getBaseMetaTileEntity().hasInventoryBeenModified()) {
@@ -108,7 +120,7 @@ public class MTELargeTurbineFruit extends MTELargeTurbineSCSteam {
             }
             double realOptFlow = (double) (looseFit ? stat.getOptimalLooseSteamFlow() : stat.getOptimalSteamFlow());
             int capTier = FruitTurbineHelper
-                .resolveOutputCapTier(fluids, realOptFlow, MIN_VOLTAGE_INDEX, MAX_VOLTAGE_INDEX, -1);
+                .resolveOutputCapTier(fluids, realOptFlow, MIN_VOLTAGE_INDEX, MAX_VOLTAGE_INDEX, -1, -1);
             if (capTier >= 0 && !FruitTurbineHelper
                 .dynamosWithinOutputRange(mDynamoHatches, mExoticDynamoHatches, MIN_VOLTAGE_INDEX, capTier)) {
                 lEUt = 0;
