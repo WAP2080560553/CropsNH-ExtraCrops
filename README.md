@@ -308,11 +308,11 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，所以下一次发布用 `0.2.2-GTNH`，之后 `0.2.3` … `0.2.9`、`0.3.0` … 依次类推；jar 名字和 release 标签始终与版本号一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` 已发布，下一次发布用 `0.2.3-GTNH`，之后 `0.2.4` … `0.2.9`、`0.3.0` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
-LGPL-3.0，和 CropsNH 一致。这个模组只调用 CropsNH 的公开 API，没有复制它的源码。
+MITNC-1.0（MIT + NO CLAUDE），见 [LICENSE](LICENSE) 与 [the-shop/mitnc](https://github.com/the-shop/mitnc)。这是基于 MIT 的源码可用（source-available）许可：除 Anthropic, PBC 及其关联方、代理与自动化系统外，任何人都可以自由使用、修改、合并、发布、分发、再许可和销售；Anthropic 被明确排除，所有文本与数据挖掘权利均予保留。这个模组只调用 CropsNH 的公开 API，没有复制它的源码；CropsNH 本身仍为 LGPL-3.0。
 
 ---
 
@@ -617,11 +617,11 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 
 ### Versioning
 
-`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`, so the next release is `0.2.2-GTNH`, then `0.2.3` … `0.2.9`, `0.3.0`, and so on; the jar name and the release tag always match the version.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` is released, so the next release is `0.2.3-GTNH`, then `0.2.4` … `0.2.9`, `0.3.0`, and so on; the jar name and the release tag always match the version.
 
 ### License
 
-LGPL-3.0, matching CropsNH. This addon calls the base mod's public API only; no base mod source was copied.
+MITNC-1.0 (MIT + NO CLAUDE), see [LICENSE](LICENSE) and [the-shop/mitnc](https://github.com/the-shop/mitnc). It is a source-available license derived from MIT: everyone except Anthropic, PBC, its affiliates, agents and automated systems may freely use, copy, modify, merge, publish, distribute, sublicense and sell the work; Anthropic is explicitly excluded and all text-and-data-mining rights are reserved. This addon calls the base mod's public API only; no base mod source was copied. CropsNH itself remains LGPL-3.0.
 
 ### Building
 

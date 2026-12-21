@@ -117,6 +117,10 @@ tasks.processResources.configure {
     filesMatching('mcmod.info') {
         expand('version': displayVersion, 'mcversion': '1.7.10')
     }
+    // Ship the license with the jar so every copy carries the notice and the exclusion clause.
+    from(rootProject.file('LICENSE')) {
+        into ''
+    }
 }
 
 tasks.named('jar').configure {
