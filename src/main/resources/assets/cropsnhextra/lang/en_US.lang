@@ -380,6 +380,11 @@ cropsnh_growthReq.subSoil.infinityCatalyst=Needs a block of infinity catalyst un
 # Thaumcraft aura node and moon phase requirements added by this addon (0.0.16)
 cropsnhextra_growthReq.nodeRange=Needs a Thaumcraft aura node within %s blocks
 cropsnhextra_growthReq.nodeRange.nei=Node within %s blocks
+
+# Battery berry sub-soil requirement (0.2.9)
+cropsnhextra_growthReq.batteryBox=Needs a %s Battery Buffer directly below the soil to grow
+cropsnhextra_growthReq.batteryBox.nei=Battery Buffer below the soil: %s
+
 cropsnhextra_breedingReq.nodeRange=Must be bred within %s blocks of a Thaumcraft aura node
 cropsnhextra_breedingReq.moonPhase=Can only be bred during: %s - %s
 cropsnhextra_moonPhase.full=Full Moon

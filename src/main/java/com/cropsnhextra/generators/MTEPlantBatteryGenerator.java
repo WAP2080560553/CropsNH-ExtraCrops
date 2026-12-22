@@ -27,6 +27,7 @@ import gregtech.api.render.TextureFactory;
  * item) of its own voltage tier: every tier has its own fuel recipe map. The efficiency drops as the tier rises (200 %
  * at LV down to 40 % at IV).
  */
+@IMetaTileEntity.SkipGenerateDescription
 public class MTEPlantBatteryGenerator extends MTEBasicGenerator {
 
     private final int voltageIndex;

@@ -81,11 +81,16 @@ jobs:
           path: ${{ steps.jar.outputs.path }}
 
       - name: Create release
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${{ steps.version.outputs.version }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERIFY="--target ${GITHUB_SHA}"
+          else
+            VERIFY="--verify-tag"
+          fi
           NOTES="docs/release-notes/${TAG}.md"
           if [ ! -f "$NOTES" ]; then
             echo "missing release notes: $NOTES" >&2
@@ -97,4 +102,4 @@ jobs:
             "build/libs/CropsNH-ExtraCrops-1.7.10-${TAG}-sources.jar" \
             --title "v${TAG} — CropsNH额外作物" \
             --notes-file "$NOTES" \
-            --verify-tag
+            $VERIFY

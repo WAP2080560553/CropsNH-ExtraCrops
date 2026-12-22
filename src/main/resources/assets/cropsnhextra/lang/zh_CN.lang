@@ -377,6 +377,11 @@ cropsnh_growthReq.subSoil.infinityCatalyst=下方需要无尽催化剂块才能�
 # 0.0.16 神秘时代灵气节点与月相需求
 cropsnhextra_growthReq.nodeRange=需要 %s 格内有神秘时代灵气节点
 cropsnhextra_growthReq.nodeRange.nei=%s 格内需要灵气节点
+
+# 0.2.9 电池浆果底土需求
+cropsnhextra_growthReq.batteryBox=需要在泥土下方放置 %s 电池箱才能生长
+cropsnhextra_growthReq.batteryBox.nei=泥土下方需要：%s 电池箱
+
 cropsnhextra_breedingReq.nodeRange=必须在 %s 格内有神秘时代灵气节点的位置杂交
 cropsnhextra_breedingReq.moonPhase=只能在以下月相期间杂交：%s - %s
 cropsnhextra_moonPhase.full=满月

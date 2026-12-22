@@ -2,13 +2,14 @@ package com.cropsnhextra.crops.abstracts;
 
 import java.awt.Color;
 
-import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
 import com.cropsnhextra.crops.ExtraCropCard;
 import com.cropsnhextra.crops.ExtraSoils;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariant;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
+import com.cropsnhextra.farming.requirements.BatteryBoxGrowthRequirement;
+import com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes;
 import com.gtnewhorizon.cropsnh.api.ICropStickTile;
 import com.gtnewhorizon.cropsnh.api.ISoilList;
 import com.gtnewhorizon.cropsnh.tileentity.TileEntityCropSticks;
@@ -21,10 +22,10 @@ import gregtech.api.enums.VoltageIndex;
  *
  * <p>
  * Every voltage tier from LV to MAX has its own battery berry, named after the battery berry item it drops. The crops
- * can only be planted on a GregTech battery buffer of the same voltage tier (see
- * {@link ExtraSoils#getBatteryBoxSoil(int)}). Their harvest yield is scaled by the battery buffer they stand on: the
- * buffer's side length (1x1..4x4) multiplies the drop count, and every voltage tier above ULV adds 10% (LV x1.1, ...,
- * MAX x2.4).
+ * grow on plain dirt/grass; a GregTech battery buffer of the same voltage tier must sit directly below the soil (two
+ * blocks below the crop stick) for the crop to grow (see {@link BatteryBoxGrowthRequirement}). Their harvest yield is
+ * scaled by that battery buffer: the buffer's side length (1x1..4x4) multiplies the drop count, and every voltage tier
+ * above ULV adds 10% (LV x1.1, ..., MAX x2.4).
  *
  * <p>
  * The crop's own voltage tier decides which battery berry the crop drops and which battery the breeder and the seed
@@ -59,6 +60,7 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
         super(id, new Color(TIER_COLORS[voltageIndex]), new Color(lighten(TIER_COLORS[voltageIndex])));
         this.voltageIndex = voltageIndex;
         this.setMachineBreedingTier(voltageIndex);
+        this.addGrowthRequirement(new BatteryBoxGrowthRequirement(voltageIndex));
         this.addDrop(berryForTier(voltageIndex).get(BASE_DROP_AMOUNT), DROP_CHANCE);
         // The seed generator matches its catalyst stack strictly by NBT, so it consumes the empty hull/capacitor
         // instead of a battery that may carry a GT.ItemCharge tag once it has been charged.
@@ -77,7 +79,7 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
 
     @Override
     public ISoilList getSoilTypes() {
-        return ExtraSoils.getBatteryBoxSoil(this.voltageIndex);
+        return CropsNHSoilTypes.dirtGrass;
     }
 
     /** The GT voltage tier colour of {@code voltageIndex} (0 = ULV .. 14 = MAX) as an RGB int. */
@@ -90,12 +92,9 @@ public abstract class ExtraCropBaseBatteryBerry extends ExtraCropCard {
         float multiplier = 1.0f;
         if (te instanceof TileEntityCropSticks) {
             TileEntityCropSticks tile = (TileEntityCropSticks) te;
-            Block below = tile.getWorldObj()
-                .getBlock(tile.xCoord, tile.yCoord - 1, tile.zCoord);
-            int meta = tile.getWorldObj()
-                .getBlockMetadata(tile.xCoord, tile.yCoord - 1, tile.zCoord);
-            int size = ExtraSoils.getBufferSize(below, meta);
-            int tier = ExtraSoils.getBufferVoltageTier(below, meta);
+            int bufferID = ExtraSoils.getBatteryBufferID(tile.getWorldObj(), tile.xCoord, tile.yCoord - 2, tile.zCoord);
+            int size = ExtraSoils.getBufferSize(bufferID);
+            int tier = ExtraSoils.getBufferVoltageTier(bufferID);
             if (size > 0 && tier >= 0) {
                 multiplier = size * (1.0f + BONUS_PER_VOLTAGE_TIER * tier);
             }

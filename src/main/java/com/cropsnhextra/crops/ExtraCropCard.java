@@ -8,6 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.IIcon;
 
+import com.cropsnhextra.farming.requirements.BatteryBoxGrowthRequirement;
 import com.cropsnhextra.reference.ExtraReference;
 import com.gtnewhorizon.cropsnh.api.CropCard;
 import com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes;
@@ -220,8 +221,12 @@ public abstract class ExtraCropCard extends CropCard {
         if (useCache && this.cachedSubSoils != null) return this.cachedSubSoils;
         List<ItemStack> stacks = new java.util.ArrayList<>();
         for (IGrowthRequirement req : this.growthRequirements) {
-            if (!(req instanceof SubSoilRequirement)) continue;
-            stacks.addAll(((SubSoilRequirement) req).getItemsForNEI());
+            if (req instanceof SubSoilRequirement) {
+                stacks.addAll(((SubSoilRequirement) req).getItemsForNEI());
+            } else if (req instanceof BatteryBoxGrowthRequirement) {
+                stacks.addAll(
+                    ExtraSoils.getBatteryBufferItems(((BatteryBoxGrowthRequirement) req).getVoltageIndex()));
+            }
         }
         CropsNHUtils.deduplicateItemList(stacks);
         return this.cachedSubSoils = stacks;
