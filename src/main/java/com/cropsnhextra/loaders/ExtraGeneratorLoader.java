@@ -22,6 +22,7 @@ import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMapBuilder;
 import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.recipe.maps.FuelBackend;
+import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipeConstants;
 import gtPlusPlus.core.material.MaterialsAlloy;
@@ -68,6 +69,14 @@ import net.minecraft.item.ItemStack;
  * after the items and fluids exist. {@link #postInit()} also copies the GregTech assembler recipe of each parent
  * steam turbine (XL steam turbine, XL high pressure steam turbine and large supercritical steam turbine) with one
  * oil berry added to the inputs; the duration and EU/t of the original recipes are kept unchanged.
+ * <p>
+ * The five single-block generators get a crafting-table recipe each, balanced between the GregTech single-block
+ * diesel generator recipe ({@code PCP / EME / GWG}: piston + gear) and the GregTech single-block steam turbine recipe
+ * ({@code PCP / RMR / EWE}: pipe + rotor): the top row keeps the diesel generator's piston and circuit, the middle row
+ * keeps the steam turbine's rotor around the hull, and the bottom row keeps the shared motor and cable. The diesel
+ * generator's gear and the steam turbine's pipe are dropped, so the cost sits between the two references. Materials
+ * follow GregTech's own tier progression: LV .. HV from the steam turbine / diesel generator recipes, EV and IV from the
+ * gas turbine recipe (the only GregTech single-block generator line that reaches those tiers).
  */
 public final class ExtraGeneratorLoader {
 
@@ -83,6 +92,7 @@ public final class ExtraGeneratorLoader {
 
     private static final int FUEL_MAP_COUNT = LAST_SINGLE_BLOCK_VOLTAGE_INDEX - FIRST_SINGLE_BLOCK_VOLTAGE_INDEX + 1;
     private static final RecipeMap<FuelBackend>[] FUEL_MAPS = new RecipeMap[FUEL_MAP_COUNT];
+    private static final MTEPlantBatteryGenerator[] SINGLE_BLOCK_GENERATORS = new MTEPlantBatteryGenerator[FUEL_MAP_COUNT];
 
     private static MTEXLTurbineFruit xlTurbineFruit;
     private static MTEXLTurbineFruitHP xlTurbineFruitHP;
@@ -94,7 +104,9 @@ public final class ExtraGeneratorLoader {
         createFuelMaps();
         int id = FIRST_META_TILE_ENTITY_ID;
         for (int voltageIndex = FIRST_SINGLE_BLOCK_VOLTAGE_INDEX; voltageIndex <= LAST_SINGLE_BLOCK_VOLTAGE_INDEX; voltageIndex++) {
-            new MTEPlantBatteryGenerator(id++, voltageIndex);
+            SINGLE_BLOCK_GENERATORS[voltageIndex - FIRST_SINGLE_BLOCK_VOLTAGE_INDEX] = new MTEPlantBatteryGenerator(
+                id++,
+                voltageIndex);
         }
         xlTurbineFruit = new MTEXLTurbineFruit(id++);
         xlTurbineFruitHP = new MTEXLTurbineFruitHP(id++);
@@ -103,6 +115,7 @@ public final class ExtraGeneratorLoader {
 
     public static void postInit() {
         registerFuelRecipes();
+        registerSingleBlockCraftingRecipes();
         registerAssemblerRecipes();
     }
 
@@ -157,6 +170,78 @@ public final class ExtraGeneratorLoader {
                 .metadata(GTRecipeConstants.FUEL_VALUE, solidValue)
                 .addTo(map);
         }
+    }
+
+    /**
+     * Crafting-table recipes of the single-block generators, balanced between the GregTech diesel generator recipe
+     * ({@code PCP / EME / GWG}) and the GregTech steam turbine recipe ({@code PCP / RMR / EWE}):
+     *
+     * <pre>
+     * P C P    P = Electric Piston (diesel generator side)
+     * R M R    R = rotor           (steam turbine side)
+     * E W E    E = Electric Motor, W = cableGt01 (shared)
+     * </pre>
+     *
+     * <p>
+     * {@code C} is the tier's circuit and {@code M} the tier's hull. The gear of the diesel recipe and the pipe of the
+     * steam recipe are dropped. Materials: LV .. HV follow the steam turbine / diesel generator recipes, EV and IV follow
+     * the gas turbine recipe.
+     */
+    private static void registerSingleBlockCraftingRecipes() {
+        // LV: Tin rotor / Tin cable.
+        registerSingleBlockCraftingRecipe(
+            VoltageIndex.LV,
+            ItemList.Electric_Piston_LV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LV, 1),
+            GTOreDictUnificator.get(OrePrefixes.rotor, Materials.Tin, 1),
+            ItemList.Hull_LV.get(1),
+            ItemList.Electric_Motor_LV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Tin, 1));
+        // MV: Bronze rotor / AnyCopper cable.
+        registerSingleBlockCraftingRecipe(
+            VoltageIndex.MV,
+            ItemList.Electric_Piston_MV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.circuit, Materials.MV, 1),
+            GTOreDictUnificator.get(OrePrefixes.rotor, Materials.Bronze, 1),
+            ItemList.Hull_MV.get(1),
+            ItemList.Electric_Motor_MV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.AnyCopper, 1));
+        // HV: Steel rotor / Gold cable.
+        registerSingleBlockCraftingRecipe(
+            VoltageIndex.HV,
+            ItemList.Electric_Piston_HV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.circuit, Materials.HV, 1),
+            GTOreDictUnificator.get(OrePrefixes.rotor, Materials.Steel, 1),
+            ItemList.Hull_HV.get(1),
+            ItemList.Electric_Motor_HV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Gold, 1));
+        // EV: Titanium rotor / Aluminium cable (gas turbine materials).
+        registerSingleBlockCraftingRecipe(
+            VoltageIndex.EV,
+            ItemList.Electric_Piston_EV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.circuit, Materials.EV, 1),
+            GTOreDictUnificator.get(OrePrefixes.rotor, Materials.Titanium, 1),
+            ItemList.Hull_EV.get(1),
+            ItemList.Electric_Motor_EV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Aluminium, 1));
+        // IV: TungstenSteel rotor / Tungsten cable (gas turbine materials).
+        registerSingleBlockCraftingRecipe(
+            VoltageIndex.IV,
+            ItemList.Electric_Piston_IV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.circuit, Materials.IV, 1),
+            GTOreDictUnificator.get(OrePrefixes.rotor, Materials.TungstenSteel, 1),
+            ItemList.Hull_IV.get(1),
+            ItemList.Electric_Motor_IV.get(1),
+            GTOreDictUnificator.get(OrePrefixes.cableGt01, Materials.Tungsten, 1));
+    }
+
+    private static void registerSingleBlockCraftingRecipe(int voltageIndex, ItemStack piston, ItemStack circuit,
+        ItemStack rotor, ItemStack hull, ItemStack motor, ItemStack cable) {
+        GTModHandler.addCraftingRecipe(
+            SINGLE_BLOCK_GENERATORS[voltageIndex - FIRST_SINGLE_BLOCK_VOLTAGE_INDEX].getStackForm(1),
+            GTModHandler.RecipeBits.BITS | GTModHandler.RecipeBits.DO_NOT_CHECK_FOR_COLLISIONS,
+            new Object[] { "PCP", "RMR", "EWE", 'P', piston, 'C', circuit, 'R', rotor, 'M', hull, 'E', motor, 'W',
+                cable });
     }
 
     /**
