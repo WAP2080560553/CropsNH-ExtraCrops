@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 110 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 110 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。
 
 [English](#english) | [中文](#中文)
 
@@ -285,6 +285,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
   - 特大果浆涡轮 HV~LuV（抄特大蒸汽涡轮 `MTEXLTurbineSteam`）：可烧 HV~LuV 任意等级果汁，每 mB 果汁 0.5 EU × 效率系数 × 转子效率 × 1.25；也可烧特大高压果浆涡轮产出的普通果浆汁（按最高等级 LuV 计算输出上限）；工作时每 160 mB 果汁产出 1 mB 普通水；
   - 特大高压果浆涡轮 ZPM~UEV（抄特大高压蒸汽涡轮 `MTEXLTurbineHPSteam`）：可烧 ZPM~UEV 任意等级果汁，每 mB 果汁 1 EU × 效率系数 × 转子效率 × 1.25，另可输入新增的过热果浆汁（`fluid.cropsnhextra.superheatedFruitJuice`，按最高等级 UEV 计算输出上限）；工作时按 1:1 产出普通果浆汁（`fluid.cropsnhextra.normalFruitJuice`，HV~LuV 涡轮可烧）；
   - 大型超临界果浆涡轮 UIV~MAX（抄大型超临界蒸汽涡轮 `MTELargeTurbineSCSteam`）：可烧 UIV~MAX 任意等级果汁，每 mB 果汁 1 EU × 效率系数 × 转子效率 × 1.25，并把等量果汁产出为过热果浆汁（1 mB 果汁 → 1 mB 过热果浆汁）。
+- **果浆涡轮组装机配方（0.2.7）**：三台果浆涡轮各复制其原版父类蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果；时长、电压、电路配置与熔融金属保持不变：特大果浆涡轮 = 特大蒸汽涡轮配方（`ItemList.SteamTurbine` + INCOLOY-DS 板 8/螺丝 16/齿轮 4 + EV 电路 8 + 石油浆果，配置电路 18，钛熔融 1152 mB，1200 tick，`TierEU.RECIPE_EV`）；特大高压果浆涡轮 = 特大高压蒸汽涡轮配方（`ItemList.HPSteamTurbine` + INCONEL-625 板 8/螺丝 16/齿轮 4 + IV 电路 8 + 石油浆果，配置电路 18，钨钢熔融 1152 mB，1200 tick，`TierEU.RECIPE_IV`）；大型超临界果浆涡轮 = 大型超临界蒸汽涡轮配方（marM200 板 2 + marCeM200 齿轮 2 + incoloy903 大型管道 2 + LuV 电路 2 + `ItemList.Hull_IV` + 石油浆果，300 tick，`TierEU.RECIPE_HV`）。
 - **贴图**：沿用石油浆果的植株轮廓，果肉使用 GT 电压等级颜色（LV 深绿、MV 金、HV 黄、EV 深灰、IV 蓝、LuV 粉紫、ZPM 青、UV 深绿、UHV 深红、UEV 深紫、UIV 深蓝、UMV 红、UXV 深红、MAX 白）；GT 给 LV/UV、UHV/UXV 两对等级相同的颜色，这两对用不同明度区分。电池浆果是独立的 materialLeaf 物品，物品贴图也由 `tools/make_berry_textures.py` 按同样的等级色生成，并经 `tools/check_berry_contrast.py` 校准到与其它所有浆果至少相距 50；电力固态方块（LV~IV 5 个）的贴图由 `tools/make_electric_solid_textures.py` 用原版石头贴图按等级颜色染色生成。
 
 
@@ -312,7 +313,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.2.6-GTNH` 已发布，下一次发布用 `0.2.7-GTNH`，之后 `0.2.7` … `0.2.9`、`0.3.0` … 依次类推；jar 名字和 release 标签始终与版本号一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.2.7-GTNH` 已发布，下一次发布用 `0.2.8-GTNH`，之后 `0.2.8` … `0.2.9`、`0.3.0` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
@@ -599,6 +600,7 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
   - HV~LuV XL Fruit Juice Turbine (copied from the XL steam turbine `MTEXLTurbineSteam`): burns any juice tier in HV~LuV, 0.5 EU per mB of juice x efficiency factor x rotor efficiency x 1.25; also burns the Normal Fruit Juice produced by the XL HP fruit juice turbine (counted as the highest tier LuV for the output cap); outputs 1 mB of plain water per 160 mB of juice while running;
   - ZPM~UEV XL High Pressure Fruit Juice Turbine (copied from the XL HP steam turbine `MTEXLTurbineHPSteam`): burns any juice tier in ZPM~UEV, 1 EU per mB of juice x efficiency factor x rotor efficiency x 1.25, additionally accepts the new Superheated Fruit Juice (`fluid.cropsnhextra.superheatedFruitJuice`, counted as the highest tier UEV for the output cap); outputs Normal Fruit Juice (`fluid.cropsnhextra.normalFruitJuice`, burnable by the HV~LuV turbine) one to one while running;
   - UIV~MAX Large Supercritical Fruit Juice Turbine (copied from the large SC steam turbine `MTELargeTurbineSCSteam`): burns any juice tier in UIV~MAX, 1 EU per mB of juice x efficiency factor x rotor efficiency x 1.25, and outputs an equal amount of Superheated Fruit Juice (1 mB juice -> 1 mB superheated juice).
+- **Fruit turbine assembler recipes (0.2.7)**: each of the three fruit juice turbines copies the assembler recipe of its parent steam turbine and adds one oil berry to the item inputs; duration, EU/t, circuit configuration and molten fluid stay unchanged: XL Fruit Juice Turbine = XL steam turbine recipe (`ItemList.SteamTurbine` + INCOLOY-DS plate 8 / screw 16 / gear 4 + EV circuit 8 + oil berry, circuit 18, 1152 mB molten Titanium, 1200 ticks, `TierEU.RECIPE_EV`); XL High Pressure Fruit Juice Turbine = XL HP steam turbine recipe (`ItemList.HPSteamTurbine` + INCONEL-625 plate 8 / screw 16 / gear 4 + IV circuit 8 + oil berry, circuit 18, 1152 mB molten TungstenSteel, 1200 ticks, `TierEU.RECIPE_IV`); Large Supercritical Fruit Juice Turbine = large SC steam turbine recipe (marM200 plate 2 + marCeM200 gear 2 + incoloy903 large pipe 2 + LuV circuit 2 + `ItemList.Hull_IV` + oil berry, 300 ticks, `TierEU.RECIPE_HV`).
 - **Textures**: the oil berry silhouette with the fruit in GT's voltage tier colours (LV dark green, MV gold, HV yellow, EV dark grey, IV blue, LuV light purple, ZPM aqua, UV dark green, UHV dark red, UEV dark purple, UIV dark blue, UMV red, UXV dark red, MAX white); the two pairs GT colours identically (LV/UV, UHV/UXV) are separated by lightness. The berries are their own materialLeaf items; their item sprites are generated by `tools/make_berry_textures.py` in the same tier colours and tuned with `tools/check_berry_contrast.py` so every berry is at least 50 away from every other. The solid electricity sprites (5 for LV~IV) are generated by `tools/make_electric_solid_textures.py` from vanilla's stone texture tinted with each tier colour.
 
 ### Requirements
@@ -625,7 +627,7 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 
 ### Versioning
 
-`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.2.6-GTNH` are released, so the next release is `0.2.7-GTNH`, then `0.2.8` … `0.2.9`, `0.3.0`, and so on; the jar name and the release tag always match the version.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.2.7-GTNH` are released, so the next release is `0.2.8-GTNH`, then `0.2.9`, `0.3.0`, and so on; the jar name and the release tag always match the version.
 
 ### License
 

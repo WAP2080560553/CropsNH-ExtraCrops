@@ -2,6 +2,7 @@ package com.cropsnhextra.loaders;
 
 import java.util.Locale;
 
+import com.gtnewhorizon.cropsnh.api.CropsNHItemList;
 import com.cropsnhextra.crops.ExtraSoils;
 import com.cropsnhextra.generators.MTELargeTurbineFruit;
 import com.cropsnhextra.generators.MTEXLTurbineFruit;
@@ -10,12 +11,21 @@ import com.cropsnhextra.generators.MTEPlantBatteryGenerator;
 import com.cropsnhextra.items.ExtraItems;
 import com.cropsnhextra.utility.ExtraBatteryBerryFluids;
 
+import goodgenerator.items.GGMaterial;
 import gregtech.api.enums.GTValues;
+import gregtech.api.enums.ItemList;
+import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
+import gregtech.api.enums.TierEU;
 import gregtech.api.enums.VoltageIndex;
 import gregtech.api.recipe.RecipeMap;
 import gregtech.api.recipe.RecipeMapBuilder;
+import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.recipe.maps.FuelBackend;
+import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTRecipeConstants;
+import gtPlusPlus.core.material.MaterialsAlloy;
+import net.minecraft.item.ItemStack;
 
 /**
  * Registers the plant battery generators and their fuel recipes.
@@ -55,7 +65,9 @@ import gregtech.api.util.GTRecipeConstants;
  * <p>
  * Registration timing: the meta tile entities must be constructed while GregTech's preload flag is set, so
  * {@link #preInit()} runs from the mod's preInit after GregTech's. The fuel recipes are added in {@link #postInit()}
- * after the items and fluids exist.
+ * after the items and fluids exist. {@link #postInit()} also copies the GregTech assembler recipe of each parent
+ * steam turbine (XL steam turbine, XL high pressure steam turbine and large supercritical steam turbine) with one
+ * oil berry added to the inputs; the duration and EU/t of the original recipes are kept unchanged.
  */
 public final class ExtraGeneratorLoader {
 
@@ -72,6 +84,10 @@ public final class ExtraGeneratorLoader {
     private static final int FUEL_MAP_COUNT = LAST_SINGLE_BLOCK_VOLTAGE_INDEX - FIRST_SINGLE_BLOCK_VOLTAGE_INDEX + 1;
     private static final RecipeMap<FuelBackend>[] FUEL_MAPS = new RecipeMap[FUEL_MAP_COUNT];
 
+    private static MTEXLTurbineFruit xlTurbineFruit;
+    private static MTEXLTurbineFruitHP xlTurbineFruitHP;
+    private static MTELargeTurbineFruit largeTurbineFruit;
+
     private ExtraGeneratorLoader() {}
 
     public static void preInit() {
@@ -80,13 +96,14 @@ public final class ExtraGeneratorLoader {
         for (int voltageIndex = FIRST_SINGLE_BLOCK_VOLTAGE_INDEX; voltageIndex <= LAST_SINGLE_BLOCK_VOLTAGE_INDEX; voltageIndex++) {
             new MTEPlantBatteryGenerator(id++, voltageIndex);
         }
-        new MTEXLTurbineFruit(id++);
-        new MTEXLTurbineFruitHP(id++);
-        new MTELargeTurbineFruit(id++);
+        xlTurbineFruit = new MTEXLTurbineFruit(id++);
+        xlTurbineFruitHP = new MTEXLTurbineFruitHP(id++);
+        largeTurbineFruit = new MTELargeTurbineFruit(id++);
     }
 
     public static void postInit() {
         registerFuelRecipes();
+        registerAssemblerRecipes();
     }
 
     @SuppressWarnings("unchecked")
@@ -140,5 +157,59 @@ public final class ExtraGeneratorLoader {
                 .metadata(GTRecipeConstants.FUEL_VALUE, solidValue)
                 .addTo(map);
         }
+    }
+
+    /**
+     * Copies the GregTech assembler recipe of each parent steam turbine and adds one oil berry to the item inputs. The
+     * duration, EU/t, circuit configuration and molten fluid stay identical to the original recipe.
+     */
+    private static void registerAssemblerRecipes() {
+        ItemStack oilBerry = CropsNHItemList.oilBerry.get(1);
+
+        // XL steam turbine -> XL steam fruit juice turbine.
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.SteamTurbine.get(1),
+                MaterialsAlloy.INCOLOY_DS.getPlate(8),
+                MaterialsAlloy.INCOLOY_DS.getScrew(16),
+                MaterialsAlloy.INCOLOY_DS.getGear(4),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.EV, 8),
+                oilBerry)
+            .circuit(18)
+            .itemOutputs(xlTurbineFruit.getStackForm(1))
+            .fluidInputs(Materials.Titanium.getMolten(1152))
+            .duration(1200)
+            .eut(TierEU.RECIPE_EV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        // XL high pressure steam turbine -> XL high pressure fruit juice turbine.
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                ItemList.HPSteamTurbine.get(1),
+                MaterialsAlloy.INCONEL_625.getPlate(8),
+                MaterialsAlloy.INCONEL_625.getScrew(16),
+                MaterialsAlloy.INCONEL_625.getGear(4),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.IV, 8),
+                oilBerry)
+            .circuit(18)
+            .itemOutputs(xlTurbineFruitHP.getStackForm(1))
+            .fluidInputs(Materials.TungstenSteel.getMolten(1152))
+            .duration(1200)
+            .eut(TierEU.RECIPE_IV)
+            .addTo(RecipeMaps.assemblerRecipes);
+
+        // Large supercritical steam turbine -> large supercritical fruit juice turbine.
+        GTValues.RA.stdBuilder()
+            .itemInputs(
+                GGMaterial.marM200.get(OrePrefixes.plate, 2),
+                GGMaterial.marCeM200.get(OrePrefixes.gearGt, 2),
+                GGMaterial.incoloy903.get(OrePrefixes.pipeLarge, 2),
+                GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LuV, 2),
+                ItemList.Hull_IV.get(1),
+                oilBerry)
+            .itemOutputs(largeTurbineFruit.getStackForm(1))
+            .duration(300)
+            .eut(TierEU.RECIPE_HV)
+            .addTo(RecipeMaps.assemblerRecipes);
     }
 }
