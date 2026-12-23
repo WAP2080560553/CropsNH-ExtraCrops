@@ -73,6 +73,7 @@ import com.cropsnhextra.crops.gems.CropJade;
 import com.cropsnhextra.crops.gems.CropOpal;
 import com.cropsnhextra.crops.gems.CropTopaz;
 import com.cropsnhextra.crops.items.CropLapotron;
+import com.cropsnhextra.crops.items.CropLargeBlackLotus;
 import com.cropsnhextra.crops.minerals.CropAmericium;
 import com.cropsnhextra.crops.minerals.CropBedrockium;
 import com.cropsnhextra.crops.minerals.CropBorax;
@@ -240,6 +241,7 @@ public final class ExtraCrops {
     public static ExtraCropCard Thorium;
     public static ExtraCropCard Indium;
     public static ExtraCropCard Lapotron;
+    public static ExtraCropCard LargeBlackLotus;
     public static ExtraCropCard Sunnarium;
     public static ExtraCropCard Enderium;
     public static ExtraCropCard Bedrockium;
@@ -381,6 +383,7 @@ public final class ExtraCrops {
         Thorium = new CropThorium();
         Indium = new CropIndium();
         Lapotron = new CropLapotron();
+        LargeBlackLotus = new CropLargeBlackLotus();
         Sunnarium = new CropSunnarium();
         Enderium = new CropEnderium();
         Bedrockium = new CropBedrockium();
@@ -602,6 +605,7 @@ public final class ExtraCrops {
         crops.add(NaquadahFuelBerryMkIV);
         crops.add(NaquadahFuelBerryMkV);
         crops.add(NaquadahFuelBerryMkVI);
+        crops.add(LargeBlackLotus);
         crops.addAll(ExtraAspectCropLoader.all());
         return crops;
     }

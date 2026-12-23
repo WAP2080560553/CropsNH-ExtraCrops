@@ -19,6 +19,8 @@ public final class ExtraItems {
 
     private static final Item[] ELECTRIC_SOLIDS = new Item[TIER_COUNT];
 
+    private static Item LARGE_BLACK_LOTUS;
+
     private ExtraItems() {}
 
     public static void preInit() {
@@ -29,6 +31,8 @@ public final class ExtraItems {
             GameRegistry.registerItem(item, "electricSolid" + tierName);
             ELECTRIC_SOLIDS[i] = item;
         }
+        LARGE_BLACK_LOTUS = new ItemLargeBlackLotus();
+        GameRegistry.registerItem(LARGE_BLACK_LOTUS, "largeBlackLotus");
     }
 
     /** The electric solid item of {@code voltageIndex} (LV .. IV). */
@@ -39,5 +43,10 @@ public final class ExtraItems {
     /** A stack of {@code amount} electric solids of {@code voltageIndex} (LV .. IV). */
     public static ItemStack getElectricSolidStack(int voltageIndex, int amount) {
         return new ItemStack(getElectricSolid(voltageIndex), amount);
+    }
+
+    /** A stack of {@code amount} large black lotuses. */
+    public static ItemStack getLargeBlackLotusStack(int amount) {
+        return new ItemStack(LARGE_BLACK_LOTUS, amount);
     }
 }

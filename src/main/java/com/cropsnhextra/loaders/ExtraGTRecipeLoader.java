@@ -21,6 +21,7 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
 import gregtech.api.enums.VoltageIndex;
+import gregtech.api.util.GTModHandler;
 
 /**
  * GregTech recipes for the gas berries and the two fuel berries.
@@ -74,6 +75,20 @@ public final class ExtraGTRecipeLoader {
         registerGasExtraction();
         registerLeafCentrifuging();
         registerBatteryBerryProcessing();
+        registerLargeBlackLotusRecipes();
+    }
+
+    /**
+     * One large black lotus breaks down into two Botania black lotuses. Skipped when Botania is not installed, since
+     * the output item cannot be resolved.
+     */
+    private static void registerLargeBlackLotusRecipes() {
+        ItemStack blackLotus = ExtraCropUtils.modItem("Botania", "blackLotus", 2, 0);
+        if (blackLotus == null) {
+            LogHelper.debug("Skipping the large black lotus breakdown recipe: Botania black lotus not found");
+            return;
+        }
+        GTModHandler.addShapelessCraftingRecipe(blackLotus, new Object[] { ExtraItems.getLargeBlackLotusStack(1) });
     }
 
     /**

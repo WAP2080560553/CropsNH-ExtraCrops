@@ -2,6 +2,7 @@ package com.cropsnhextra.loaders;
 
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.ADDICTIVE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.BERRY;
+import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.BLACK;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.CRYSTALLINE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.EDIBLE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.FIERY;
@@ -82,6 +83,17 @@ public final class ExtraMutationLoader {
         registerBatteryBerryMutations();
         registerNaquadahFuelMutations();
         registerAspectMutations();
+        registerLargeBlackLotusMutations();
+    }
+
+    /**
+     * The large black lotus (0.3.3). It is bred from waterlily and oxeye daisy and deliberately keeps the normal
+     * crossing route, including the black mutation pool, alongside the deterministic mutation.
+     */
+    private static void registerLargeBlackLotusMutations() {
+        registerPool(ExtraCrops.LargeBlackLotus, BLACK);
+        registerMutation(
+            new CropMutation(ExtraCrops.LargeBlackLotus, CropsNHCrops.Waterlily, CropsNHCrops.OxeyeDaisy));
     }
 
     private static void registerGemMutations() {

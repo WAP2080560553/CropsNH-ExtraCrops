@@ -84,6 +84,7 @@ cropsnhextra_crops.plutonium=钚
 cropsnhextra_crops.thorium=钍
 cropsnhextra_crops.indium=铟
 cropsnhextra_crops.lapotron=兰波顿
+cropsnhextra_crops.largeBlackLotus=大型黑叶莲
 cropsnhextra_crops.sunnarium=阳光合金
 cropsnhextra_crops.enderium=末影合金
 cropsnhextra_crops.bedrockium=基岩合金
@@ -487,6 +488,7 @@ item.cropsnhextra.electricSolid.mv.name=MV电力固态方块
 item.cropsnhextra.electricSolid.hv.name=HV电力固态方块
 item.cropsnhextra.electricSolid.ev.name=EV电力固态方块
 item.cropsnhextra.electricSolid.iv.name=IV电力固态方块
+item.cropsnhextra.largeBlackLotus.name=大型黑叶莲
 
 # --------------------------------------------------------------------------- #
 # 底土需求

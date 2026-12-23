@@ -87,6 +87,7 @@ cropsnhextra_crops.plutonium=Plutonium
 cropsnhextra_crops.thorium=Thorium
 cropsnhextra_crops.indium=Indium
 cropsnhextra_crops.lapotron=Lapotron
+cropsnhextra_crops.largeBlackLotus=Large Black Lotus
 cropsnhextra_crops.sunnarium=Sunnarium
 cropsnhextra_crops.enderium=Enderium
 cropsnhextra_crops.bedrockium=Bedrockium
@@ -488,6 +489,7 @@ item.cropsnhextra.electricSolid.mv.name=MV Electric Solid Block
 item.cropsnhextra.electricSolid.hv.name=HV Electric Solid Block
 item.cropsnhextra.electricSolid.ev.name=EV Electric Solid Block
 item.cropsnhextra.electricSolid.iv.name=IV Electric Solid Block
+item.cropsnhextra.largeBlackLotus.name=Large Black Lotus
 
 # --------------------------------------------------------------------------- #
 # Sub-soil requirements added by this addon
