@@ -143,6 +143,15 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant umvBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 85, "umvBatteryBerry", "batteryBerry");
     public static final ExtraMaterialLeafVariant uxvBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 86, "uxvBatteryBerry", "batteryBerry");
     public static final ExtraMaterialLeafVariant maxBatteryBerry = new ExtraMaterialLeafVariant(FIRST_ID + 87, "maxBatteryBerry", "batteryBerry");
+    // The 0.3.0 naquadah fuel berries. One variant per fuel grade (Mk-I .. Mk-VI), appended after the battery
+    // berries; their meta ids continue at 123 and are frozen here for the same reason: appending is the only
+    // allowed edit.
+    public static final ExtraMaterialLeafVariant naquadahFuelBerryMkI   = new ExtraMaterialLeafVariant(FIRST_ID + 88, "naquadahFuelBerryMkI",   "naquadahFuel");
+    public static final ExtraMaterialLeafVariant naquadahFuelBerryMkII  = new ExtraMaterialLeafVariant(FIRST_ID + 89, "naquadahFuelBerryMkII",  "naquadahFuel");
+    public static final ExtraMaterialLeafVariant naquadahFuelBerryMkIII = new ExtraMaterialLeafVariant(FIRST_ID + 90, "naquadahFuelBerryMkIII", "naquadahFuel");
+    public static final ExtraMaterialLeafVariant naquadahFuelBerryMkIV  = new ExtraMaterialLeafVariant(FIRST_ID + 91, "naquadahFuelBerryMkIV",  "naquadahFuel");
+    public static final ExtraMaterialLeafVariant naquadahFuelBerryMkV   = new ExtraMaterialLeafVariant(FIRST_ID + 92, "naquadahFuelBerryMkV",   "naquadahFuel");
+    public static final ExtraMaterialLeafVariant naquadahFuelBerryMkVI  = new ExtraMaterialLeafVariant(FIRST_ID + 93, "naquadahFuelBerryMkVI",  "naquadahFuel");
     // spotless:on
 
     /**
@@ -254,5 +263,13 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(umvBatteryBerry);
         ItemMaterialLeaf.registerVariant(uxvBatteryBerry);
         ItemMaterialLeaf.registerVariant(maxBatteryBerry);
+
+        // The 0.3.0 naquadah fuel berries.
+        ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkI);
+        ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkII);
+        ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkIII);
+        ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkIV);
+        ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkV);
+        ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkVI);
     }
 }

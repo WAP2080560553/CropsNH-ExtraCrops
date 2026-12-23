@@ -138,6 +138,14 @@ cropsnhextra_crops.umvBatteryBerry=UMV电池浆果
 cropsnhextra_crops.uxvBatteryBerry=UXV电池浆果
 cropsnhextra_crops.maxBatteryBerry=MAX电池浆果
 
+# 0.3.0 硅岩燃料浆果
+cropsnhextra_crops.naquadahFuelBerryMkI=硅岩燃料浆果 Mk-I
+cropsnhextra_crops.naquadahFuelBerryMkII=硅岩燃料浆果 Mk-II
+cropsnhextra_crops.naquadahFuelBerryMkIII=硅岩燃料浆果 Mk-III
+cropsnhextra_crops.naquadahFuelBerryMkIV=硅岩燃料浆果 Mk-IV
+cropsnhextra_crops.naquadahFuelBerryMkV=硅岩燃料浆果 Mk-V
+cropsnhextra_crops.naquadahFuelBerryMkVI=硅岩燃料浆果 Mk-VI
+
 # 浆果物品复用 CropsNH 的 materialLeaf 物品，因此这些键属于基础模组而不是本模组：
 # 未本地化名由 "item." + MOD_ID + ":materialLeaf." + name 拼成，提示由 MOD_ID + "_tooltip.leaf." + 材料类型
 # 拼成，两处 MOD_ID 都写死在基础模组代码里。这里只是补上缺失的翻译。
@@ -169,6 +177,12 @@ item.cropsnh:materialLeaf.combustionPromoterBerry.name=助燃剂浆果
 item.cropsnh:materialLeaf.honeyBerry.name=蜂蜜浆果
 item.cropsnh:materialLeaf.fluorineBerry.name=氟气浆果
 item.cropsnh:materialLeaf.dragonBloodBerry.name=龙血浆果
+item.cropsnh:materialLeaf.naquadahFuelBerryMkI.name=硅岩燃料浆果 Mk-I
+item.cropsnh:materialLeaf.naquadahFuelBerryMkII.name=硅岩燃料浆果 Mk-II
+item.cropsnh:materialLeaf.naquadahFuelBerryMkIII.name=硅岩燃料浆果 Mk-III
+item.cropsnh:materialLeaf.naquadahFuelBerryMkIV.name=硅岩燃料浆果 Mk-IV
+item.cropsnh:materialLeaf.naquadahFuelBerryMkV.name=硅岩燃料浆果 Mk-V
+item.cropsnh:materialLeaf.naquadahFuelBerryMkVI.name=硅岩燃料浆果 Mk-VI
 
 item.cropsnh:materialLeaf.chromeLeaf.name=铬叶
 item.cropsnh:materialLeaf.magnesiumLeaf.name=镁叶

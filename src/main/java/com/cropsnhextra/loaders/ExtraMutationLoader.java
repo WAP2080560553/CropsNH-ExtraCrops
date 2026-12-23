@@ -30,6 +30,7 @@ import com.gtnewhorizon.gtnhlib.util.map.ItemStackMap;
 import net.minecraft.item.ItemStack;
 
 import bartworks.system.material.WerkstoffLoader;
+import goodgenerator.items.GGMaterial;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.util.GTOreDictUnificator;
@@ -73,6 +74,7 @@ public final class ExtraMutationLoader {
         registerEndgameMutations();
         registerWheatMutations();
         registerBatteryBerryMutations();
+        registerNaquadahFuelMutations();
     }
 
     private static void registerGemMutations() {
@@ -610,5 +612,55 @@ public final class ExtraMutationLoader {
                     .addRequirement(new MachineBreedingCatalystRequirement().addItem(catalyst)));
             previous = berries[i];
         }
+    }
+
+    /**
+     * The naquadah fuel berries (0.3.0). Each grade is bred from the previous grade, mirroring the processing chain
+     * that produces GoodGenerator's naquadah-based fuels: Mk-I from the two refinery fuels (the fusion recipe), Mk-II
+     * from Mk-I (the chemical reactor), and Mk-III..Mk-VI from the previous grade in the Naquadah Fuel Refinery. All
+     * are machine-only, with the refinery's own feedstock as the catalyst.
+     */
+    private static void registerNaquadahFuelMutations() {
+        registerMutation(
+            new CropMutation(ExtraCrops.NaquadahFuelBerryMkI, ExtraCrops.LightFuelBerry, ExtraCrops.HeavyFuelBerry)
+                .machineOnly()
+                .addRequirement(
+                    new MachineBreedingCatalystRequirement()
+                        .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Naquadah, 1))));
+        registerMutation(
+            new CropMutation(
+                ExtraCrops.NaquadahFuelBerryMkII,
+                ExtraCrops.NaquadahFuelBerryMkI,
+                ExtraCrops.NaturalGasBerry).machineOnly()
+                    .addRequirement(
+                        new MachineBreedingCatalystRequirement()
+                            .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.NetherStar, 1))
+                            .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.ElectrumFlux, 1))));
+        registerMutation(
+            new CropMutation(ExtraCrops.NaquadahFuelBerryMkIII, ExtraCrops.NaquadahFuelBerryMkII, ExtraCrops.Naquadah)
+                .machineOnly()
+                .addRequirement(
+                    new MachineBreedingCatalystRequirement()
+                        .addItem(GGMaterial.extremelyUnstableNaquadah.get(OrePrefixes.dust, 4))));
+        registerMutation(
+            new CropMutation(ExtraCrops.NaquadahFuelBerryMkIV, ExtraCrops.NaquadahFuelBerryMkIII, ExtraCrops.Naquadria)
+                .machineOnly()
+                .addRequirement(
+                    new MachineBreedingCatalystRequirement()
+                        .addItem(GGMaterial.extremelyUnstableNaquadah.get(OrePrefixes.dust, 27))));
+        registerMutation(
+            new CropMutation(ExtraCrops.NaquadahFuelBerryMkV, ExtraCrops.NaquadahFuelBerryMkIV, ExtraCrops.Infinity)
+                .machineOnly()
+                .addRequirement(
+                    new MachineBreedingCatalystRequirement()
+                        .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Infinity, 1))));
+        registerMutation(
+            new CropMutation(
+                ExtraCrops.NaquadahFuelBerryMkVI,
+                ExtraCrops.NaquadahFuelBerryMkV,
+                ExtraCrops.CosmicNeutronium).machineOnly()
+                    .addRequirement(
+                        new MachineBreedingCatalystRequirement()
+                            .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Tritanium, 1))));
     }
 }

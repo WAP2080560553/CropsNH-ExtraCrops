@@ -16,6 +16,7 @@ import com.gtnewhorizon.cropsnh.farming.materialleaf.MaterialLeafVariant;
 import com.gtnewhorizon.cropsnh.utility.LogHelper;
 
 import bartworks.system.material.WerkstoffLoader;
+import goodgenerator.items.GGMaterial;
 import gregtech.api.enums.GTValues;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.TierEU;
@@ -230,6 +231,35 @@ public final class ExtraGTRecipeLoader {
         // GregTech material, so it is looked up by its potion fluid registry name. Forty seconds puts it above every
         // other berry, matching its UEV tier.
         extraction(ExtraMaterialLeafVariants.dragonBloodBerry, ExtraGasFluids.byName("potion.dragonblood", 1000), 40);
+
+        // The naquadah fuel berries (0.3.0). One berry extracts into 1000 mB of the matching GoodGenerator
+        // naquadah-based fuel. The durations follow the burn time each grade gets in the Naquadah Fuel Engine
+        // (GoodGenerator.cfg: 60/70/80/100/160/240 ticks), so the higher grades stay proportionally more
+        // valuable per berry as the fuels themselves do.
+        extraction(
+            ExtraMaterialLeafVariants.naquadahFuelBerryMkI,
+            ExtraGasFluids.of(GGMaterial.naquadahBasedFuelMkI, 1000),
+            60);
+        extraction(
+            ExtraMaterialLeafVariants.naquadahFuelBerryMkII,
+            ExtraGasFluids.of(GGMaterial.naquadahBasedFuelMkII, 1000),
+            70);
+        extraction(
+            ExtraMaterialLeafVariants.naquadahFuelBerryMkIII,
+            ExtraGasFluids.of(GGMaterial.naquadahBasedFuelMkIII, 1000),
+            80);
+        extraction(
+            ExtraMaterialLeafVariants.naquadahFuelBerryMkIV,
+            ExtraGasFluids.of(GGMaterial.naquadahBasedFuelMkIV, 1000),
+            100);
+        extraction(
+            ExtraMaterialLeafVariants.naquadahFuelBerryMkV,
+            ExtraGasFluids.of(GGMaterial.naquadahBasedFuelMkV, 1000),
+            160);
+        extraction(
+            ExtraMaterialLeafVariants.naquadahFuelBerryMkVI,
+            ExtraGasFluids.of(GGMaterial.naquadahBasedFuelMkVI, 1000),
+            240);
     }
 
     /**

@@ -141,6 +141,14 @@ cropsnhextra_crops.umvBatteryBerry=UMV Battery Berry
 cropsnhextra_crops.uxvBatteryBerry=UXV Battery Berry
 cropsnhextra_crops.maxBatteryBerry=MAX Battery Berry
 
+# 0.3.0 naquadah fuel berries
+cropsnhextra_crops.naquadahFuelBerryMkI=Naquadah Fuel Berry Mk-I
+cropsnhextra_crops.naquadahFuelBerryMkII=Naquadah Fuel Berry Mk-II
+cropsnhextra_crops.naquadahFuelBerryMkIII=Naquadah Fuel Berry Mk-III
+cropsnhextra_crops.naquadahFuelBerryMkIV=Naquadah Fuel Berry Mk-IV
+cropsnhextra_crops.naquadahFuelBerryMkV=Naquadah Fuel Berry Mk-V
+cropsnhextra_crops.naquadahFuelBerryMkVI=Naquadah Fuel Berry Mk-VI
+
 # The berry items reuse CropsNH's shared materialLeaf item, so their keys are the base mod's, not this addon's: the
 # unlocalized name is built as "item." + MOD_ID + ":materialLeaf." + name and the tooltip as MOD_ID + "_tooltip.leaf." +
 # material type, with both MOD_IDs written in the base mod's code. These entries only fill in the missing translations.
@@ -171,6 +179,12 @@ item.cropsnh:materialLeaf.combustionPromoterBerry.name=Combustion Promoter Berry
 item.cropsnh:materialLeaf.honeyBerry.name=Honey Berry
 item.cropsnh:materialLeaf.fluorineBerry.name=Fluorine Berry
 item.cropsnh:materialLeaf.dragonBloodBerry.name=Dragon Blood Berry
+item.cropsnh:materialLeaf.naquadahFuelBerryMkI.name=Naquadah Fuel Berry Mk-I
+item.cropsnh:materialLeaf.naquadahFuelBerryMkII.name=Naquadah Fuel Berry Mk-II
+item.cropsnh:materialLeaf.naquadahFuelBerryMkIII.name=Naquadah Fuel Berry Mk-III
+item.cropsnh:materialLeaf.naquadahFuelBerryMkIV.name=Naquadah Fuel Berry Mk-IV
+item.cropsnh:materialLeaf.naquadahFuelBerryMkV.name=Naquadah Fuel Berry Mk-V
+item.cropsnh:materialLeaf.naquadahFuelBerryMkVI.name=Naquadah Fuel Berry Mk-VI
 
 item.cropsnh:materialLeaf.chromeLeaf.name=Chrome Leaf
 item.cropsnh:materialLeaf.magnesiumLeaf.name=Magnesium Leaf

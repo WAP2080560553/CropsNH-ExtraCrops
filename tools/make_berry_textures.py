@@ -224,6 +224,19 @@ BATTERY_BERRIES = {
     "uxvBatteryBerry": (  0.0, 1.00, 0.39, 0.59),
 }
 
+# --- the 0.3.0 naquadah fuel berries ---
+# Mk-I .. Mk-VI yield GoodGenerator's naquadah-based fuels. The ramps are picked to clear every
+# existing berry in check_berry_contrast.py (minimum 50 apart) while reading as one family: violet,
+# magenta, indigo, cyan, dark teal-green and gold.
+NAQUADAH_FUEL_BERRIES = {
+    "naquadahFuelBerryMkI":   (270.0, 0.60, 0.22, 0.52),
+    "naquadahFuelBerryMkII":  (310.0, 0.65, 0.24, 0.55),
+    "naquadahFuelBerryMkIII": (230.0, 0.65, 0.22, 0.50),
+    "naquadahFuelBerryMkIV":  (190.0, 0.60, 0.24, 0.52),
+    "naquadahFuelBerryMkV":   (170.0, 0.55, 0.18, 0.42),
+    "naquadahFuelBerryMkVI":  ( 50.0, 0.70, 0.30, 0.62),
+}
+
 
 def recolour(pixel, hue, sat, l_lo, l_hi):
     """Returns pixel with its fruit redrawn in the gas's colour, stem and foliage untouched."""
@@ -368,29 +381,18 @@ def report(src_path, dst_path, source):
 
 
 def main():
-    for berry_id, (hue, sat, l_lo, l_hi) in GASES.items():
-        for stage in STAGES:
-            src = os.path.join(REF_CROPS, DONOR, "%d.png" % stage)
-            dst = os.path.join(OUT_CROPS, berry_id, "%d.png" % stage)
+    for table in (GASES, BATTERY_BERRIES, NAQUADAH_FUEL_BERRIES):
+        for berry_id, (hue, sat, l_lo, l_hi) in table.items():
+            for stage in STAGES:
+                src = os.path.join(REF_CROPS, DONOR, "%d.png" % stage)
+                dst = os.path.join(OUT_CROPS, berry_id, "%d.png" % stage)
+                report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
+
+            src = os.path.join(REF_ITEMS, "%s.png" % DONOR)
+            dst = os.path.join(OUT_ITEMS, "%s.png" % berry_id)
             report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
 
-        src = os.path.join(REF_ITEMS, "%s.png" % DONOR)
-        dst = os.path.join(OUT_ITEMS, "%s.png" % berry_id)
-        report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
-
-        print("wrote %s" % berry_id)
-
-    for berry_id, (hue, sat, l_lo, l_hi) in BATTERY_BERRIES.items():
-        for stage in STAGES:
-            src = os.path.join(REF_CROPS, DONOR, "%d.png" % stage)
-            dst = os.path.join(OUT_CROPS, berry_id, "%d.png" % stage)
-            report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
-
-        src = os.path.join(REF_ITEMS, "%s.png" % DONOR)
-        dst = os.path.join(OUT_ITEMS, "%s.png" % berry_id)
-        report(src, dst, recolour_file(src, dst, hue, sat, l_lo, l_hi))
-
-        print("wrote %s" % berry_id)
+            print("wrote %s" % berry_id)
 
 
 if __name__ == "__main__":

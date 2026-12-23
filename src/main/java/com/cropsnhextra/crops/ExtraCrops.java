@@ -47,6 +47,12 @@ import com.cropsnhextra.crops.berries.CropHydrogenBerry;
 import com.cropsnhextra.crops.berries.CropHydricSulfideBerry;
 import com.cropsnhextra.crops.berries.CropKryptonBerry;
 import com.cropsnhextra.crops.berries.CropLightFuelBerry;
+import com.cropsnhextra.crops.berries.CropNaquadahFuelBerryMkI;
+import com.cropsnhextra.crops.berries.CropNaquadahFuelBerryMkII;
+import com.cropsnhextra.crops.berries.CropNaquadahFuelBerryMkIII;
+import com.cropsnhextra.crops.berries.CropNaquadahFuelBerryMkIV;
+import com.cropsnhextra.crops.berries.CropNaquadahFuelBerryMkV;
+import com.cropsnhextra.crops.berries.CropNaquadahFuelBerryMkVI;
 import com.cropsnhextra.crops.berries.CropNaturalGasBerry;
 import com.cropsnhextra.crops.berries.CropNeonBerry;
 import com.cropsnhextra.crops.berries.CropNitricAcidBerry;
@@ -287,6 +293,14 @@ public final class ExtraCrops {
     public static ExtraCropCard UXVBatteryBerry;
     public static ExtraCropCard MaxBatteryBerry;
 
+    // the naquadah fuel berries (0.3.0): one crop per grade of GoodGenerator's naquadah-based fuel line (Mk-I .. Mk-VI)
+    public static ExtraCropCard NaquadahFuelBerryMkI;
+    public static ExtraCropCard NaquadahFuelBerryMkII;
+    public static ExtraCropCard NaquadahFuelBerryMkIII;
+    public static ExtraCropCard NaquadahFuelBerryMkIV;
+    public static ExtraCropCard NaquadahFuelBerryMkV;
+    public static ExtraCropCard NaquadahFuelBerryMkVI;
+
     /**
      * Instantiates every crop above.
      *
@@ -415,6 +429,13 @@ public final class ExtraCrops {
         UMVBatteryBerry = new CropUMVBatteryBerry();
         UXVBatteryBerry = new CropUXVBatteryBerry();
         MaxBatteryBerry = new CropMAXBatteryBerry();
+
+        NaquadahFuelBerryMkI = new CropNaquadahFuelBerryMkI();
+        NaquadahFuelBerryMkII = new CropNaquadahFuelBerryMkII();
+        NaquadahFuelBerryMkIII = new CropNaquadahFuelBerryMkIII();
+        NaquadahFuelBerryMkIV = new CropNaquadahFuelBerryMkIV();
+        NaquadahFuelBerryMkV = new CropNaquadahFuelBerryMkV();
+        NaquadahFuelBerryMkVI = new CropNaquadahFuelBerryMkVI();
 
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
@@ -575,6 +596,12 @@ public final class ExtraCrops {
         crops.add(UMVBatteryBerry);
         crops.add(UXVBatteryBerry);
         crops.add(MaxBatteryBerry);
+        crops.add(NaquadahFuelBerryMkI);
+        crops.add(NaquadahFuelBerryMkII);
+        crops.add(NaquadahFuelBerryMkIII);
+        crops.add(NaquadahFuelBerryMkIV);
+        crops.add(NaquadahFuelBerryMkV);
+        crops.add(NaquadahFuelBerryMkVI);
         return crops;
     }
 }

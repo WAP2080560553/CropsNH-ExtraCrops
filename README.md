@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 110 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 116 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。
 
 [English](#english) | [中文](#中文)
 
@@ -23,6 +23,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 燃油浆果 | 轻燃油、重燃油 | 2 |
 | 化学浆果 | 柴油、硝酸、乙酸、硫化氢、硫酸、乙烯酮、四硝基甲烷、高十六烷值柴油 | 8 |
 | 助燃剂浆果 | 助燃剂 | 1 |
+| 硅岩燃料浆果（0.3.0） | 硅岩燃料浆果 Mk-I、Mk-II、Mk-III、Mk-IV、Mk-V、Mk-VI | 6 |
 | 蜜蜂主题（0.0.13） | 蜂蜜浆果；蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶；赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢；神秘碎片、世界盐、蕴魔液滴 | 15 |
 | 矿物/金属主题（0.0.14） | 氟气浆果；炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子 | 16 |
 | 矿物/金属主题（0.0.15） | 稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽 | 13 |
@@ -157,6 +158,21 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 助燃剂浆果 | 氧气浆果 | 氮气浆果 | 2 个硝石粉或 2 个硝酸钠粉（二选一） |
 
 配方里的液氧和二氧化氮直接复用已有的氧气浆果种子与氮气浆果种子，不再为它们另加配方；硝石（硝石粉/硝酸钠粉）和乙酸浆果用的碳粉一样，作为繁殖机催化剂。
+
+### 硅岩燃料浆果（0.3.0）
+
+六种硅岩燃料浆果对应 GoodGenerator 的六级硅岩基流体燃料（Mk-I ~ Mk-VI）。它们仍是石油浆果的植株，果肉换成各级燃料的颜色（紫、品红、靛蓝、青、墨绿、金）。Mk-I 由轻/重硅岩燃料在 LuV 聚变合成，Mk-II 由 Mk-I 在 UHV 大化反加硅岩气、下界之星粉与电磁通量粉制得，Mk-III ~ Mk-VI 则在压缩硅岩燃料精炼厂里逐级精炼，需要极不稳定硅岩粉、高密度铀/钚、龙晶粉、镤、无尽粉、三钛粉等原料。因此浆果的繁殖电压按各级配方的电压定，父母本也按这条加工链逐级搭出来。
+
+| 浆果 | 提取产物 | 时长 | 繁殖电压 | 作物等级 | 父本 | 父本 | 催化剂 |
+|---|---|---|---|---|---|---|---|
+| 硅岩燃料浆果 Mk-I | 1000 mB 硅岩基流体燃料 Mk-I | 60 秒 | LuV | 14 | 轻燃油浆果 | 重燃油浆果 | 硅岩粉 |
+| 硅岩燃料浆果 Mk-II | 1000 mB 硅岩基流体燃料 Mk-II | 70 秒 | UHV | 20 | Mk-I 浆果 | 天然气浆果 | 下界之星粉或电磁通量粉 |
+| 硅岩燃料浆果 Mk-III | 1000 mB 硅岩基流体燃料 Mk-III | 80 秒 | UHV | 20 | Mk-II 浆果 | 硅岩 | 4 个极不稳定硅岩粉 |
+| 硅岩燃料浆果 Mk-IV | 1000 mB 硅岩基流体燃料 Mk-IV | 100 秒 | UMV | 26 | Mk-III 浆果 | 超能硅岩 | 27 个极不稳定硅岩粉 |
+| 硅岩燃料浆果 Mk-V | 1000 mB 硅岩基流体燃料 Mk-V | 160 秒 | UMV | 26 | Mk-IV 浆果 | 无尽 | 无尽粉 |
+| 硅岩燃料浆果 Mk-VI | 1000 mB 硅岩基流体燃料 Mk-VI | 240 秒 | UXV | 28 | Mk-V 浆果 | 宇宙中子态素 | 三钛粉 |
+
+提取配方仍在流体提取机里，LV，一个浆果换一桶，时长取各级燃料在通用硅岩燃料引擎里的燃烧时长（60/70/80/100/160/240 tick）。种植条件照抄石油浆果（tier 8、1200 tick、石油底土、每次 2 个、不限生物群系）。六种全部只走繁殖机确定性配方，不进杂交池；催化剂与配方里真实消耗的原料对应，且不消耗。
 
 ### 蜜蜂主题作物（0.0.13）
 
@@ -314,7 +330,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.2.9-GTNH` 已发布，之后 `0.3.0`、`0.3.1` … 依次类推；jar 名字和 release 标签始终与版本号一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.0-GTNH` 已发布，之后 `0.3.1`、`0.3.2` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
@@ -328,7 +344,7 @@ MITNC-1.0（MIT + NO CLAUDE），见 [LICENSE](LICENSE) 与 [the-shop/mitnc](htt
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 110 more:
+This addon adds 116 more:
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -339,6 +355,7 @@ This addon adds 110 more:
 | Fuel berries | Light Fuel, Heavy Fuel | 2 |
 | Chemical berries | Diesel, Nitric Acid, Acetic Acid, Hydric Sulfide, Sulfuric Acid, Ethenone, Tetranitromethane, High Cetane Diesel | 8 |
 | Combustion promoter berry | Combustion Promoter | 1 |
+| Naquadah fuel berries (0.3.0) | Naquadah Fuel Berry Mk-I, Mk-II, Mk-III, Mk-IV, Mk-V, Mk-VI | 6 |
 | Bee themed (0.0.13) | Honey Berry; Beeswax, Royal Jelly, Pollen, Propolis, Silk, Rubber; Certus Quartz, Firestone, Fluix, Dark Steel, Stainless Steel; Thaumic Shards, Salis Mundus, Enchanting Drops | 15 |
 | Mineral and metal themed (0.0.14) | Fluorine Berry; Pyrotheum, Cryotheum, Energetic Alloy, Vibrant Alloy, Neodymium, Uranium, Plutonium, Thorium, Indium, Lapotron, Sunnarium, Enderium, Bedrockium, Naquadah, Quantium | 16 |
 | Mineral and metal themed (0.0.15) | Rare Earth, Europium, Trinium, Oriharukon, Dragon Blood Berry, Lutetium, Americium, Naquadria, Neutronium, Cosmic Neutronium, Kevlar, Infinity Catalyst, Infinity | 13 |
@@ -473,6 +490,21 @@ The recipe is one LV fluid extraction per berry and the oil berry's growing cond
 | Combustion Promoter Berry | Oxygen Berry | Nitrogen Berry | 2 dusts of saltpeter or 2 dusts of sodium nitrate (either works) |
 
 The liquid oxygen and nitrogen dioxide of the pack recipe reuse the existing oxygen berry and nitrogen berry seeds, so no separate recipe is added for them; the nitrate is supplied as a breeding catalyst, the same way the acetic acid berry takes carbon dust.
+
+### Naquadah fuel berries (0.3.0)
+
+The six naquadah fuel berries cover GoodGenerator's six grades of naquadah-based liquid fuel (Mk-I .. Mk-VI). They are still the oil berry's plant, with the flesh recoloured to each grade's colour (violet, magenta, indigo, cyan, teal, gold). Mk-I is fused from light and heavy fuel at LuV, Mk-II is made from Mk-I in the UHV large chemical reactor with naquadah gas, nether star dust and electrum flux dust, and Mk-III .. Mk-VI are refined one grade at a time in the Naquadah Fuel Refinery from extremely unstable naquadah dust, high-density uranium/plutonium, draconium, praseodymium, infinity dust and tritanium dust. The breeder voltages follow the recipe tiers, and the parents follow the same processing chain.
+
+| Berry | Extracts | Time | Breeder | Crop tier | Parent | Parent | Catalyst |
+|---|---|---|---|---|---|---|---|
+| Naquadah Fuel Berry Mk-I | 1000 mB Naquadah-Based Liquid Fuel Mk-I | 60 s | LuV | 14 | Light Fuel Berry | Heavy Fuel Berry | Naquadah dust |
+| Naquadah Fuel Berry Mk-II | 1000 mB Naquadah-Based Liquid Fuel Mk-II | 70 s | UHV | 20 | Mk-I Berry | Natural Gas Berry | Nether Star dust or Electrum Flux dust |
+| Naquadah Fuel Berry Mk-III | 1000 mB Naquadah-Based Liquid Fuel Mk-III | 80 s | UHV | 20 | Mk-II Berry | Naquadah | 4 Extremely Unstable Naquadah dust |
+| Naquadah Fuel Berry Mk-IV | 1000 mB Naquadah-Based Liquid Fuel Mk-IV | 100 s | UMV | 26 | Mk-III Berry | Naquadria | 27 Extremely Unstable Naquadah dust |
+| Naquadah Fuel Berry Mk-V | 1000 mB Naquadah-Based Liquid Fuel Mk-V | 160 s | UMV | 26 | Mk-IV Berry | Infinity | Infinity dust |
+| Naquadah Fuel Berry Mk-VI | 1000 mB Naquadah-Based Liquid Fuel Mk-VI | 240 s | UXV | 28 | Mk-V Berry | Cosmic Neutronium | Tritanium dust |
+
+The recipe is still one LV fluid extraction per berry, yielding a full bucket; the durations follow the burn time each grade gets in the Naquadah Fuel Engine (60/70/80/100/160/240 ticks). Growing conditions are the oil berry's (tier 8, 1200 ticks, oil sub-soil, 2 per harvest, no biome restriction). All six are machine-only and stay out of the mutation pools; each catalyst mirrors a feedstock actually used by that grade's recipe and is not consumed.
 
 ### Bee themed crops (0.0.13)
 
@@ -629,7 +661,7 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 
 ### Versioning
 
-`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.2.9-GTNH` are released, so the next release is `0.3.0`, and so on; the jar name and the release tag always match the version.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.0-GTNH` are released, so the next release is `0.3.1`, and so on; the jar name and the release tag always match the version.
 
 ### License
 
