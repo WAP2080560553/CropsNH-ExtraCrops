@@ -8,11 +8,9 @@ import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.FIERY;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.FLOWER;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.MAGICAL;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.METALLIC;
-import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.OIL;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SHINY;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SILK;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.STICKY;
-import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.SULFUR;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.STONE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.WHITE;
 
@@ -51,10 +49,11 @@ import gregtech.api.util.GTOreDictUnificator;
  * </ul>
  *
  * <p>
- * Every crop gets both: a pool membership so it can appear from ordinary crossbreeding, and a deterministic mutation so a
- * player who knows the recipe can build it in a breeder. The parents are base mod crops except for blue topaz, which
- * takes this addon's own topaz as a parent; that is safe because {@link com.cropsnhextra.crops.ExtraCropLoader} registers
- * every crop before this class runs, so the parent is already in the registry.
+ * Every crop gets a deterministic mutation so a player who knows the recipe can build it in a breeder, and the crops
+ * that are meant to be reachable from ordinary crossbreeding also join a mutation pool. The gas and fuel berries stay
+ * out of the pools and are machine-only. The parents are base mod crops except for blue topaz, which takes this
+ * addon's own topaz as a parent; that is safe because {@link com.cropsnhextra.crops.ExtraCropLoader} registers every
+ * crop before this class runs, so the parent is already in the registry.
  *
  * <p>
  * Crops for which {@link ExtraCrops#hasRecipes(com.gtnewhorizon.cropsnh.api.ICropCard)} answers false are skipped by both
@@ -210,10 +209,8 @@ public final class ExtraMutationLoader {
      * the comment at the end of the method.
      */
     private static void registerGasBerryMutations() {
-        // The thirteen gas berries. Every one is machine-only, but the LV and MV ones also join a mutation pool so
-        // a player who has an oil-soil plot can crossbreed into the chain from the base mod's own berry plants.
-        // The HV and above berries stay machine-only, and no berry is ever a parent in a pool recipe; the pools
-        // only list the crops as possible outcomes.
+        // The thirteen gas berries and the two refinery fuel berries. Every one is machine-only and stays out of the
+        // mutation pools, so the deterministic recipe is the only way to obtain it.
 
         // The original three: water, heat and salt for the three electrolysis gases.
         registerMutation(
@@ -321,25 +318,6 @@ public final class ExtraMutationLoader {
                     new MachineBreedingCatalystRequirement()
                         .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Saltpeter, 2))
                         .addItem(WerkstoffLoader.SodiumNitrate.get(OrePrefixes.dust, 2))));
-
-        // Pools for the entry points: every berry that is normally made at LV or MV can also be produced by
-        // crossbreeding two plants that share a pool. The pool only ever names the berry as an outcome, so the
-        // deterministic recipes above stay the only way to name an exact parent pair.
-        registerPool(ExtraCrops.OxygenBerry, BERRY);
-        registerPool(ExtraCrops.HydrogenBerry, BERRY);
-        registerPool(ExtraCrops.ChlorineBerry, BERRY);
-        registerPool(ExtraCrops.NitrogenBerry, BERRY);
-        registerPool(ExtraCrops.HeliumBerry, BERRY);
-        registerPool(ExtraCrops.BenzeneBerry, BERRY);
-        registerPool(ExtraCrops.NaturalGasBerry, BERRY, OIL);
-        registerPool(ExtraCrops.LightFuelBerry, BERRY, OIL);
-        registerPool(ExtraCrops.HeavyFuelBerry, BERRY, OIL);
-        registerPool(ExtraCrops.HydricSulfideBerry, BERRY, SULFUR);
-        registerPool(ExtraCrops.SulfuricAcidBerry, BERRY, SULFUR);
-        registerPool(ExtraCrops.DieselBerry, BERRY, OIL);
-        registerPool(ExtraCrops.AceticAcidBerry, BERRY);
-        registerPool(ExtraCrops.EthenoneBerry, BERRY);
-        registerPool(ExtraCrops.CombustionPromoterBerry, BERRY, FIERY);
     }
 
     /**

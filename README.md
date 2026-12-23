@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 116 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 116 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。0.3.1 起 15 种 LV/MV 入门化学浆果取消杂交池注册，只保留机器繁殖配方。
 
 [English](#english) | [中文](#中文)
 
@@ -39,7 +39,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 - 繁殖电压按产物正常获取的电压校准：氧、氢、氯、氮、氦、天然气、苯、轻燃油、重燃油、硫化氢、硫酸降到 **LV**；氩气升到 **IV**；氡、氖、氪、氙升到 **EV**；奥加涅松升到 **UV**；四硝基甲烷、高十六烷值柴油升到 **HV**；柴油、乙酸、乙烯酮、助燃剂保持 **MV**，硝酸保持 **HV**，铬、镁、钙铝榴石保持 **MV**。
 - 气体浆果和燃油浆果的父母本改成花主题（见下文表格）；化学浆果和助燃剂浆果沿用原父母本。
 - 15 种固体作物（钙铝榴石、铬、镁和 12 种占位作物）的掉落从粉/宝石/粉碎矿改为 **4 个对应材料的叶子**，一个叶子在离心机里（LV，20 秒）产出 **9 个对应材料的粉**。
-- LV/MV 的入门浆果（氧气、氢气、氯气、氮气、氦气、天然气、苯、轻燃油、重燃油、硫化氢、硫酸、柴油、乙酸、乙烯酮、助燃剂）重新加入杂交池，可以靠普通杂交获得；其余仍只走机器繁殖。
+- LV/MV 的入门浆果（氧气、氢气、氯气、氮气、氦气、天然气、苯、轻燃油、重燃油、硫化氢、硫酸、柴油、乙酸、乙烯酮、助燃剂）与其余气体/燃油/化学浆果一样只走机器繁殖，不进任何杂交池（0.3.1 起取消它们的杂交池注册，仅保留机器配方）。
 
 ![作物贴图预览](docs/crop-textures-preview.png)
 
@@ -65,7 +65,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 氙气浆果 | 1000 mB 氙气 | 22 秒 | EV | 同上，量最少的一档 |
 | 奥加涅松浆果 | 1000 mB 奥加涅松 | 30 秒 | UV | 人工合成的超重元素，没有天然来源 |
 
-提取配方在流体提取机里，LV，一个浆果换一桶气。**LV 的七种**（氧气、氢气、氯气、氮气、氦气、天然气、苯）重新加入了浆果池（天然气另在石油池），可以靠普通杂交获得；**IV 及以上的**（氩气、氡气、氖气、氪气、氙气、奥加涅松）仍只走机器繁殖，不进任何杂交池。所有十三种都保留了确定的父母组合，知道配方就能在作物繁殖机里直接做。
+提取配方在流体提取机里，LV，一个浆果换一桶气。全部十三种气体浆果都只走机器繁殖，不进任何杂交池（0.3.1 起 LV 的七种也移出杂交池）；所有十三种都保留了确定的父母组合，知道配方就能在作物繁殖机里直接做。
 
 父母本改成了花主题（石油浆果只留给天然气）。括号里是基础模组里的英文名——CropsNH 没有中文语言文件，游戏里显示的就是这些英文名。
 
@@ -130,7 +130,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 提取配方仍在流体提取机里，LV，一个浆果换一桶；种植条件照抄石油浆果（tier 8、1200 tick、石油底土、不限生物群系），只有上面表中的收获数量不同。
 
-繁殖电压见上表：硝酸浆果、四硝基甲烷浆果和高十六烷值柴油浆果需要 **HV** 繁殖机，仍只走机器繁殖、不进杂交池；柴油、乙酸、乙烯酮（MV）和硫化氢、硫酸（LV）加入了浆果池（硫化氢、硫酸另在硫池，柴油另在石油池），可以靠普通杂交获得。硝酸浆果的三个气体父本只有 HV 繁殖机放得下；乙酸浆果除了氢气和氧气浆果这两个父本，还需要一份**碳粉**作为繁殖机催化剂。
+繁殖电压见上表：硝酸浆果、四硝基甲烷浆果和高十六烷值柴油浆果需要 **HV** 繁殖机；柴油、乙酸、乙烯酮（MV）和硫化氢、硫酸（LV）同样只走机器繁殖、不进杂交池（0.3.1 起取消它们的杂交池注册）。硝酸浆果的三个气体父本只有 HV 繁殖机放得下；乙酸浆果除了氢气和氧气浆果这两个父本，还需要一份**碳粉**作为繁殖机催化剂。
 
 | 浆果 | 父本 | 父本 | 父本 / 催化剂 |
 |---|---|---|---|
@@ -324,8 +324,8 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 ### 怎么玩
 
 - **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。46 种固体作物（原 15 种 + 0.0.13 的 5 种 + 0.0.14 的 14 种 + 0.0.15 的 12 种）每次收获 4 个对应材料的叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉；0.0.13 的物品作物种在泥土/草方块上，每次收获 2 个对应物品（神秘碎片为 7 种均分、平均 2 个）；0.0.14 的氟气浆果流体提取 HV、24 秒换 1000 mB 氟，0.0.14 的物品作物兰波顿种在泥土/草方块上、每次收获 2 个兰波顿水晶；0.0.15 的龙血浆果流体提取 40 秒换 1000 mB 龙血。0.0.16 的 13 种小麦作物种在耕地上（farmland），不要求底土；魔力小麦生长时 75 格内需有灵气节点，复兴小麦杂交时 25 格内需有节点、生长时给 16 格内的节点补充要素，充能小麦生长时给 8 格内的节点随机增加要素。0.0.18 起，GT 电池箱（Battery Buffer）与 ProjectRed 电池盒（Battery Box）也可以放置作物架且不会被踩踏；0.0.21 起电池箱按电压等级分为独立的土壤列表（`batteryBoxLV` ~ `batteryBoxMAX`），每级电池浆果只能种在同级电池箱上（ProjectRed 电池盒不再作为土壤），产量按电池箱的格子边长与电压等级缩放；电池浆果可提取为电池浆果汁、2 个浆果可离心为 1 个电力固态方块（LV 配方 30 EU/t，蒸汽离心机等蒸汽多方块可执行）。
-- **杂交**：钙铝榴石在成瘾物池（`ADDICTIVE`），铬、镁在矿物池和金属池里；LV/MV 的 15 种入门浆果（氧气、氢气、氯气、氮气、氦气、天然气、苯、轻燃油、重燃油、硫化氢、硫酸、柴油、乙酸、乙烯酮、助燃剂）加入了浆果池（部分另在石油/硫/烈焰池），可以靠普通杂交获得。其余 12 种宝石/工业矿物作物（紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、硼砂、冰晶石、锂辉石、锂云母、沸石、滑石）目前没有任何配方，也不进任何杂交池，玩家无法获得，只在 NEI 的作物页里显示。
-- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）；气体浆果和燃油浆果的父母本已改成花主题（见上文表格），化学浆果和助燃剂浆果沿用原父母本。燃油浆果和硝酸浆果是三亲本配方，乙酸浆果需要碳粉作催化剂，助燃剂浆果需要硝石粉或硝酸钠粉作催化剂。HV 及以上的浆果（硝酸、四硝基甲烷、高十六烷值柴油、氩气、氡、氖、氪、氙、奥加涅松）**只有**机器繁殖这一条路。0.0.13 的 15 种蜜蜂主题作物、0.0.14 的 16 种、0.0.15 的 13 种矿物/金属主题作物与 0.0.16 的 13 种神秘时代小麦作物同样只走确定性机器繁殖（不进杂交池），父母本见上表。
+- **杂交**：钙铝榴石在成瘾物池（`ADDICTIVE`），铬、镁在矿物池和金属池里；LV/MV 的 15 种入门浆果（氧气、氢气、氯气、氮气、氦气、天然气、苯、轻燃油、重燃油、硫化氢、硫酸、柴油、乙酸、乙烯酮、助燃剂）只走机器繁殖，不进任何杂交池（0.3.1 起取消其杂交池注册）。其余 12 种宝石/工业矿物作物（紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、硼砂、冰晶石、锂辉石、锂云母、沸石、滑石）目前没有任何配方，也不进任何杂交池，玩家无法获得，只在 NEI 的作物页里显示。
+- **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）；气体浆果和燃油浆果的父母本已改成花主题（见上文表格），化学浆果和助燃剂浆果沿用原父母本。燃油浆果和硝酸浆果是三亲本配方，乙酸浆果需要碳粉作催化剂，助燃剂浆果需要硝石粉或硝酸钠粉作催化剂。全部气体、燃油、化学与助燃剂浆果都**只有**机器繁殖这一条路。0.0.13 的 15 种蜜蜂主题作物、0.0.14 的 16 种、0.0.15 的 13 种矿物/金属主题作物与 0.0.16 的 13 种神秘时代小麦作物同样只走确定性机器繁殖（不进杂交池），父母本见上表。
 - **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（原有 27 种 + 0.0.13 的 15 种 + 0.0.14 的 16 种 + 0.0.15 的 13 种 + 0.0.16 的 13 种 + 0.0.21 的 14 种，共 98 种），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。46 个叶子离心配方（1 叶 → 9 粉，LV，20 秒）、14 个电池浆果汁流体提取配方与 5 个电力固态方块离心配方（LV~IV）同样能在 NEI 查到。
 
 ### 版本号
@@ -371,7 +371,7 @@ Twelve of these **are placeholders for now**: the 6 gems other than grossular an
 - The breeder voltage is calibrated to the tier the product is normally made at: oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide and sulfuric acid drop to **LV**; argon rises to **IV**; radon, neon, krypton and xenon rise to **EV**; oganesson rises to **UV**; tetranitromethane and high cetane diesel rise to **HV**; diesel, acetic acid, ethenone and combustion promoter stay **MV**, nitric acid stays **HV**, and chrome, magnesium and grossular stay **MV**.
 - The parents of the gas and fuel berries are now flower-themed (see the tables below); the chemical berries and the combustion promoter berry keep their original parents.
 - All 15 solid crops (grossular, chrome, magnesium and the 12 placeholders) now drop **4 material leaves** instead of dust, gems or crushed ore. One leaf centrifuges (LV, 20 s) into **9 dust** of the same material.
-- The LV and MV entry berries (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide, sulfuric acid, diesel, acetic acid, ethenone and combustion promoter) rejoin the mutation pools and can be crossbred normally; everything else stays machine-only.
+- The LV and MV entry berries (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide, sulfuric acid, diesel, acetic acid, ethenone and combustion promoter) are machine-only and stay out of every mutation pool, like the rest of the gas, fuel and chemical berries (0.3.1 removed their pool registrations).
 
 ![Crop texture preview](docs/crop-textures-preview.png)
 
@@ -397,7 +397,7 @@ Thirteen gases each get a berry. They are not new plants: they are variants of t
 | Xenon Berry | 1000 mB xenon | 22 s | EV | Same, and the scarcest of that group |
 | Oganesson Berry | 1000 mB oganesson | 30 s | UV | A synthetic superheavy with no natural source at all |
 
-The recipe is a single fluid extraction: one berry in, one bucket of gas out, LV. The **seven LV berries** (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas and benzene) rejoin the berry pool (natural gas also the oil pool) and can be crossbred normally; the **IV and above** ones (argon, radon, neon, krypton, xenon and oganesson) stay machine-only and join no mutation pool. All thirteen keep their deterministic parent pairs, so a player who knows the recipe can still build them directly in the crop breeder.
+The recipe is a single fluid extraction: one berry in, one bucket of gas out, LV. All thirteen gas berries are machine-only and join no mutation pool (0.3.1 removed the pool registrations of the seven LV ones); every one keeps its deterministic parent pair, so a player who knows the recipe can still build them directly in the crop breeder.
 
 The parents are flower-themed now (the oil berry is kept only for natural gas).
 
@@ -434,7 +434,7 @@ Light fuel and heavy fuel are the two products of the oil distillation tower tha
 | Light Fuel Berry | 1000 mB light fuel | 10 s | LV | A mid-tower cut with the widest downstream use, so it is the dearer of the two |
 | Heavy Fuel Berry | 1000 mB heavy fuel | 7 s | LV | The bottom cut: cheap, but it has to be desulphurised first |
 
-The recipe is again one fluid extraction, LV, one berry per bucket, and the growing conditions are the oil berry's: tier 8, 1200 ticks, the oil sub-soil, two berries per harvest, no biome restriction. Both use an LV breeder, join the berry and oil pools so they can be crossbred normally, and keep their deterministic parent pairs.
+The recipe is again one fluid extraction, LV, one berry per bucket, and the growing conditions are the oil berry's: tier 8, 1200 ticks, the oil sub-soil, two berries per harvest, no biome restriction. Both use an LV breeder, stay machine-only and join no mutation pool (0.3.1 removed their pool registrations), and keep their deterministic parent pairs.
 
 The mutations differ from the gas berries': these take **three** parents, because the chain "oil plus cracking heat plus a desulphuriser" has to encode the feedstock, the cracking step and the sulphur chemistry at once, and two parents cannot carry all three.
 
@@ -462,7 +462,7 @@ Eight chemical berries extend the chain the fuel berries started: diesel sits be
 
 The recipe is again one LV fluid extraction per berry, and the growing conditions are the oil berry's (tier 8, 1200 ticks, oil sub-soil, no biome restriction); only the harvest counts in the table differ.
 
-The breeder tiers are in the table: the nitric acid, tetranitromethane and high cetane diesel berries need an **HV** breeder and stay machine-only, joining no pool; diesel, acetic acid and ethenone (MV) and hydric sulfide and sulfuric acid (LV) join the berry pool (hydric sulfide and sulfuric acid also the sulfur pool, diesel also the oil pool) and can be crossbred normally. The nitric acid berry takes three gas parents that only an HV breeder can hold, and the acetic acid berry needs a **dust of carbon** as its breeding catalyst on top of its hydrogen and oxygen parents.
+The breeder tiers are in the table: the nitric acid, tetranitromethane and high cetane diesel berries need an **HV** breeder; the diesel, acetic acid and ethenone (MV) and hydric sulfide and sulfuric acid (LV) berries also stay machine-only and join no mutation pool (0.3.1 removed their pool registrations). The nitric acid berry takes three gas parents that only an HV breeder can hold, and the acetic acid berry needs a **dust of carbon** as its breeding catalyst on top of its hydrogen and oxygen parents.
 
 | Berry | Parent | Parent | Third parent / catalyst |
 |---|---|---|---|
@@ -483,7 +483,7 @@ Combustion Promoter is the generator additive GTNH brews in the large chemical r
 |---|---|---|---|---|---|
 | Combustion Promoter Berry | 1000 mB combustion promoter | 22 s | 8 | Oil (`oil`) | MV |
 
-The recipe is one LV fluid extraction per berry and the oil berry's growing conditions (tier 8, 1200 ticks, oil sub-soil, no biome restriction). It uses an MV breeder, joins the berry and fiery pools (`BERRY`, `FIERY`) so it can be crossbred normally, and keeps its deterministic parent pair.
+The recipe is one LV fluid extraction per berry and the oil berry's growing conditions (tier 8, 1200 ticks, oil sub-soil, no biome restriction). It uses an MV breeder, stays machine-only and joins no mutation pool (0.3.1 removed its pool registration), and keeps its deterministic parent pair.
 
 | Berry | Parent | Parent | Catalyst |
 |---|---|---|---|
@@ -655,8 +655,8 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 ### How it plays
 
 - **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too. The 46 solid crops (the original 15, the five from 0.0.13, the fourteen from 0.0.14 and the twelve from 0.0.15) harvest 4 material leaves each, and a centrifuge turns one leaf into 9 dust (LV, 20 s); the 0.0.13 item crops grow on dirt and grass and drop two items per harvest (the thaumic shards crop splits its two between the seven shards); the 0.0.14 fluorine berry extracts to 1000 mB fluorine at HV in 24 s, and the 0.0.14 item crop lapotron grows on dirt and grass and drops two lapotron crystals; the 0.0.15 dragon blood berry extracts to 1000 mB dragon blood in 40 s. The 13 wheat crops of 0.0.16 grow on farmland and need no sub-soil; Vis Wheat needs a node within 75 blocks to grow, Rejuvenating Wheat must be bred within 25 blocks of a node and recharges the nearest node within 16 blocks as it grows, and Empowering Wheat randomly adds aspects to nodes within 8 blocks as it grows. Since 0.0.18, GregTech battery buffers and ProjectRed's Battery Box can hold crop sticks and are trample-immune; since 0.0.21 the buffers are split into per-tier soil lists (`batteryBoxLV` ~ `batteryBoxMAX`) that only the battery berry of the same voltage tier accepts (ProjectRed's Battery Box is no longer soil), with yield scaled by the buffer's grid size and voltage tier. Since 0.0.21 the battery berries harvest as their own battery berry items (materialLeaf items in the voltage tier's colour), extract into per-tier battery berry juice fluids and centrifuge two-for-one into solid electricity items (stone sprites tinted with the tier colour, not placeable; LV recipes are 30 EU/t and run in the steam multi-block machines).
-- **Crossbreeding**: grossular sits in the addictive pool (`ADDICTIVE`), chrome and magnesium in the mineral and metal pools; the 15 LV/MV entry berries (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide, sulfuric acid, diesel, acetic acid, ethenone and combustion promoter) join the berry pool (some also the oil, sulfur or fiery pools) and can be crossbred in world. The other twelve gem and industrial-mineral crops (amethyst, topaz, opal, jade, amber, blue topaz, borax, cryolite, spodumene, lepidolite, zeolite, talc) have no recipes and join no pool right now: they are unobtainable and only appear on NEI's crop pages.
-- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant; the gas and fuel berries have flower-themed parents now (see the tables above), while the chemical berries and the combustion promoter berry keep their original parents. The fuel berries and the nitric acid berry are three-parent recipes, the acetic acid berry needs carbon dust as a catalyst, and the combustion promoter berry needs saltpeter or sodium nitrate dust as a catalyst. The HV and above berries (nitric acid, tetranitromethane, high cetane diesel, argon, radon, neon, krypton, xenon and oganesson) are **only** obtainable through the breeder. The 15 bee themed crops of 0.0.13, the 16 mineral and metal themed crops of 0.0.14, the 13 LuV~UEV crops of 0.0.15 and the 13 Thaumcraft wheat crops of 0.0.16 are breeder-only too (no mutation pool); their parent pairs are in the tables above.
+- **Crossbreeding**: grossular sits in the addictive pool (`ADDICTIVE`), chrome and magnesium in the mineral and metal pools; the 15 LV/MV entry berries (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide, sulfuric acid, diesel, acetic acid, ethenone and combustion promoter) are machine-only and join no mutation pool (0.3.1 removed their pool registrations). The other twelve gem and industrial-mineral crops (amethyst, topaz, opal, jade, amber, blue topaz, borax, cryolite, spodumene, lepidolite, zeolite, talc) have no recipes and join no pool right now: they are unobtainable and only appear on NEI's crop pages.
+- **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant; the gas and fuel berries have flower-themed parents now (see the tables above), while the chemical berries and the combustion promoter berry keep their original parents. The fuel berries and the nitric acid berry are three-parent recipes, the acetic acid berry needs carbon dust as a catalyst, and the combustion promoter berry needs saltpeter or sodium nitrate dust as a catalyst. All gas, fuel, chemical and combustion-promoter berries are **only** obtainable through the breeder. The 15 bee themed crops of 0.0.13, the 16 mineral and metal themed crops of 0.0.14, the 13 LuV~UEV crops of 0.0.15 and the 13 Thaumcraft wheat crops of 0.0.16 are breeder-only too (no mutation pool); their parent pairs are in the tables above.
 - **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (the original 27, the 15 from 0.0.13, the 16 from 0.0.14, the 13 from 0.0.15, the 13 from 0.0.16 and the 14 from 0.0.21, 98 in all), with full NEI recipes; the twelve placeholder crops never appear in machine recipes. The 46 leaf centrifuge recipes (1 leaf → 9 dust, LV, 20 s), the 14 battery berry juice fluid extraction recipes and the 5 solid electricity centrifuge recipes (LV~IV) show up in NEI as well.
 
 ### Versioning
