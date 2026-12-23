@@ -27,6 +27,13 @@ public final class ExtraMaterialLeafVariants {
     /** Meta id of the first variant this addon owns. */
     private static final int FIRST_ID = 35;
 
+    /**
+     * Meta id of the first Thaumcraft aspect berry variant. Those variants are registered dynamically by
+     * {@link com.cropsnhextra.crops.ExtraAspectCropLoader} only when Thaumcraft is installed, so their ids start right
+     * after the last static variant and are handed out in aspect registry order.
+     */
+    public static final int FIRST_ASPECT_ID = FIRST_ID + 94;
+
     // spotless:off
     // The first three are the gases of the original release; everything after them was appended later.
     public static final ExtraMaterialLeafVariant oxygenBerry     = new ExtraMaterialLeafVariant(FIRST_ID,      "oxygenBerry",     "oxygen");

@@ -602,6 +602,7 @@ public final class ExtraCrops {
         crops.add(NaquadahFuelBerryMkIV);
         crops.add(NaquadahFuelBerryMkV);
         crops.add(NaquadahFuelBerryMkVI);
+        crops.addAll(ExtraAspectCropLoader.all());
         return crops;
     }
 }

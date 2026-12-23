@@ -39,7 +39,7 @@ public final class ThaumcraftCompat {
     private static final int MAX_ASPECT_AMOUNT = 256;
 
     /** Aspect tags of the six primal aspects, used for the weighted random aspect pick. */
-    private static final String[] PRIMAL_TAGS = { "earth", "water", "fire", "air", "order", "entropy" };
+    private static final String[] PRIMAL_TAGS = { "terra", "aqua", "ignis", "aer", "ordo", "perditio" };
 
     /** Aspect tags of the six primal aspects in the order used for the mana bean drop. */
     public static final String[] PRIMAL_ASPECTS = { "air", "fire", "water", "earth", "order", "entropy" };
@@ -289,4 +289,106 @@ public final class ThaumcraftCompat {
     }
 
     // endregion mana beans
+
+    // region aspect api
+
+    private static boolean aspectApiChecked = false;
+    private static boolean aspectApiAvailable = false;
+    private static Method aspectGetAspect;
+    private static Method aspectGetColor;
+    private static Method aspectGetComponents;
+    private static Method aspectGetTag;
+    private static Method registerObjectTag;
+
+    private static boolean initAspectApi() {
+        if (aspectApiChecked) return aspectApiAvailable;
+        aspectApiChecked = true;
+        try {
+            if (!init()) return false;
+            aspectGetAspect = aspectClass.getMethod("getAspect", String.class);
+            aspectGetColor = aspectClass.getMethod("getColor");
+            aspectGetComponents = aspectClass.getMethod("getComponents");
+            aspectGetTag = aspectClass.getMethod("getTag");
+            Class<?> thaumcraftApi = Class.forName("thaumcraft.api.ThaumcraftApi");
+            registerObjectTag = thaumcraftApi.getMethod("registerObjectTag", ItemStack.class, aspectListClass);
+            aspectListCtor = aspectListClass.getConstructor();
+            aspectApiAvailable = true;
+        } catch (Throwable t) {
+            aspectApiAvailable = false;
+        }
+        return aspectApiAvailable;
+    }
+
+    /** Tags of every aspect currently registered, in the map's iteration order. Empty when Thaumcraft is absent. */
+    public static List<String> getAspectTags() {
+        if (!initAspectApi()) return Collections.emptyList();
+        try {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> map = (Map<String, Object>) aspectMapField.get(null);
+            if (map == null || map.isEmpty()) return Collections.emptyList();
+            return new ArrayList<>(map.keySet());
+        } catch (Throwable t) {
+            return Collections.emptyList();
+        }
+    }
+
+    /** The aspect registered under {@code tag}, or null when Thaumcraft is absent or the tag is unknown. */
+    public static Object getAspect(String tag) {
+        if (tag == null || !initAspectApi()) return null;
+        try {
+            return aspectGetAspect.invoke(null, tag);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** The 24-bit RGB colour Thaumcraft uses for this aspect. */
+    public static int getAspectColor(Object aspect) {
+        if (aspect == null || !initAspectApi()) return 0xFFFFFF;
+        try {
+            return (Integer) aspectGetColor.invoke(aspect);
+        } catch (Throwable t) {
+            return 0xFFFFFF;
+        }
+    }
+
+    /** Tags of the two components of a compound aspect, or an empty array for a primal aspect. */
+    public static String[] getAspectComponentTags(Object aspect) {
+        if (aspect == null || !initAspectApi()) return new String[0];
+        try {
+            Object[] components = (Object[]) aspectGetComponents.invoke(aspect);
+            if (components == null || components.length == 0) return new String[0];
+            String[] tags = new String[components.length];
+            int count = 0;
+            for (Object component : components) {
+                if (component == null) continue;
+                String tag = (String) aspectGetTag.invoke(component);
+                if (tag != null && !tag.isEmpty()) tags[count++] = tag;
+            }
+            String[] trimmed = new String[count];
+            System.arraycopy(tags, 0, trimmed, 0, count);
+            return trimmed;
+        } catch (Throwable t) {
+            return new String[0];
+        }
+    }
+
+    /**
+     * Tags {@code stack} with one aspect so the Thaumometer shows it and the Alchemical Furnace burns it into essentia.
+     *
+     * @return true when the tag was registered
+     */
+    public static boolean registerObjectTag(ItemStack stack, Object aspect, int amount) {
+        if (stack == null || aspect == null || !initAspectApi()) return false;
+        try {
+            Object list = aspectListCtor.newInstance();
+            listAdd.invoke(list, aspect, amount);
+            registerObjectTag.invoke(null, stack, list);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    // endregion aspect api
 }

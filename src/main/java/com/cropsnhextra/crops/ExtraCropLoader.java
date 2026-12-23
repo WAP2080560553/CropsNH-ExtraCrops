@@ -42,6 +42,8 @@ public final class ExtraCropLoader {
         // The berry crops build their drop table out of the material leaf variants, so those have to exist first.
         ExtraMaterialLeafVariants.register();
         ExtraCrops.init();
+        // Must run before the loop below so the dynamically registered aspect crops are part of ExtraCrops.all().
+        ExtraAspectCropLoader.init();
 
         for (ExtraCropCard crop : ExtraCrops.all()) {
             CropRegistry.instance.register(crop);

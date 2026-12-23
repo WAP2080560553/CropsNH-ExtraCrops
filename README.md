@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 116 种作物：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。0.3.1 起 15 种 LV/MV 入门化学浆果取消杂交池注册，只保留机器繁殖配方。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 116 种作物（安装神秘时代4时另追加源质作物，见下文）：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。0.3.1 起 15 种 LV/MV 入门化学浆果取消杂交池注册，只保留机器繁殖配方。0.3.2 起，安装神秘时代4时还会读取运行时源质注册表，为每个源质（含附属与联动模组添加的源质）追加一种源质作物：植株贴图用荧光菇按源质颜色染色，炼金炉可烧出 1 点对应源质，魔导透镜扫描可见所含源质。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@
 
 CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 110 种：
+这个附属模组补上 116 种（0.3.2 起安装神秘时代4时另有 70 种源质作物，不装则不出现）：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
@@ -29,6 +29,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 矿物/金属主题（0.0.15） | 稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽 | 13 |
 | 神秘时代小麦（0.0.16） | 调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦 | 13 |
 | 电池浆果（0.0.19，0.0.21 起 LV~MAX） | LV电池浆果、MV电池浆果、HV电池浆果、EV电池浆果、IV电池浆果、LuV电池浆果、ZPM电池浆果、UV电池浆果、UHV电池浆果、UEV电池浆果、UIV电池浆果、UMV电池浆果、UXV电池浆果、MAX电池浆果 | 14 |
+| 源质作物（0.3.2，仅安装神秘时代4时） | 基础 48 种源质 + 附属/联动模组添加的源质（禁忌魔法 7 种、格雷科技 10 种、神秘时代靴子 2 种、扭曲空间科技 1 种、魔法蜜蜂 1 种、无尽贪婪 1 种，随已装附属与配置变化） | 70 |
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
@@ -173,6 +174,23 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 硅岩燃料浆果 Mk-VI | 1000 mB 硅岩基流体燃料 Mk-VI | 240 秒 | UXV | 28 | Mk-V 浆果 | 宇宙中子态素 | 三钛粉 |
 
 提取配方仍在流体提取机里，LV，一个浆果换一桶，时长取各级燃料在通用硅岩燃料引擎里的燃烧时长（60/70/80/100/160/240 tick）。种植条件照抄石油浆果（tier 8、1200 tick、石油底土、每次 2 个、不限生物群系）。六种全部只走繁殖机确定性配方，不进杂交池；催化剂与配方里真实消耗的原料对应，且不消耗。
+
+### 源质作物（0.3.2，仅安装神秘时代4时）
+
+安装神秘时代4（Thaumcraft）时，本模组会在所有模组初始化完成后读取其运行时源质注册表（`Aspect.aspects`），为每一个存在的源质注册一种源质作物：基础 48 种（六种基础源质与四十二种复合源质），以及当前 GTNH 里由附属和联动模组添加的源质（禁忌魔法 7 种、格雷科技 10 种、神秘时代靴子 2 种、扭曲空间科技 1 种、魔法蜜蜂 1 种、无尽贪婪 1 种）。未安装神秘时代4时，这些作物、物品和贴图完全不会注册，也不会有任何配方。
+
+- **植株与种子**：源质作物沿用浆果类作物的生长条件（石油底土、tier 8、1200 tick、每次收获 2 个源质浆果、繁殖机默认 MV）；植株贴图使用基础模组的荧光菇（glowshroom）五个生长阶段，按源质的 RGB 颜色染色；种子沿用孢子（spore）形状，由源质颜色着色，物品贴图为荧光菇的染色图标。
+- **炼金炉与魔导透镜**：每个源质浆果都通过 `ThaumcraftApi.registerObjectTag` 注册了 1 点对应源质的物品源质，放进神秘时代的炼金炉（Alchemical Furnace）可烧出 1 点对应源质；魔导透镜扫描源质浆果会显示它含有的源质。
+- **繁殖**：全部只走作物繁殖机的确定性配方，不进杂交池。复合源质的父母就是它的两个组成源质（例如风源质 + 火源质 → 光源质）；六种基础源质使用固定组合（见下表）。如果某个源质的父母本在当前环境里没有注册（比如缺少某个基础模组作物），会自动退回到可用的基础作物组合，不会出现无配方的情况。
+
+| 基础源质 | 父母本 | 父母本 |
+|---|---|---|
+| 风（Aer） | 微光叶（Shimmerleaf） | 荧光花（Glowflower） |
+| 地（Terra） | 盖亚疣（Gaia Wart） | 石百合（Stone Lily） |
+| 火（Ignis） | 余烬珍珠（Cinderpearl） | 烈焰芦苇（Blazereed） |
+| 水（Aqua） | 睡莲（Water Lily） | 盐根（Salty Root） |
+| 秩序（Ordo） | 神秘矿石浆果（Thaumium Ore Berry） | 神秘锭矿石浆果（Thauminite Ore Berry） |
+| 混沌（Perditio） | 虚空矿石浆果（Void Ore Berry） | 死灵花（Necrobloom） |
 
 ### 蜜蜂主题作物（0.0.13）
 
@@ -330,7 +348,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.0-GTNH` 已发布，之后 `0.3.1`、`0.3.2` … 依次类推；jar 名字和 release 标签始终与版本号一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.2-GTNH` 已发布，之后 `0.3.3` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
@@ -344,7 +362,7 @@ MITNC-1.0（MIT + NO CLAUDE），见 [LICENSE](LICENSE) 与 [the-shop/mitnc](htt
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 116 more:
+This addon adds 116 more (plus one aspect crop per Thaumcraft aspect when Thaumcraft is installed, 70 in the current GTNH pack):
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -361,6 +379,7 @@ This addon adds 116 more:
 | Mineral and metal themed (0.0.15) | Rare Earth, Europium, Trinium, Oriharukon, Dragon Blood Berry, Lutetium, Americium, Naquadria, Neutronium, Cosmic Neutronium, Kevlar, Infinity Catalyst, Infinity | 13 |
 | Thaumcraft wheat (0.0.16) | Attuned Wheat, Eldritch Wheat, Esoteric Wheat, Mysterious Wheat, Arcane Wheat, Charmed Wheat, Enchanted Wheat, Supernatural Wheat, Ethereal Wheat, Infernal Wheat, Vis Wheat, Rejuvenating Wheat, Empowering Wheat | 13 |
 | Battery berries (0.0.19, LV~MAX since 0.0.21) | LV Battery Berry, MV Battery Berry, HV Battery Berry, EV Battery Berry, IV Battery Berry, LuV Battery Berry, ZPM Battery Berry, UV Battery Berry, UHV Battery Berry, UEV Battery Berry, UIV Battery Berry, UMV Battery Berry, UXV Battery Berry, MAX Battery Berry | 14 |
+| Aspect crops (0.3.2, only with Thaumcraft) | The 48 base aspects plus aspects added by addons and integrations (Forbidden Magic 7, GregTech 10, Thaumic Boots 2, TwistSpaceTechnology 1, MagicBees 1, Avaritia 1; varies with the installed addons and config) | 70 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
 
@@ -505,6 +524,23 @@ The six naquadah fuel berries cover GoodGenerator's six grades of naquadah-based
 | Naquadah Fuel Berry Mk-VI | 1000 mB Naquadah-Based Liquid Fuel Mk-VI | 240 s | UXV | 28 | Mk-V Berry | Cosmic Neutronium | Tritanium dust |
 
 The recipe is still one LV fluid extraction per berry, yielding a full bucket; the durations follow the burn time each grade gets in the Naquadah Fuel Engine (60/70/80/100/160/240 ticks). Growing conditions are the oil berry's (tier 8, 1200 ticks, oil sub-soil, 2 per harvest, no biome restriction). All six are machine-only and stay out of the mutation pools; each catalyst mirrors a feedstock actually used by that grade's recipe and is not consumed.
+
+### Aspect crops (0.3.2, only with Thaumcraft)
+
+When Thaumcraft is installed, this addon reads Thaumcraft's runtime aspect registry (`Aspect.aspects`) after all mods have initialised and registers one aspect crop for every aspect that exists: the 48 base aspects (six primals and forty-two compounds) plus the aspects added by addons and cross-mod integrations in the current GTNH pack (Forbidden Magic 7, GregTech 10, Thaumic Boots 2, TwistSpaceTechnology 1, MagicBees 1, Avaritia 1). Without Thaumcraft these crops, items and sprites are not registered at all and no recipes exist.
+
+- **Plant and seeds**: aspect crops keep the berry growing conditions (oil sub-soil, tier 8, 1200 ticks, 2 aspect berries per harvest, breeder tier MV). The plant sprites are the base mod's glowshroom mushroom across its five growth stages, recoloured to the aspect's RGB colour; the seed keeps the spore shape and is tinted with the aspect colour, and the berry's item sprite is the recoloured glowshroom icon.
+- **Alchemical Furnace and Thaumometer**: every aspect berry is tagged through `ThaumcraftApi.registerObjectTag` with one point of its aspect, so the Alchemical Furnace burns it into 1 point of that aspect's essentia and the Thaumometer shows the aspect when scanning it.
+- **Breeding**: every aspect crop has a deterministic crop-breeder recipe and joins no mutation pool. A compound aspect's parents are its two component aspects (e.g. Air + Fire -> Light); the six primals use fixed pairs (table below). If a parent crop is not registered in the current environment (for example a missing base-mod crop), the recipe falls back to an available base crop pair, so no aspect is left without a recipe.
+
+| Primal aspect | Parent | Parent |
+|---|---|---|
+| Aer (Air) | Shimmerleaf | Glowflower |
+| Terra (Earth) | Gaia Wart | Stone Lily |
+| Ignis (Fire) | Cinderpearl | Blazereed |
+| Aqua (Water) | Water Lily | Salty Root |
+| Ordo (Order) | Thaumium Ore Berry | Thauminite Ore Berry |
+| Perditio (Entropy) | Void Ore Berry | Necrobloom |
 
 ### Bee themed crops (0.0.13)
 
@@ -661,7 +697,7 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 
 ### Versioning
 
-`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.0-GTNH` are released, so the next release is `0.3.1`, and so on; the jar name and the release tag always match the version.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.2-GTNH` are released, so the next release is `0.3.3`, and so on; the jar name and the release tag always match the version.
 
 ### License
 

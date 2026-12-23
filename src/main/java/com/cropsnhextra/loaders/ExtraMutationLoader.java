@@ -14,15 +14,22 @@ import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.STICKY;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.STONE;
 import static com.gtnewhorizon.cropsnh.api.CropsNHMutationPools.WHITE;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.cropsnhextra.crops.ExtraAspectCropLoader;
 import com.cropsnhextra.crops.ExtraCropCard;
 import com.cropsnhextra.crops.ExtraCrops;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBatteryBerry;
+import com.cropsnhextra.crops.berries.CropAspectBerry;
 import com.cropsnhextra.farming.requirements.MoonPhaseBreedingRequirement;
 import com.cropsnhextra.farming.requirements.NodeRangeBreedingRequirement;
 import com.gtnewhorizon.cropsnh.api.CropsNHCrops;
+import com.gtnewhorizon.cropsnh.api.ICropCard;
 import com.gtnewhorizon.cropsnh.farming.mutation.CropMutation;
 import com.gtnewhorizon.cropsnh.farming.requirements.breeding.MachineBreedingCatalystRequirement;
 import com.gtnewhorizon.cropsnh.farming.registries.MutationRegistry;
+import com.gtnewhorizon.cropsnh.utility.LogHelper;
 import com.gtnewhorizon.gtnhlib.util.map.ItemStackMap;
 
 import net.minecraft.item.ItemStack;
@@ -74,6 +81,7 @@ public final class ExtraMutationLoader {
         registerWheatMutations();
         registerBatteryBerryMutations();
         registerNaquadahFuelMutations();
+        registerAspectMutations();
     }
 
     private static void registerGemMutations() {
@@ -640,5 +648,89 @@ public final class ExtraMutationLoader {
                     .addRequirement(
                         new MachineBreedingCatalystRequirement()
                             .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Tritanium, 1))));
+    }
+
+    /**
+     * The Thaumcraft aspect berries (0.3.2). Primal aspects use a fixed pair of base crops; every compound aspect is
+     * bred from the crops of the aspects it is made of, so the breeding tree mirrors the aspect tree. All are
+     * machine-only and stay out of the mutation pools. The list is empty when Thaumcraft is not installed.
+     */
+    private static void registerAspectMutations() {
+        for (ExtraCropCard crop : ExtraAspectCropLoader.all()) {
+            if (!(crop instanceof CropAspectBerry)) continue;
+            CropAspectBerry aspectCrop = (CropAspectBerry) crop;
+            ICropCard[] parents = resolveAspectParents(aspectCrop);
+            if (parents == null) {
+                LogHelper.warn(
+                    "Skipping the mutation for aspect crop " + aspectCrop.getAspectTag() + ": no valid parent pair");
+                continue;
+            }
+            registerMutation(new CropMutation(aspectCrop, parents[0], parents[1]).machineOnly());
+        }
+    }
+
+    private static ICropCard[] resolveAspectParents(CropAspectBerry crop) {
+        String[] components = crop.getComponentTags();
+        if (components.length == 0) {
+            return primalParentPair(crop.getAspectTag());
+        }
+        ICropCard first = ExtraAspectCropLoader.getByTag(components[0]);
+        ICropCard second = components.length > 1 ? ExtraAspectCropLoader.getByTag(components[1]) : null;
+        return distinctParentPair(first, second);
+    }
+
+    private static ICropCard[] primalParentPair(String tag) {
+        switch (tag) {
+            case "aer":
+                return distinctParentPair(CropsNHCrops.Shimmerleaf, CropsNHCrops.Glowflower);
+            case "terra":
+                return distinctParentPair(CropsNHCrops.GaiaWart, CropsNHCrops.StoneLily);
+            case "ignis":
+                return distinctParentPair(CropsNHCrops.Cinderpearl, CropsNHCrops.Blazereed);
+            case "aqua":
+                return distinctParentPair(CropsNHCrops.Waterlily, CropsNHCrops.SaltyRoot);
+            case "ordo":
+                return distinctParentPair(CropsNHCrops.ThaumiumOreBerry, CropsNHCrops.ThauminiteOreBerry);
+            case "perditio":
+                return distinctParentPair(CropsNHCrops.VoidOreBerry, CropsNHCrops.Necrobloom);
+            default:
+                return distinctParentPair(null, null);
+        }
+    }
+
+    /**
+     * Fills in any missing parent with an always-registered base crop, since some parents are gated behind optional
+     * mods (Glowflower on Biomes O' Plenty, ThauminiteOreBerry on Thaumic Bases) and {@link CropMutation} rejects null
+     * or duplicate parents.
+     */
+    private static ICropCard[] distinctParentPair(ICropCard first, ICropCard second) {
+        List<ICropCard> fallbacks = fallbackParents();
+        ICropCard parent1 = first != null ? first : firstAvailable(fallbacks, null);
+        ICropCard parent2 = second != null ? second : firstAvailable(fallbacks, parent1);
+        if (parent2 == parent1) {
+            parent2 = firstAvailable(fallbacks, parent1);
+        }
+        if (parent1 == null || parent2 == null || parent1 == parent2) return null;
+        return new ICropCard[] { parent1, parent2 };
+    }
+
+    private static ICropCard firstAvailable(List<ICropCard> candidates, ICropCard exclude) {
+        for (ICropCard candidate : candidates) {
+            if (candidate != null && candidate != exclude) return candidate;
+        }
+        return null;
+    }
+
+    private static List<ICropCard> fallbackParents() {
+        List<ICropCard> crops = new ArrayList<>();
+        crops.add(CropsNHCrops.GaiaWart);
+        crops.add(CropsNHCrops.Wheat);
+        crops.add(CropsNHCrops.StarWart);
+        crops.add(CropsNHCrops.Necrobloom);
+        crops.add(CropsNHCrops.StoneLily);
+        crops.add(CropsNHCrops.Blazereed);
+        crops.add(CropsNHCrops.Waterlily);
+        crops.add(CropsNHCrops.SaltyRoot);
+        return crops;
     }
 }
