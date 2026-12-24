@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 118 种作物（安装神秘时代4时另追加源质作物，见下文）：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、九种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。0.3.1 起 15 种 LV/MV 入门化学浆果取消杂交池注册，只保留机器繁殖配方。0.3.2 起，安装神秘时代4时还会读取运行时源质注册表，为每个源质（含附属与联动模组添加的源质）追加一种源质作物：植株贴图用荧光菇按源质颜色染色，炼金炉可烧出 1 点对应源质，魔导透镜扫描可见所含源质。0.3.3 新增大型黑叶莲（物品作物）：贴图以原版睡莲为底染成植物魔法黑莲花色、产物不可放置，睡莲 × 滨菊普通杂交并加入黑色突变池，1 个大型黑叶莲无序合成 2 个植物魔法黑莲花。0.3.4 起大型黑叶莲仅在安装植物魔法时注册与显示。0.3.5 新增高辛烷值汽油浆果（配方对应大化反的高辛烷值汽油配方）。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 120 种作物（安装神秘时代4时另追加源质作物，见下文）：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、九种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。0.3.1 起 15 种 LV/MV 入门化学浆果取消杂交池注册，只保留机器繁殖配方。0.3.2 起，安装神秘时代4时还会读取运行时源质注册表，为每个源质（含附属与联动模组添加的源质）追加一种源质作物：植株贴图用荧光菇按源质颜色染色，炼金炉可烧出 1 点对应源质，魔导透镜扫描可见所含源质。0.3.3 新增大型黑叶莲（物品作物）：贴图以原版睡莲为底染成植物魔法黑莲花色、产物不可放置，睡莲 × 滨菊普通杂交并加入黑色突变池，1 个大型黑叶莲无序合成 2 个植物魔法黑莲花。0.3.4 起大型黑叶莲仅在安装植物魔法时注册与显示。0.3.5 新增高辛烷值汽油浆果（配方对应大化反的高辛烷值汽油配方）。0.3.6 新增鲜血浆果与 LP 浆果（仅在安装血魔法时注册）：鲜血浆果在血之祭坛附近使用可为祭坛补充 1000 LP；LP 浆果长按右键食用可为灵魂网络增加 1000 LP，且每吃一颗都会延长下一颗的食用时间。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@
 
 CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 118 种（0.3.2 起安装神秘时代4时另有 70 种源质作物，不装则不出现）：
+这个附属模组补上 120 种（0.3.2 起安装神秘时代4时另有 70 种源质作物，不装则不出现）：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
@@ -31,6 +31,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 电池浆果（0.0.19，0.0.21 起 LV~MAX） | LV电池浆果、MV电池浆果、HV电池浆果、EV电池浆果、IV电池浆果、LuV电池浆果、ZPM电池浆果、UV电池浆果、UHV电池浆果、UEV电池浆果、UIV电池浆果、UMV电池浆果、UXV电池浆果、MAX电池浆果 | 14 |
 | 源质作物（0.3.2，仅安装神秘时代4时） | 基础 48 种源质 + 附属/联动模组添加的源质（禁忌魔法 7 种、格雷科技 10 种、神秘时代靴子 2 种、扭曲空间科技 1 种、魔法蜜蜂 1 种、无尽贪婪 1 种，随已装附属与配置变化） | 70 |
 | 物品作物（0.3.3） | 大型黑叶莲 | 1 |
+| 血魔法浆果（0.3.6，仅安装血魔法时） | 鲜血浆果、LP 浆果 | 2 |
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
@@ -206,6 +207,18 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 - **收获**：每次掉落 2 个不可放置的“大型黑叶莲”物品（`item.cropsnhextra.largeBlackLotus`），并可用 1 个该物品作为种子复制催化剂。
 - **分解**：1 个大型黑叶莲无序合成 2 个植物魔法黑莲花（`Botania:blackLotus`，meta 0）；未安装植物魔法时不注册该配方。
 
+### 血魔法浆果（0.3.6，仅安装血魔法时）
+
+新增 2 种血魔法主题浆果作物，仅在安装血魔法（Blood Magic，`AWWayofTime`）时注册与显示；植株沿用石油浆果的贴图，果肉分别染成红宝石色与亮洋红色。两种作物都是 tier 8、1200 tick、石油底土（`oil`）、每次收获 2 个、机器繁殖电压 MV，且只有机器繁殖配方、不进杂交池：
+
+| 浆果 | 产物 | 繁殖电压 | 父母本 |
+|---|---|---|---|
+| 鲜血浆果 | 2 个鲜血浆果 | MV | 死灵花（Necrobloom）+ 盖亚之疣（Gaia Wart） |
+| LP 浆果 | 2 个 LP 浆果 | MV | 鲜血浆果 + 星之疣（Star Wart） |
+
+- **鲜血浆果**：在血之祭坛附近（水平 2 格、下方 2 格到上方 1 格）使用，为祭坛主储罐补充 1000 LP（`fillMainTank`）；只有祭坛实际接受了血液才会消耗 1 个浆果，距离太远或祭坛已满时不消耗。
+- **LP 浆果**：长按右键食用（原版食物动作），每颗为玩家的灵魂网络增加 1000 LP（`addCurrentEssenceToMaximum`）。它不是食物，不恢复饥饿值或饱和度，也不受 Hunger Overhaul / Spice of Life 影响；每吃下一颗，下一颗的食用时间增加 16 tick（0.8 秒），上限 600 tick（30 秒）。
+
 ### 蜜蜂主题作物（0.0.13）
 
 按蜜蜂育种章节的产物新增 15 种 LV~MV 作物：1 种浆果（蜂蜜浆果）和 14 种固体/物品作物。全部走确定性机器繁殖，不进杂交池；其中 LV/MV 入门作物也保留了确定性父母组合。
@@ -362,7 +375,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.5-GTNH` 已发布，之后 `0.3.6` … 依次类推；jar 名字和 release 标签始终与版本号一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.6-GTNH` 已发布，之后 `0.3.7` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
@@ -376,7 +389,7 @@ MITNC-1.0（MIT + NO CLAUDE），见 [LICENSE](LICENSE) 与 [the-shop/mitnc](htt
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 118 more (plus one aspect crop per Thaumcraft aspect when Thaumcraft is installed, 70 in the current GTNH pack):
+This addon adds 120 more (plus one aspect crop per Thaumcraft aspect when Thaumcraft is installed, 70 in the current GTNH pack):
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -395,6 +408,7 @@ This addon adds 118 more (plus one aspect crop per Thaumcraft aspect when Thaumc
 | Battery berries (0.0.19, LV~MAX since 0.0.21) | LV Battery Berry, MV Battery Berry, HV Battery Berry, EV Battery Berry, IV Battery Berry, LuV Battery Berry, ZPM Battery Berry, UV Battery Berry, UHV Battery Berry, UEV Battery Berry, UIV Battery Berry, UMV Battery Berry, UXV Battery Berry, MAX Battery Berry | 14 |
 | Aspect crops (0.3.2, only with Thaumcraft) | The 48 base aspects plus aspects added by addons and integrations (Forbidden Magic 7, GregTech 10, Thaumic Boots 2, TwistSpaceTechnology 1, MagicBees 1, Avaritia 1; varies with the installed addons and config) | 70 |
 | Item crop (0.3.3) | Large Black Lotus | 1 |
+| Blood Magic berries (0.3.6, only with Blood Magic) | Blood Berry, LP Berry | 2 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
 
@@ -570,6 +584,18 @@ One new item crop, the large black lotus (registered and shown only when Botania
 - **Harvest**: drops 2 unplaceable large black lotus items (`item.cropsnhextra.largeBlackLotus`) per harvest, and one of them is the seed duplication catalyst.
 - **Breakdown**: one large black lotus shapeless-crafts into 2 Botania black lotuses (`Botania:blackLotus`, meta 0); the recipe is skipped when Botania is not installed.
 
+### Blood Magic berries (0.3.6, only with Blood Magic)
+
+Two new Blood Magic themed berry crops, registered and shown only when Blood Magic (`AWWayofTime`) is installed. The plants reuse the oil berry sprites with the fruit recoloured ruby crimson and bright magenta respectively. Both are tier 8, 1200 ticks, oil soil, drop 2 per harvest, breed in an MV crop breeder, and are machine-only (no mutation pools):
+
+| Berry | Product | Breeding tier | Parents |
+|---|---|---|---|
+| Blood Berry | 2 Blood Berries | MV | Necrobloom + Gaia Wart |
+| LP Berry | 2 LP Berries | MV | Blood Berry + Star Wart |
+
+- **Blood Berry**: use it near a Blood Altar (2 blocks horizontally, 2 below to 1 above) to add 1000 LP to the altar's main tank (`fillMainTank`). One berry is consumed only when the altar actually accepted the blood, so using it out of range or on a full altar leaves the stack untouched.
+- **LP Berry**: hold right-click to eat (vanilla food action); each berry adds 1000 LP to the player's soul network (`addCurrentEssenceToMaximum`). It is not food, restores no hunger or saturation, and is not affected by Hunger Overhaul or Spice of Life. Every berry eaten lengthens the next one's use duration by 16 ticks (0.8 s), up to 600 ticks (30 s).
+
 ### Bee themed crops (0.0.13)
 
 Fifteen LV~MV crops taken from the bee breeding chapter's products: one berry (honey berry) and fourteen solid or item crops. All of them are bred deterministically in the crop breeder and none joins a mutation pool; the LV and MV entries keep their deterministic parent pairs.
@@ -725,7 +751,7 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 
 ### Versioning
 
-`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.5-GTNH` are released, so the next release is `0.3.6`, and so on; the jar name and the release tag always match the version.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.6-GTNH` are released, so the next release is `0.3.7`, and so on; the jar name and the release tag always match the version.
 
 ### License
 
@@ -740,6 +766,6 @@ MITNC-1.0 (MIT + NO CLAUDE), see [LICENSE](LICENSE) and [the-shop/mitnc](https:/
 
 Gradle itself needs Java 25; the mod compiles for Java 8 through the toolchain block in `build.gradle`.
 
-Textures are generated from the base mod's own sprites by four scripts (all need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, `tools/make_berry_textures.py` for the twenty-six berry crops (13 gas, 2 fuel, 9 chemical, 1 combustion promoter and 1 honey berry) plus the fifteen battery berries (crop stages and item sprites), `tools/make_leaf_textures.py` for the 20 material leaves dropped by the solid crops (the scheelinium leaf silhouette with the brown palette replaced by each material's GT dust colour), and `tools/make_large_black_lotus_textures.py` for the large black lotus item icon (vanilla waterlily recoloured to Botania's black lotus palette) and its three crop stages. `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
+Textures are generated from the base mod's own sprites by five scripts (all need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, `tools/make_berry_textures.py` for the twenty-six berry crops (13 gas, 2 fuel, 9 chemical, 1 combustion promoter and 1 honey berry) plus the fifteen battery berries (crop stages and item sprites), `tools/make_leaf_textures.py` for the 20 material leaves dropped by the solid crops (the scheelinium leaf silhouette with the brown palette replaced by each material's GT dust colour), `tools/make_large_black_lotus_textures.py` for the large black lotus item icon (vanilla waterlily recoloured to Botania's black lotus palette) and its three crop stages, and `tools/make_blood_berry_textures.py` for the blood berry and LP berry (crop stages and item sprites, both recoloured from the oil berry). `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
 
 Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart all forty-two berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.

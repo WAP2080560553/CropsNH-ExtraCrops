@@ -23,6 +23,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "..", "src", "main", "resources", "assets", "cropsnhextra", "textures")
 ITEMS = os.path.join(RES, "items", "materialLeaf")
+CUSTOM_ITEMS = os.path.join(RES, "items")
 
 # Fails the run when two berries come out closer than this in RGB.
 MIN_DISTANCE = 50.0
@@ -51,15 +52,16 @@ def main():
     # The item folder also holds the material leaves of the solid crops. They are a different shape and a
     # different palette, and comparing them against berries says nothing about whether a player can tell two
     # berries apart, so only the berry sprites take part in the check.
-    names = sorted(
-        os.path.splitext(name)[0]
-        for name in os.listdir(ITEMS)
-        if name.endswith("Berry.png")
-    )
+    paths = {}
+    for folder in (ITEMS, CUSTOM_ITEMS):
+        for name in sorted(os.listdir(folder)):
+            if name.endswith("Berry.png"):
+                paths.setdefault(os.path.splitext(name)[0], os.path.join(folder, name))
+    names = sorted(paths)
     means = {}
     print("%-16s %-22s %s" % ("berry", "mean fruit rgb", "hls"))
     for name in names:
-        rgb = fruit_mean(os.path.join(ITEMS, "%s.png" % name))
+        rgb = fruit_mean(paths[name])
         means[name] = rgb
         h, l, s = colorsys.rgb_to_hls(rgb[0] / 255.0, rgb[1] / 255.0, rgb[2] / 255.0)
         print("%-16s rgb(%3.0f,%3.0f,%3.0f)      h=%5.1f l=%.3f s=%.3f" % (name, *rgb, h * 360, l, s))

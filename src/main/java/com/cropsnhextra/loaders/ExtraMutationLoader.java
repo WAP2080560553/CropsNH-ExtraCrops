@@ -84,6 +84,7 @@ public final class ExtraMutationLoader {
         registerNaquadahFuelMutations();
         registerAspectMutations();
         registerLargeBlackLotusMutations();
+        registerBloodMagicMutations();
     }
 
     /**
@@ -95,6 +96,17 @@ public final class ExtraMutationLoader {
         registerPool(ExtraCrops.LargeBlackLotus, BLACK);
         registerMutation(
             new CropMutation(ExtraCrops.LargeBlackLotus, CropsNHCrops.Waterlily, CropsNHCrops.OxeyeDaisy));
+    }
+
+    /**
+     * The Blood Magic berries (0.3.6). Both are machine-only like the other berries, with no mutation pools.
+     */
+    private static void registerBloodMagicMutations() {
+        if (ExtraCrops.BloodBerry == null) return;
+        registerMutation(
+            new CropMutation(ExtraCrops.BloodBerry, CropsNHCrops.Necrobloom, CropsNHCrops.GaiaWart).machineOnly());
+        registerMutation(
+            new CropMutation(ExtraCrops.LpBerry, ExtraCrops.BloodBerry, CropsNHCrops.StarWart).machineOnly());
     }
 
     private static void registerGemMutations() {

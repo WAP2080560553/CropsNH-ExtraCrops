@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "..", "src", "main", "resources", "assets", "cropsnhextra", "textures")
 CROPS = os.path.join(RES, "blocks", "crops")
 ITEMS = os.path.join(RES, "items", "materialLeaf")
+CUSTOM_ITEMS = os.path.join(RES, "items")
 OUT = os.path.join(HERE, "..", "docs", "berry-textures-preview.png")
 
 # Same order as ExtraMaterialLeafVariants, so the sheet and the meta ids line up.
@@ -68,6 +69,8 @@ BERRIES = [
     "umvBatteryBerry",
     "uxvBatteryBerry",
     "maxBatteryBerry",
+    "bloodBerry",
+    "lpBerry",
 ]
 
 STAGES = (1, 2, 3, 4)
@@ -105,6 +108,8 @@ def main():
             path = os.path.join(CROPS, berry, "%d.png" % stage)
             sprites.append((path, Image.open(path).convert("RGBA")))
         item_path = os.path.join(ITEMS, "%s.png" % berry)
+        if not os.path.exists(item_path):
+            item_path = os.path.join(CUSTOM_ITEMS, "%s.png" % berry)
         sprites.append((item_path, Image.open(item_path).convert("RGBA")))
 
         for column, (path, sprite) in enumerate(sprites):

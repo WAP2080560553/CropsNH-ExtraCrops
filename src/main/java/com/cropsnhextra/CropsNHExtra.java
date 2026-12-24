@@ -10,6 +10,7 @@ import com.cropsnhextra.loaders.ExtraGeneratorLoader;
 import com.cropsnhextra.loaders.ExtraMutationLoader;
 import com.cropsnhextra.proxy.CommonProxy;
 import com.cropsnhextra.reference.ExtraReference;
+import com.cropsnhextra.utility.BloodMagicCompat;
 import com.cropsnhextra.utility.ExtraBatteryBerryFluids;
 
 import cpw.mods.fml.common.Mod;
@@ -73,6 +74,7 @@ public class CropsNHExtra {
     public void preInit(FMLPreInitializationEvent event) {
         ExtraBatteryBerryFluids.preInit();
         ExtraItems.preInit();
+        BloodMagicCompat.init();
         ExtraGeneratorLoader.preInit();
         proxy.registerRenderers();
     }

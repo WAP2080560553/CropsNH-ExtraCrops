@@ -41,8 +41,10 @@ import com.cropsnhextra.crops.berries.CropEthenoneBerry;
 import com.cropsnhextra.crops.berries.CropFluorineBerry;
 import com.cropsnhextra.crops.berries.CropHeavyFuelBerry;
 import com.cropsnhextra.crops.berries.CropHeliumBerry;
+import com.cropsnhextra.crops.berries.CropBloodBerry;
 import com.cropsnhextra.crops.berries.CropHighCetaneDieselBerry;
 import com.cropsnhextra.crops.berries.CropHighOctaneGasolineBerry;
+import com.cropsnhextra.crops.berries.CropLpBerry;
 import com.cropsnhextra.crops.berries.CropHoneyBerry;
 import com.cropsnhextra.crops.berries.CropHydrogenBerry;
 import com.cropsnhextra.crops.berries.CropHydricSulfideBerry;
@@ -246,6 +248,8 @@ public final class ExtraCrops {
     public static ExtraCropCard Indium;
     public static ExtraCropCard Lapotron;
     public static ExtraCropCard LargeBlackLotus;
+    public static ExtraCropCard BloodBerry;
+    public static ExtraCropCard LpBerry;
     public static ExtraCropCard Sunnarium;
     public static ExtraCropCard Enderium;
     public static ExtraCropCard Bedrockium;
@@ -390,6 +394,10 @@ public final class ExtraCrops {
         Lapotron = new CropLapotron();
         if (Loader.isModLoaded("Botania")) {
             LargeBlackLotus = new CropLargeBlackLotus();
+        }
+        if (Loader.isModLoaded("AWWayofTime")) {
+            BloodBerry = new CropBloodBerry();
+            LpBerry = new CropLpBerry();
         }
         Sunnarium = new CropSunnarium();
         Enderium = new CropEnderium();
@@ -615,6 +623,12 @@ public final class ExtraCrops {
         crops.add(HighOctaneGasolineBerry);
         if (LargeBlackLotus != null) {
             crops.add(LargeBlackLotus);
+        }
+        if (BloodBerry != null) {
+            crops.add(BloodBerry);
+        }
+        if (LpBerry != null) {
+            crops.add(LpBerry);
         }
         crops.addAll(ExtraAspectCropLoader.all());
         return crops;
