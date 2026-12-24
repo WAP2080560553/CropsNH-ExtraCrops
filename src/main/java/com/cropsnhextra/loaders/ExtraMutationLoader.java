@@ -91,6 +91,7 @@ public final class ExtraMutationLoader {
      * crossing route, including the black mutation pool, alongside the deterministic mutation.
      */
     private static void registerLargeBlackLotusMutations() {
+        if (ExtraCrops.LargeBlackLotus == null) return;
         registerPool(ExtraCrops.LargeBlackLotus, BLACK);
         registerMutation(
             new CropMutation(ExtraCrops.LargeBlackLotus, CropsNHCrops.Waterlily, CropsNHCrops.OxeyeDaisy));

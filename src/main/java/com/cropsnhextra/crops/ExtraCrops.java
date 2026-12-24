@@ -126,6 +126,8 @@ import com.cropsnhextra.crops.wheat.CropSupernaturalWheat;
 import com.cropsnhextra.crops.wheat.CropVisWheat;
 import com.gtnewhorizon.cropsnh.api.ICropCard;
 
+import cpw.mods.fml.common.Loader;
+
 /**
  * Holds one instance of every crop this addon registers.
  *
@@ -383,7 +385,9 @@ public final class ExtraCrops {
         Thorium = new CropThorium();
         Indium = new CropIndium();
         Lapotron = new CropLapotron();
-        LargeBlackLotus = new CropLargeBlackLotus();
+        if (Loader.isModLoaded("Botania")) {
+            LargeBlackLotus = new CropLargeBlackLotus();
+        }
         Sunnarium = new CropSunnarium();
         Enderium = new CropEnderium();
         Bedrockium = new CropBedrockium();
@@ -605,7 +609,9 @@ public final class ExtraCrops {
         crops.add(NaquadahFuelBerryMkIV);
         crops.add(NaquadahFuelBerryMkV);
         crops.add(NaquadahFuelBerryMkVI);
-        crops.add(LargeBlackLotus);
+        if (LargeBlackLotus != null) {
+            crops.add(LargeBlackLotus);
+        }
         crops.addAll(ExtraAspectCropLoader.all());
         return crops;
     }

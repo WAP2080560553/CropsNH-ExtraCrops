@@ -6,6 +6,7 @@ import static gregtech.api.recipe.RecipeMaps.fluidExtractionRecipes;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
+import com.cropsnhextra.crops.ExtraCrops;
 import com.cropsnhextra.crops.abstracts.ExtraCropBaseBatteryBerry;
 import com.cropsnhextra.farming.ExtraMaterialLeafVariants;
 import com.cropsnhextra.items.ExtraItems;
@@ -83,6 +84,7 @@ public final class ExtraGTRecipeLoader {
      * the output item cannot be resolved.
      */
     private static void registerLargeBlackLotusRecipes() {
+        if (ExtraCrops.LargeBlackLotus == null) return;
         ItemStack blackLotus = ExtraCropUtils.modItem("Botania", "blackLotus", 2, 0);
         if (blackLotus == null) {
             LogHelper.debug("Skipping the large black lotus breakdown recipe: Botania black lotus not found");

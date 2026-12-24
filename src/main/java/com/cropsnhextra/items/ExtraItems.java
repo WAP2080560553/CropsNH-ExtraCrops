@@ -5,6 +5,7 @@ import net.minecraft.item.ItemStack;
 
 import com.cropsnhextra.crops.ExtraSoils;
 
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
@@ -31,8 +32,10 @@ public final class ExtraItems {
             GameRegistry.registerItem(item, "electricSolid" + tierName);
             ELECTRIC_SOLIDS[i] = item;
         }
-        LARGE_BLACK_LOTUS = new ItemLargeBlackLotus();
-        GameRegistry.registerItem(LARGE_BLACK_LOTUS, "largeBlackLotus");
+        if (Loader.isModLoaded("Botania")) {
+            LARGE_BLACK_LOTUS = new ItemLargeBlackLotus();
+            GameRegistry.registerItem(LARGE_BLACK_LOTUS, "largeBlackLotus");
+        }
     }
 
     /** The electric solid item of {@code voltageIndex} (LV .. IV). */
@@ -45,8 +48,8 @@ public final class ExtraItems {
         return new ItemStack(getElectricSolid(voltageIndex), amount);
     }
 
-    /** A stack of {@code amount} large black lotuses. */
+    /** A stack of {@code amount} large black lotuses, or null when Botania is not installed. */
     public static ItemStack getLargeBlackLotusStack(int amount) {
-        return new ItemStack(LARGE_BLACK_LOTUS, amount);
+        return LARGE_BLACK_LOTUS == null ? null : new ItemStack(LARGE_BLACK_LOTUS, amount);
     }
 }
