@@ -160,6 +160,8 @@ GASES = {
     "tetranitromethaneBerry": (55.0, 0.90, 0.15, 0.50),
     # high cetane diesel is a bright orange, pushed away from light fuel's amber by its lightness.
     "highCetaneDieselBerry": ( 20.0, 0.80, 0.58, 0.83),
+    # high octane gasoline is a vivid orange-red, matching the 0xFFA500 dye of the GregTech material.
+    "highOctaneGasolineBerry": (15.0, 1.00, 0.50, 0.65),
     # combustion promoter is the generator additive; a vivid spring green sits clear of argon's
     # muted green and hydric sulfide's pale mint in both hue and lightness.
     "combustionPromoterBerry": (150.0, 0.85, 0.34, 0.68),

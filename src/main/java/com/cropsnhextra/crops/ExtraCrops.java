@@ -42,6 +42,7 @@ import com.cropsnhextra.crops.berries.CropFluorineBerry;
 import com.cropsnhextra.crops.berries.CropHeavyFuelBerry;
 import com.cropsnhextra.crops.berries.CropHeliumBerry;
 import com.cropsnhextra.crops.berries.CropHighCetaneDieselBerry;
+import com.cropsnhextra.crops.berries.CropHighOctaneGasolineBerry;
 import com.cropsnhextra.crops.berries.CropHoneyBerry;
 import com.cropsnhextra.crops.berries.CropHydrogenBerry;
 import com.cropsnhextra.crops.berries.CropHydricSulfideBerry;
@@ -209,6 +210,7 @@ public final class ExtraCrops {
     public static ExtraCropCard EthenoneBerry;
     public static ExtraCropCard TetranitromethaneBerry;
     public static ExtraCropCard HighCetaneDieselBerry;
+    public static ExtraCropCard HighOctaneGasolineBerry;
 
     // the generator additive brewed from the gas berries
     public static ExtraCropCard CombustionPromoterBerry;
@@ -356,6 +358,7 @@ public final class ExtraCrops {
         EthenoneBerry = new CropEthenoneBerry();
         TetranitromethaneBerry = new CropTetranitromethaneBerry();
         HighCetaneDieselBerry = new CropHighCetaneDieselBerry();
+        HighOctaneGasolineBerry = new CropHighOctaneGasolineBerry();
         CombustionPromoterBerry = new CropCombustionPromoterBerry();
 
         HoneyBerry = new CropHoneyBerry();
@@ -609,6 +612,7 @@ public final class ExtraCrops {
         crops.add(NaquadahFuelBerryMkIV);
         crops.add(NaquadahFuelBerryMkV);
         crops.add(NaquadahFuelBerryMkVI);
+        crops.add(HighOctaneGasolineBerry);
         if (LargeBlackLotus != null) {
             crops.add(LargeBlackLotus);
         }

@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 117 种作物（安装神秘时代4时另追加源质作物，见下文）：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、八种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。0.3.1 起 15 种 LV/MV 入门化学浆果取消杂交池注册，只保留机器繁殖配方。0.3.2 起，安装神秘时代4时还会读取运行时源质注册表，为每个源质（含附属与联动模组添加的源质）追加一种源质作物：植株贴图用荧光菇按源质颜色染色，炼金炉可烧出 1 点对应源质，魔导透镜扫描可见所含源质。0.3.3 新增大型黑叶莲（物品作物）：贴图以原版睡莲为底染成植物魔法黑莲花色、产物不可放置，睡莲 × 滨菊普通杂交并加入黑色突变池，1 个大型黑叶莲无序合成 2 个植物魔法黑莲花。0.3.4 起大型黑叶莲仅在安装植物魔法时注册与显示。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 118 种作物（安装神秘时代4时另追加源质作物，见下文）：宝石、工业矿物、基础模组里两个没人用的金属、十三种气体浆果、两种燃油浆果、九种化学浆果、一种助燃剂浆果，0.0.13 新增的十五种蜜蜂主题作物（蜂蜜浆果与蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶、赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢、神秘碎片、世界盐、蕴魔液滴），0.0.14 新增的十六种 HV~IV 矿物/金属主题作物（氟气浆果、炽焱、凛冰、能量合金、振动合金、钕、铀、钚、钍、铟、兰波顿、阳光合金、末影合金、基岩合金、硅岩、量子），0.0.15 新增的十三种 LuV~UEV 矿物/金属主题作物（稀土、铕、三元金属、山铜、龙血浆果、镥、镅、超能硅岩、中子素、宇宙中子态素、凯夫拉、无尽催化剂、无尽），0.0.16 新增的十三种神秘时代小麦作物（调和小麦、诡异小麦、秘法小麦、神秘小麦、奥术小麦、魅力小麦、附魔小麦、超自然小麦、空灵小麦、炼狱小麦、魔力小麦、复兴小麦、充能小麦），以及 0.0.19 新增的电池浆果（0.0.21 起为 LV电池浆果 ~ MAX电池浆果共 14 种，每种只能种在同电压等级的 GregTech 电池箱上）。0.0.18 起，GregTech 电池箱与 ProjectRed 电池盒也可以作为作物土壤放置作物架；0.0.21 起电池箱按电压等级分为独立土壤列表，每级电池浆果只能种在同级电池箱上，收获电池浆果本身（materialLeaf 物品，颜色为每级电压的颜色），并新增每级电池浆果汁（流体）与电力固态方块（石头贴图染电压色、不可放置）。0.2.4 起电力固态方块只保留 LV~IV 五种，并新增果浆发电机：LV~IV 单方块与三台果浆涡轮（特大 HV~LuV、特大高压 ZPM~UEV、大型超临界 UIV~MAX）。0.2.6 起三台果浆涡轮会校验输入果汁：存在多种果汁时停机并在主机 GUI 提示，清理后用软锤重启；特大高压果浆涡轮按 1:1 产出普通果浆汁（HV~LuV）供特大果浆涡轮燃烧，特大果浆涡轮按 160:1 产出普通水。0.2.7 起三台果浆涡轮各有一份复制自对应原版蒸汽涡轮的组装机配方，并在输入中额外加入 1 个石油浆果（时长与电压不变）。0.2.8 起五台单方块植物电池发电机各有一份工作台合成配方（取 GT 单方块柴油发电机与单方块蒸汽涡轮配方的中点）。0.2.9 起电池浆果改种在普通泥土/草方块上、泥土下方一格放同级电池箱才能生长；单方块植物电池发电机的燃料效率提示改为实时读取效率（不再显示旧版缓存的 100%）；电力固态方块贴图改为原版石头方块的等轴测图标并按等级颜色染色。0.3.0 新增六种硅岩燃料浆果（对应 GoodGenerator 的硅岩基流体燃料 Mk-I ~ Mk-VI，按各级配方的电压与原料设计繁殖配方）。0.3.1 起 15 种 LV/MV 入门化学浆果取消杂交池注册，只保留机器繁殖配方。0.3.2 起，安装神秘时代4时还会读取运行时源质注册表，为每个源质（含附属与联动模组添加的源质）追加一种源质作物：植株贴图用荧光菇按源质颜色染色，炼金炉可烧出 1 点对应源质，魔导透镜扫描可见所含源质。0.3.3 新增大型黑叶莲（物品作物）：贴图以原版睡莲为底染成植物魔法黑莲花色、产物不可放置，睡莲 × 滨菊普通杂交并加入黑色突变池，1 个大型黑叶莲无序合成 2 个植物魔法黑莲花。0.3.4 起大型黑叶莲仅在安装植物魔法时注册与显示。0.3.5 新增高辛烷值汽油浆果（配方对应大化反的高辛烷值汽油配方）。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@
 
 CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 117 种（0.3.2 起安装神秘时代4时另有 70 种源质作物，不装则不出现）：
+这个附属模组补上 118 种（0.3.2 起安装神秘时代4时另有 70 种源质作物，不装则不出现）：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
@@ -21,7 +21,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 金属 | 铬、镁 | 2 |
 | 气体浆果 | 氧、氢、氯、天然气、苯、氮、氦、氩、氡、氖、氪、氙、奥加涅松 | 13 |
 | 燃油浆果 | 轻燃油、重燃油 | 2 |
-| 化学浆果 | 柴油、硝酸、乙酸、硫化氢、硫酸、乙烯酮、四硝基甲烷、高十六烷值柴油 | 8 |
+| 化学浆果 | 柴油、硝酸、乙酸、硫化氢、硫酸、乙烯酮、四硝基甲烷、高十六烷值柴油、高辛烷值汽油 | 9 |
 | 助燃剂浆果 | 助燃剂 | 1 |
 | 硅岩燃料浆果（0.3.0） | 硅岩燃料浆果 Mk-I、Mk-II、Mk-III、Mk-IV、Mk-V、Mk-VI | 6 |
 | 蜜蜂主题（0.0.13） | 蜂蜜浆果；蜂蜡、蜂王浆、花粉、蜂胶、丝缕、橡胶；赛特斯石英、火石、福鲁伊克斯、玄钢、不锈钢；神秘碎片、世界盐、蕴魔液滴 | 15 |
@@ -91,7 +91,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ![气体浆果贴图预览](docs/berry-textures-preview.png)
 
-每行一种浆果，前四格是四个生长阶段，最后一格是浆果物品。二十四种浆果（13 种气体 + 2 种燃油 + 8 种化学 + 1 种助燃剂）直接沿用石油浆果的像素，只把褐色的果肉换成对应产物的颜色，轮廓、叶片和每一格的明暗都原样保留，所以它们看起来是同一个植株的不同变种，而不是二十四种不相干的植物。
+每行一种浆果，前四格是四个生长阶段，最后一格是浆果物品。二十五种浆果（13 种气体 + 2 种燃油 + 9 种化学 + 1 种助燃剂）直接沿用石油浆果的像素，只把褐色的果肉换成对应产物的颜色，轮廓、叶片和每一格的明暗都原样保留，所以它们看起来是同一个植株的不同变种，而不是二十五种不相干的植物。
 
 氙和奥加涅松在 BartWorks 里是同一个 RGBA 值，贴图色相被刻意拉开了一点——两种浆果长得一模一样的话，种子分析仪的预览里根本分不出来。
 
@@ -117,7 +117,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 化学浆果
 
-八种化学浆果把气体浆果和燃油浆果接成了一条更深的链：柴油接在轻燃油与重燃油之间，酸类和含硫气体接在氢气/氧气浆果上，乙烯酮和四硝基甲烷再往上搭，最后是高十六烷值柴油（即 GT 里的硝基燃油）。它们仍然是石油浆果的植株，只是果肉换了颜色。
+九种化学浆果把气体浆果和燃油浆果接成了一条更深的链：柴油接在轻燃油与重燃油之间，酸类和含硫气体接在氢气/氧气浆果上，乙烯酮和四硝基甲烷再往上搭，高十六烷值柴油（即 GT 里的硝基燃油）之后是高辛烷值汽油（GT 的 High Octane Gasoline），对应 EV 大化反的 20000 mB 普通汽油 + 2000 mB 辛烷 + 6000 mB 一氧化二氮 + 1000 mB 甲苯 + 3000 mB 抗爆剂 → 32000 mB 高辛烷值汽油。它们仍然是石油浆果的植株，只是果肉换了颜色。
 
 | 浆果 | 提取产物 | 时长 | 每次收获 | 底土 | 繁殖电压 |
 |---|---|---|---|---|---|
@@ -129,10 +129,11 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 乙烯酮浆果 | 1000 mB 乙烯酮 | 24 秒 | 8 个 | 石油（`oil`） | MV |
 | 四硝基甲烷浆果 | 1000 mB 四硝基甲烷 | 28 秒 | 8 个 | 石油（`oil`） | HV |
 | 高十六烷值柴油浆果 | 1000 mB 高十六烷值柴油（硝基燃油） | 35 秒 | 8 个 | 石油（`oil`） | HV |
+| 高辛烷值汽油浆果 | 1000 mB 高辛烷值汽油 | 40 秒 | 8 个 | 石油（`oil`） | EV |
 
 提取配方仍在流体提取机里，LV，一个浆果换一桶；种植条件照抄石油浆果（tier 8、1200 tick、石油底土、不限生物群系），只有上面表中的收获数量不同。
 
-繁殖电压见上表：硝酸浆果、四硝基甲烷浆果和高十六烷值柴油浆果需要 **HV** 繁殖机；柴油、乙酸、乙烯酮（MV）和硫化氢、硫酸（LV）同样只走机器繁殖、不进杂交池（0.3.1 起取消它们的杂交池注册）。硝酸浆果的三个气体父本只有 HV 繁殖机放得下；乙酸浆果除了氢气和氧气浆果这两个父本，还需要一份**碳粉**作为繁殖机催化剂。
+繁殖电压见上表：硝酸浆果、四硝基甲烷浆果和高十六烷值柴油浆果需要 **HV** 繁殖机，高辛烷值汽油浆果需要 **EV** 繁殖机；柴油、乙酸、乙烯酮（MV）和硫化氢、硫酸（LV）同样只走机器繁殖、不进杂交池（0.3.1 起取消它们的杂交池注册）。硝酸浆果的三个气体父本只有 HV 繁殖机放得下；乙酸浆果除了氢气和氧气浆果这两个父本，还需要一份**碳粉**作为繁殖机催化剂。
 
 | 浆果 | 父本 | 父本 | 父本 / 催化剂 |
 |---|---|---|---|
@@ -144,6 +145,9 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 乙烯酮浆果 | 硫酸浆果 | 乙酸浆果 | — |
 | 四硝基甲烷浆果 | 乙烯酮浆果 | 硝酸浆果 | — |
 | 高十六烷值柴油浆果 | 四硝基甲烷浆果 | 柴油浆果 | — |
+| 高辛烷值汽油浆果 | 氮气浆果 | 氧气浆果 | 20 个汽油单元 + 2 个辛烷单元 + 1 个甲苯单元 + 3 个抗爆剂单元（催化剂） |
+
+高辛烷值汽油浆果的繁殖配方尽量贴近大化反配方：五个流体输入里，一氧化二氮（6000 mB）用氮气浆果 + 氧气浆果两个父本代表，其余四个液体按 1 个单元 = 1000 mB 换成对应格雷科技单元的精确用量（20 个普通汽油单元 = 20000 mB、2 个辛烷单元 = 2000 mB、1 个甲苯单元 = 1000 mB、3 个抗爆剂单元 = 3000 mB），分别占 EV 繁殖机的四个催化剂槽并被消耗；电路 24 只是配方选择器，和其他浆果变异一样不放进繁殖配方。
 
 ### 助燃剂浆果
 
@@ -358,7 +362,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 
 ### 版本号
 
-`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.4-GTNH` 已发布，之后 `0.3.5` … 依次类推；jar 名字和 release 标签始终与版本号一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.5-GTNH` 已发布，之后 `0.3.6` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
@@ -372,7 +376,7 @@ MITNC-1.0（MIT + NO CLAUDE），见 [LICENSE](LICENSE) 与 [the-shop/mitnc](htt
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 117 more (plus one aspect crop per Thaumcraft aspect when Thaumcraft is installed, 70 in the current GTNH pack):
+This addon adds 118 more (plus one aspect crop per Thaumcraft aspect when Thaumcraft is installed, 70 in the current GTNH pack):
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -381,7 +385,7 @@ This addon adds 117 more (plus one aspect crop per Thaumcraft aspect when Thaumc
 | Metals | Chrome, Magnesium | 2 |
 | Gas berries | Oxygen, Hydrogen, Chlorine, Natural Gas, Benzene, Nitrogen, Helium, Argon, Radon, Neon, Krypton, Xenon, Oganesson | 13 |
 | Fuel berries | Light Fuel, Heavy Fuel | 2 |
-| Chemical berries | Diesel, Nitric Acid, Acetic Acid, Hydric Sulfide, Sulfuric Acid, Ethenone, Tetranitromethane, High Cetane Diesel | 8 |
+| Chemical berries | Diesel, Nitric Acid, Acetic Acid, Hydric Sulfide, Sulfuric Acid, Ethenone, Tetranitromethane, High Cetane Diesel, High Octane Gasoline | 9 |
 | Combustion promoter berry | Combustion Promoter | 1 |
 | Naquadah fuel berries (0.3.0) | Naquadah Fuel Berry Mk-I, Mk-II, Mk-III, Mk-IV, Mk-V, Mk-VI | 6 |
 | Bee themed (0.0.13) | Honey Berry; Beeswax, Royal Jelly, Pollen, Propolis, Silk, Rubber; Certus Quartz, Firestone, Fluix, Dark Steel, Stainless Steel; Thaumic Shards, Salis Mundus, Enchanting Drops | 15 |
@@ -451,7 +455,7 @@ Growing conditions are copied from the oil berry: tier 8, 1200 ticks to mature, 
 
 ![Gas berry texture preview](docs/berry-textures-preview.png)
 
-One berry per row: four growth stages, then the berry item. All twenty-five (13 gases, 2 fuels, 8 chemicals, the combustion promoter and honey) reuse the oil berry's pixels exactly, re-colouring only its brown flesh to the product's own colour; the outline, the foliage and each pixel's own shading are kept, so they read as variants of one plant rather than twenty-five unrelated crops.
+One berry per row: four growth stages, then the berry item. All twenty-six (13 gases, 2 fuels, 9 chemicals, the combustion promoter and honey) reuse the oil berry's pixels exactly, re-colouring only its brown flesh to the product's own colour; the outline, the foliage and each pixel's own shading are kept, so they read as variants of one plant rather than twenty-six unrelated crops.
 
 Xenon and oganesson share one RGBA triple in BartWorks, so their berry hues are pulled apart on purpose: two berries drawn identically would be indistinguishable in a seed analyzer's preview.
 
@@ -477,7 +481,7 @@ Three-parent mutations already exist in the base mod (creeperweed itself is buil
 
 ### Chemical berries
 
-Eight chemical berries extend the chain the fuel berries started: diesel sits between light and heavy fuel, the acids and the sulphur gas hang off the hydrogen and oxygen berries, ethenone and tetranitromethane build on those, and the chain ends at high cetane diesel (GregTech's nitro fuel). They are still the oil berry's plant with different fruit.
+Nine chemical berries extend the chain the fuel berries started: diesel sits between light and heavy fuel, the acids and the sulphur gas hang off the hydrogen and oxygen berries, ethenone and tetranitromethane build on those, high cetane diesel (GregTech's nitro fuel) follows, and the chain ends at high octane gasoline (GregTech's High Octane Gasoline), mirroring the EV large chemical reactor recipe: 20000 mB regular gasoline + 2000 mB octane + 6000 mB nitrous oxide + 1000 mB toluene + 3000 mB anti-knock agent -> 32000 mB high octane gasoline. They are still the oil berry's plant with different fruit.
 
 | Berry | Extracts | Time | Per harvest | Sub-soil | Breeder |
 |---|---|---|---|---|---|
@@ -489,10 +493,11 @@ Eight chemical berries extend the chain the fuel berries started: diesel sits be
 | Ethenone Berry | 1000 mB ethenone | 24 s | 8 | Oil (`oil`) | MV |
 | Tetranitromethane Berry | 1000 mB tetranitromethane | 28 s | 8 | Oil (`oil`) | HV |
 | High Cetane Diesel Berry | 1000 mB high cetane diesel (nitro fuel) | 35 s | 8 | Oil (`oil`) | HV |
+| High Octane Gasoline Berry | 1000 mB high octane gasoline | 40 s | 8 | Oil (`oil`) | EV |
 
 The recipe is again one LV fluid extraction per berry, and the growing conditions are the oil berry's (tier 8, 1200 ticks, oil sub-soil, no biome restriction); only the harvest counts in the table differ.
 
-The breeder tiers are in the table: the nitric acid, tetranitromethane and high cetane diesel berries need an **HV** breeder; the diesel, acetic acid and ethenone (MV) and hydric sulfide and sulfuric acid (LV) berries also stay machine-only and join no mutation pool (0.3.1 removed their pool registrations). The nitric acid berry takes three gas parents that only an HV breeder can hold, and the acetic acid berry needs a **dust of carbon** as its breeding catalyst on top of its hydrogen and oxygen parents.
+The breeder tiers are in the table: the nitric acid, tetranitromethane and high cetane diesel berries need an **HV** breeder, and the high octane gasoline berry needs an **EV** breeder; the diesel, acetic acid and ethenone (MV) and hydric sulfide and sulfuric acid (LV) berries also stay machine-only and join no mutation pool (0.3.1 removed their pool registrations). The nitric acid berry takes three gas parents that only an HV breeder can hold, and the acetic acid berry needs a **dust of carbon** as its breeding catalyst on top of its hydrogen and oxygen parents.
 
 | Berry | Parent | Parent | Third parent / catalyst |
 |---|---|---|---|
@@ -504,6 +509,9 @@ The breeder tiers are in the table: the nitric acid, tetranitromethane and high 
 | Ethenone Berry | Sulfuric Acid Berry | Acetic Acid Berry | — |
 | Tetranitromethane Berry | Ethenone Berry | Nitric Acid Berry | — |
 | High Cetane Diesel Berry | Tetranitromethane Berry | Diesel Berry | — |
+| High Octane Gasoline Berry | Nitrogen Berry | Oxygen Berry | 20 cells of regular gasoline + 2 cells of octane + 1 cell of toluene + 3 cells of anti-knock agent (catalysts) |
+
+The high octane gasoline berry keeps its breeding recipe as close to the large chemical reactor recipe as the breeder allows: of the five fluid inputs, nitrous oxide (6000 mB) is represented by the nitrogen and oxygen berry parents, and the other four liquids are supplied in exact cell amounts (1 cell = 1000 mB: 20 cells of regular gasoline = 20000 mB, 2 cells of octane = 2000 mB, 1 cell of toluene = 1000 mB and 3 cells of anti-knock agent = 3000 mB), each in its own EV-breeder catalyst slot and consumed; circuit 24 is only a recipe selector and is left out of the breeding recipe, as with every other berry.
 
 ### Combustion promoter berry
 
@@ -717,7 +725,7 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 
 ### Versioning
 
-`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.4-GTNH` are released, so the next release is `0.3.5`, and so on; the jar name and the release tag always match the version.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.5-GTNH` are released, so the next release is `0.3.6`, and so on; the jar name and the release tag always match the version.
 
 ### License
 
@@ -732,6 +740,6 @@ MITNC-1.0 (MIT + NO CLAUDE), see [LICENSE](LICENSE) and [the-shop/mitnc](https:/
 
 Gradle itself needs Java 25; the mod compiles for Java 8 through the toolchain block in `build.gradle`.
 
-Textures are generated from the base mod's own sprites by four scripts (all need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, `tools/make_berry_textures.py` for the twenty-five berry crops (13 gas, 2 fuel, 8 chemical, 1 combustion promoter and 1 honey berry) plus the fifteen battery berries (crop stages and item sprites), `tools/make_leaf_textures.py` for the 20 material leaves dropped by the solid crops (the scheelinium leaf silhouette with the brown palette replaced by each material's GT dust colour), and `tools/make_large_black_lotus_textures.py` for the large black lotus item icon (vanilla waterlily recoloured to Botania's black lotus palette) and its three crop stages. `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
+Textures are generated from the base mod's own sprites by four scripts (all need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, `tools/make_berry_textures.py` for the twenty-six berry crops (13 gas, 2 fuel, 9 chemical, 1 combustion promoter and 1 honey berry) plus the fifteen battery berries (crop stages and item sprites), `tools/make_leaf_textures.py` for the 20 material leaves dropped by the solid crops (the scheelinium leaf silhouette with the brown palette replaced by each material's GT dust colour), and `tools/make_large_black_lotus_textures.py` for the large black lotus item icon (vanilla waterlily recoloured to Botania's black lotus palette) and its three crop stages. `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
 
-Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart all forty berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.
+Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart all forty-two berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.

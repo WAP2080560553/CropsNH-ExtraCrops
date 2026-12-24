@@ -205,7 +205,7 @@ public final class ExtraGTRecipeLoader {
         extraction(ExtraMaterialLeafVariants.lightFuelBerry, ExtraGasFluids.of(Materials.LightFuel, 1000), 10);
         extraction(ExtraMaterialLeafVariants.heavyFuelBerry, ExtraGasFluids.of(Materials.HeavyFuel, 1000), 7);
 
-        // The eight chemical berries, appended after the fuel berries. Their durations follow the
+        // The nine chemical berries, appended after the fuel berries. Their durations follow the
         // depth of the breeding chain: the further down the chemistry, the longer the extraction.
         extraction(ExtraMaterialLeafVariants.dieselBerry, ExtraGasFluids.of(Materials.Diesel, 1000), 12);
         extraction(ExtraMaterialLeafVariants.nitricAcidBerry, ExtraGasFluids.of(Materials.NitricAcid, 1000), 18);
@@ -227,6 +227,11 @@ public final class ExtraGTRecipeLoader {
             ExtraMaterialLeafVariants.highCetaneDieselBerry,
             ExtraGasFluids.of(Materials.NitroFuel, 1000),
             35);
+        // The high octane gasoline berry, the EV step above the high cetane diesel berry.
+        extraction(
+            ExtraMaterialLeafVariants.highOctaneGasolineBerry,
+            ExtraGasFluids.of(Materials.GasolinePremium, 1000),
+            40);
 
         // The combustion promoter is the generator additive brewed in the large chemical reactor. Its
         // fluid is not a GregTech material, so it is looked up by registry name.

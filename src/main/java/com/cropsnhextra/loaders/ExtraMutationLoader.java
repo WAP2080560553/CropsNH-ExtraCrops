@@ -291,7 +291,7 @@ public final class ExtraMutationLoader {
                 CropsNHCrops.Creeperweed,
                 CropsNHCrops.Corpseplant).machineOnly());
 
-        // The eight chemical berries. They continue the chain the two refinery fuel berries opened: each takes
+        // The nine chemical berries. They continue the chain the two refinery fuel berries opened: each takes
         // the berries above it as parents, so the whole set is reachable from the same breeder the player already
         // built for the gas berries. These parent pairs are the ones the original request specified and are kept
         // as they were; none of them join a pool.
@@ -339,6 +339,20 @@ public final class ExtraMutationLoader {
                     new MachineBreedingCatalystRequirement()
                         .addItem(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Saltpeter, 2))
                         .addItem(WerkstoffLoader.SodiumNitrate.get(OrePrefixes.dust, 2))));
+
+        // The high octane gasoline berry. The pack's large chemical reactor recipe takes twenty cells of regular
+        // gasoline, two of octane, one of toluene and three of anti-knock agent plus six thousand litres of nitrous
+        // oxide. The breeder has six input slots, so the two gas berries stand in for the nitrous oxide and the four
+        // liquids are supplied as cells in the exact recipe amounts. The circuit 24 is a recipe selector and is not
+        // part of the breeding recipe, like every other berry.
+        registerMutation(
+            new CropMutation(ExtraCrops.HighOctaneGasolineBerry, ExtraCrops.NitrogenBerry, ExtraCrops.OxygenBerry)
+                .machineOnly()
+                .addRequirement(
+                    new MachineBreedingCatalystRequirement().addItem(Materials.GasolineRegular.getCells(20)))
+                .addRequirement(new MachineBreedingCatalystRequirement().addItem(Materials.Octane.getCells(2)))
+                .addRequirement(new MachineBreedingCatalystRequirement().addItem(Materials.Toluene.getCells(1)))
+                .addRequirement(new MachineBreedingCatalystRequirement().addItem(Materials.AntiKnock.getCells(3))));
     }
 
     /**

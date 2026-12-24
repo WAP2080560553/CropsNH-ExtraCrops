@@ -51,6 +51,7 @@ BERRIES = [
     "ethenoneBerry",
     "tetranitromethaneBerry",
     "highCetaneDieselBerry",
+    "highOctaneGasolineBerry",
     "combustionPromoterBerry",
     "honeyBerry",
     "lvBatteryBerry",

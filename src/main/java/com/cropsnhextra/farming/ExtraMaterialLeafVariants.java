@@ -34,6 +34,13 @@ public final class ExtraMaterialLeafVariants {
      */
     public static final int FIRST_ASPECT_ID = FIRST_ID + 94;
 
+    /**
+     * Meta id of the first static variant appended after the Thaumcraft aspect range. The aspect berries are handed
+     * out dynamically starting at {@link #FIRST_ASPECT_ID}, so later static variants leave 128 ids of headroom for
+     * them to avoid colliding with installed aspect addons.
+     */
+    public static final int FIRST_AFTER_ASPECT_ID = FIRST_ASPECT_ID + 128;
+
     // spotless:off
     // The first three are the gases of the original release; everything after them was appended later.
     public static final ExtraMaterialLeafVariant oxygenBerry     = new ExtraMaterialLeafVariant(FIRST_ID,      "oxygenBerry",     "oxygen");
@@ -159,6 +166,8 @@ public final class ExtraMaterialLeafVariants {
     public static final ExtraMaterialLeafVariant naquadahFuelBerryMkIV  = new ExtraMaterialLeafVariant(FIRST_ID + 91, "naquadahFuelBerryMkIV",  "naquadahFuel");
     public static final ExtraMaterialLeafVariant naquadahFuelBerryMkV   = new ExtraMaterialLeafVariant(FIRST_ID + 92, "naquadahFuelBerryMkV",   "naquadahFuel");
     public static final ExtraMaterialLeafVariant naquadahFuelBerryMkVI  = new ExtraMaterialLeafVariant(FIRST_ID + 93, "naquadahFuelBerryMkVI",  "naquadahFuel");
+    // The 0.3.5 high octane gasoline berry, placed after the dynamic aspect range.
+    public static final ExtraMaterialLeafVariant highOctaneGasolineBerry = new ExtraMaterialLeafVariant(FIRST_AFTER_ASPECT_ID, "highOctaneGasolineBerry", "highOctaneGasoline");
     // spotless:on
 
     /**
@@ -278,5 +287,8 @@ public final class ExtraMaterialLeafVariants {
         ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkIV);
         ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkV);
         ItemMaterialLeaf.registerVariant(naquadahFuelBerryMkVI);
+
+        // The 0.3.5 high octane gasoline berry.
+        ItemMaterialLeaf.registerVariant(highOctaneGasolineBerry);
     }
 }
