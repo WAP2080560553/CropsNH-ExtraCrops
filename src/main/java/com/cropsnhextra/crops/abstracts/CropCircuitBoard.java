@@ -32,7 +32,7 @@ import net.minecraftforge.common.BiomeDictionary;
  * <p>
  * One crop exists per GregTech voltage tier (ULV .. MAX). A circuit board is planted by using it directly on crop
  * sticks; the crop has no breeding recipe, cannot crossbreed, and only grows while a GregTech circuit assembler of at
- * least the board's voltage tier sits directly below the sand (UMV and above need a Nanochip Assembly Complex
+ * least the board's voltage tier sits directly below the sand (UXV and above need a Nanochip Assembly Complex
  * controller instead). Harvesting drops one or two of the exact board item that was planted.
  *
  * <p>

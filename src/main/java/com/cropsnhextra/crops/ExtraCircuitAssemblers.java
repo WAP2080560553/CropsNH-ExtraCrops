@@ -20,9 +20,9 @@ import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
  * GregTech circuit assembler lookups used by the circuit board crops.
  *
  * <p>
- * Below UMV a circuit board crop requires a circuit assembler directly below its sand (two blocks below the crop
+ * Below UXV a circuit board crop requires a circuit assembler directly below its sand (two blocks below the crop
  * stick). The assembler's voltage tier is the highest board tier that can be planted above it: an LV assembler accepts
- * ULV and LV boards, an MV assembler accepts ULV, LV and MV boards, and so on. From UMV upward there is no single-block
+ * ULV and LV boards, an MV assembler accepts ULV, LV and MV boards, and so on. From UXV upward there is no single-block
  * circuit assembler, so those crops require a Nanochip Assembly Complex controller instead.
  */
 public final class ExtraCircuitAssemblers {
@@ -30,9 +30,9 @@ public final class ExtraCircuitAssemblers {
     private static final String CIRCUIT_ASSEMBLER_PREFIX = "CIRCUIT_ASSEMBLER_";
 
     /** Board tiers from this tier upward use the Nanochip Assembly Complex controller instead of a circuit assembler. */
-    public static final int NANOCHIP_MIN_TIER = VoltageIndex.UMV;
+    public static final int NANOCHIP_MIN_TIER = VoltageIndex.UXV;
 
-    /** Circuit assembler voltage tier index (1 = LV .. 11 = UIV) keyed by its MetaTileEntity id. */
+    /** Circuit assembler voltage tier index (1 = LV .. 12 = UMV) keyed by its MetaTileEntity id. */
     private static final Map<Integer, Integer> ASSEMBLER_TIER = new HashMap<>();
 
     private ExtraCircuitAssemblers() {}

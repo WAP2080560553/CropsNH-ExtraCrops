@@ -9,7 +9,7 @@ import com.gtnewhorizon.cropsnh.api.ICropStickTile;
 import com.gtnewhorizon.cropsnh.api.IWorldGrowthRequirement;
 
 /**
- * Requires a Nanochip Assembly Complex controller directly below the sand (two blocks below the crop stick) for UMV
+ * Requires a Nanochip Assembly Complex controller directly below the sand (two blocks below the crop stick) for UXV
  * and higher circuit board crops to grow.
  */
 public class NanochipAssemblyComplexGrowthRequirement implements IWorldGrowthRequirement {
