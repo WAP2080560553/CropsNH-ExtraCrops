@@ -7,6 +7,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
+import com.cropsnhextra.crops.abstracts.CropCircuitBoard;
 import com.cropsnhextra.crops.bee.CropBeeswax;
 import com.cropsnhextra.crops.bee.CropEnchantingDrops;
 import com.cropsnhextra.crops.bee.CropPollen;
@@ -128,6 +129,8 @@ import com.cropsnhextra.crops.wheat.CropRejuvenatingWheat;
 import com.cropsnhextra.crops.wheat.CropSupernaturalWheat;
 import com.cropsnhextra.crops.wheat.CropVisWheat;
 import com.gtnewhorizon.cropsnh.api.ICropCard;
+
+import gregtech.api.enums.VoltageIndex;
 
 import cpw.mods.fml.common.Loader;
 
@@ -311,6 +314,23 @@ public final class ExtraCrops {
     public static ExtraCropCard NaquadahFuelBerryMkV;
     public static ExtraCropCard NaquadahFuelBerryMkVI;
 
+    // the circuit board crops (0.3.7): one per GregTech voltage tier, planted with a circuit board item
+    public static ExtraCropCard CircuitBoardULV;
+    public static ExtraCropCard CircuitBoardLV;
+    public static ExtraCropCard CircuitBoardMV;
+    public static ExtraCropCard CircuitBoardHV;
+    public static ExtraCropCard CircuitBoardEV;
+    public static ExtraCropCard CircuitBoardIV;
+    public static ExtraCropCard CircuitBoardLuV;
+    public static ExtraCropCard CircuitBoardZPM;
+    public static ExtraCropCard CircuitBoardUV;
+    public static ExtraCropCard CircuitBoardUHV;
+    public static ExtraCropCard CircuitBoardUEV;
+    public static ExtraCropCard CircuitBoardUIV;
+    public static ExtraCropCard CircuitBoardUMV;
+    public static ExtraCropCard CircuitBoardUXV;
+    public static ExtraCropCard CircuitBoardMAX;
+
     /**
      * Instantiates every crop above.
      *
@@ -455,6 +475,22 @@ public final class ExtraCrops {
         NaquadahFuelBerryMkV = new CropNaquadahFuelBerryMkV();
         NaquadahFuelBerryMkVI = new CropNaquadahFuelBerryMkVI();
 
+        CircuitBoardULV = new CropCircuitBoard("circuitBoardULV", VoltageIndex.ULV);
+        CircuitBoardLV = new CropCircuitBoard("circuitBoardLV", VoltageIndex.LV);
+        CircuitBoardMV = new CropCircuitBoard("circuitBoardMV", VoltageIndex.MV);
+        CircuitBoardHV = new CropCircuitBoard("circuitBoardHV", VoltageIndex.HV);
+        CircuitBoardEV = new CropCircuitBoard("circuitBoardEV", VoltageIndex.EV);
+        CircuitBoardIV = new CropCircuitBoard("circuitBoardIV", VoltageIndex.IV);
+        CircuitBoardLuV = new CropCircuitBoard("circuitBoardLuV", VoltageIndex.LuV);
+        CircuitBoardZPM = new CropCircuitBoard("circuitBoardZPM", VoltageIndex.ZPM);
+        CircuitBoardUV = new CropCircuitBoard("circuitBoardUV", VoltageIndex.UV);
+        CircuitBoardUHV = new CropCircuitBoard("circuitBoardUHV", VoltageIndex.UHV);
+        CircuitBoardUEV = new CropCircuitBoard("circuitBoardUEV", VoltageIndex.UEV);
+        CircuitBoardUIV = new CropCircuitBoard("circuitBoardUIV", VoltageIndex.UIV);
+        CircuitBoardUMV = new CropCircuitBoard("circuitBoardUMV", VoltageIndex.UMV);
+        CircuitBoardUXV = new CropCircuitBoard("circuitBoardUXV", VoltageIndex.UXV);
+        CircuitBoardMAX = new CropCircuitBoard("circuitBoardMAX", VoltageIndex.MAX);
+
         // These keep their crop page in NEI but lose every recipe and both ways of obtaining a seed.
         NO_RECIPE_CROPS.clear();
         NO_RECIPE_CROPS.addAll(
@@ -470,7 +506,22 @@ public final class ExtraCrops {
                 Spodumene,
                 Lepidolite,
                 Zeolite,
-                Talc));
+                Talc,
+                CircuitBoardULV,
+                CircuitBoardLV,
+                CircuitBoardMV,
+                CircuitBoardHV,
+                CircuitBoardEV,
+                CircuitBoardIV,
+                CircuitBoardLuV,
+                CircuitBoardZPM,
+                CircuitBoardUV,
+                CircuitBoardUHV,
+                CircuitBoardUEV,
+                CircuitBoardUIV,
+                CircuitBoardUMV,
+                CircuitBoardUXV,
+                CircuitBoardMAX));
     }
 
     /**
@@ -631,6 +682,21 @@ public final class ExtraCrops {
             crops.add(LpBerry);
         }
         crops.addAll(ExtraAspectCropLoader.all());
+        crops.add(CircuitBoardULV);
+        crops.add(CircuitBoardLV);
+        crops.add(CircuitBoardMV);
+        crops.add(CircuitBoardHV);
+        crops.add(CircuitBoardEV);
+        crops.add(CircuitBoardIV);
+        crops.add(CircuitBoardLuV);
+        crops.add(CircuitBoardZPM);
+        crops.add(CircuitBoardUV);
+        crops.add(CircuitBoardUHV);
+        crops.add(CircuitBoardUEV);
+        crops.add(CircuitBoardUIV);
+        crops.add(CircuitBoardUMV);
+        crops.add(CircuitBoardUXV);
+        crops.add(CircuitBoardMAX);
         return crops;
     }
 }

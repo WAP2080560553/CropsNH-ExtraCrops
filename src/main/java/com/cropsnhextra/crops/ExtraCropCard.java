@@ -9,6 +9,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.IIcon;
 
 import com.cropsnhextra.farming.requirements.BatteryBoxGrowthRequirement;
+import com.cropsnhextra.farming.requirements.CircuitAssemblerGrowthRequirement;
+import com.cropsnhextra.farming.requirements.NanochipAssemblyComplexGrowthRequirement;
 import com.cropsnhextra.reference.ExtraReference;
 import com.gtnewhorizon.cropsnh.api.CropCard;
 import com.gtnewhorizon.cropsnh.api.CropsNHSoilTypes;
@@ -226,6 +228,12 @@ public abstract class ExtraCropCard extends CropCard {
             } else if (req instanceof BatteryBoxGrowthRequirement) {
                 stacks.addAll(
                     ExtraSoils.getBatteryBufferItems(((BatteryBoxGrowthRequirement) req).getVoltageIndex()));
+            } else if (req instanceof CircuitAssemblerGrowthRequirement) {
+                stacks.addAll(
+                    ExtraCircuitAssemblers
+                        .getCircuitAssemblerItems(((CircuitAssemblerGrowthRequirement) req).getMinAssemblerTier()));
+            } else if (req instanceof NanochipAssemblyComplexGrowthRequirement) {
+                stacks.addAll(ExtraCircuitAssemblers.getNanochipAssemblyComplexItems());
             }
         }
         CropsNHUtils.deduplicateItemList(stacks);

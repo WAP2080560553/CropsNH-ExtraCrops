@@ -596,3 +596,26 @@ item.cropsnhextra.lpBerry.name=LP Berry
 item.cropsnhextra.bloodBerry.tooltip=Use near a Blood Altar to add 1000 LP to its tank
 item.cropsnhextra.lpBerry.tooltip.1=Hold right-click to eat; each berry adds 1000 LP to your soul network
 item.cropsnhextra.lpBerry.tooltip.2=Each berry eaten makes the next one take longer to eat
+
+# 0.3.7 circuit board crops
+cropsnhextra_crops.circuitBoardULV=ULV Circuit Board Crop
+cropsnhextra_crops.circuitBoardLV=LV Circuit Board Crop
+cropsnhextra_crops.circuitBoardMV=MV Circuit Board Crop
+cropsnhextra_crops.circuitBoardHV=HV Circuit Board Crop
+cropsnhextra_crops.circuitBoardEV=EV Circuit Board Crop
+cropsnhextra_crops.circuitBoardIV=IV Circuit Board Crop
+cropsnhextra_crops.circuitBoardLuV=LuV Circuit Board Crop
+cropsnhextra_crops.circuitBoardZPM=ZPM Circuit Board Crop
+cropsnhextra_crops.circuitBoardUV=UV Circuit Board Crop
+cropsnhextra_crops.circuitBoardUHV=UHV Circuit Board Crop
+cropsnhextra_crops.circuitBoardUEV=UEV Circuit Board Crop
+cropsnhextra_crops.circuitBoardUIV=UIV Circuit Board Crop
+cropsnhextra_crops.circuitBoardUMV=UMV Circuit Board Crop
+cropsnhextra_crops.circuitBoardUXV=UXV Circuit Board Crop
+cropsnhextra_crops.circuitBoardMAX=MAX Circuit Board Crop
+cropsnhextra_growthReq.circuitAssembler=Needs a %s or higher Circuit Assembler directly below the sand to grow
+cropsnhextra_growthReq.circuitAssembler.nei=Circuit Assembler below the sand: %s or higher
+cropsnhextra_circuitBoard.assemblerMissing=Need a %s or higher Circuit Assembler directly below the sand to plant this circuit board
+cropsnhextra_growthReq.nanochipAssemblyComplex=Needs a Nanochip Assembly Complex controller directly below the sand to grow
+cropsnhextra_growthReq.nanochipAssemblyComplex.nei=Nanochip Assembly Complex controller below the sand
+cropsnhextra_circuitBoard.nanochipMissing=Need a Nanochip Assembly Complex controller directly below the sand to plant this circuit board

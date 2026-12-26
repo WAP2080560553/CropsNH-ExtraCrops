@@ -1,6 +1,6 @@
 # CropsNH Extra Crops
 
-> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 120 种作物（安装神秘时代4时另追加源质作物）：7 种宝石、6 种工业矿物、2 种金属、13 种气体浆果、2 种燃油浆果、9 种化学浆果、1 种助燃剂浆果、15 种蜜蜂主题作物、29 种矿物/金属主题作物、13 种神秘时代小麦、14 种电池浆果、6 种硅岩燃料浆果、1 种大型黑叶莲（仅植物魔法）和 2 种血魔法浆果（仅血魔法）。版本亮点：0.3.6 鲜血浆果可为血之祭坛补充 1000 LP、LP 浆果可长按右键食用为灵魂网络增加 1000 LP；0.3.5 高辛烷值汽油浆果；0.3.2 源质作物；0.3.0 硅岩燃料浆果；0.2.x 电池浆果与果浆发电机。详见下文与 [发布说明](docs/release-notes)。
+> **CropsNH额外作物** — 为 [CropsNH](https://github.com/GTNewHorizons/CropsNH) 补充 135 种作物（安装神秘时代4时另追加源质作物）：7 种宝石、6 种工业矿物、2 种金属、13 种气体浆果、2 种燃油浆果、9 种化学浆果、1 种助燃剂浆果、15 种蜜蜂主题作物、29 种矿物/金属主题作物、13 种神秘时代小麦、14 种电池浆果、6 种硅岩燃料浆果、1 种大型黑叶莲（仅植物魔法）、2 种血魔法浆果（仅血魔法）和 15 种电路板作物（ULV~MAX）。版本亮点：0.3.9 起 UMV~MAX 电路板作物改为要求在沙子下方放置纳米芯片组装复合体主机；0.3.8 修复电路板作物（只认 GregTech 电路板，精确掉落并显示种下的电路板，改回 X 形四交叉面渲染）；0.3.7 新增 15 种电路板作物，手持电路板右键作物架种植，需要沙子与下方电路组装机，成熟后收获原电路板（EnderIOAddons 风格 8 阶段贴图生长动画）；0.3.6 鲜血浆果可为血之祭坛补充 1000 LP、LP 浆果可长按右键食用为灵魂网络增加 1000 LP；0.3.5 高辛烷值汽油浆果；0.3.2 源质作物；0.3.0 硅岩燃料浆果；0.2.x 电池浆果与果浆发电机。详见下文与 [发布说明](docs/release-notes)。
 
 [English](#english) | [中文](#中文)
 
@@ -12,7 +12,7 @@
 
 CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土壤和底土才能生长。它自带 181 种作物，但宝石类只覆盖了红宝石、蓝宝石、橄榄石、黄玉系里的少数几个，工业矿物几乎是空白。
 
-这个附属模组补上 120 种（0.3.2 起安装神秘时代4时另有 70 种源质作物，不装则不出现）：
+这个附属模组补上 135 种（0.3.2 起安装神秘时代4时另有 70 种源质作物，不装则不出现）：
 
 | 类别 | 作物 | 数量 |
 |---|---|---|
@@ -32,6 +32,7 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 | 源质作物（0.3.2，仅安装神秘时代4时） | 基础 48 种源质 + 附属/联动模组添加的源质（禁忌魔法 7 种、格雷科技 10 种、神秘时代靴子 2 种、扭曲空间科技 1 种、魔法蜜蜂 1 种、无尽贪婪 1 种，随已装附属与配置变化） | 70 |
 | 物品作物（0.3.3） | 大型黑叶莲 | 1 |
 | 血魔法浆果（0.3.6，仅安装血魔法时） | 鲜血浆果、LP 浆果 | 2 |
+| 电路板作物（0.3.7） | ULV~MAX 电路板作物（15 级） | 15 |
 
 铬和镁的底土需求 CropsNH 本来就注册好了，只是它自己没有任何作物用得上，所以这里直接复用，没有另外造一套。
 
@@ -219,6 +220,17 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 - **鲜血浆果**：在血之祭坛附近（水平 2 格、下方 2 格到上方 1 格）使用，为祭坛主储罐补充 1000 LP（`fillMainTank`）；只有祭坛实际接受了血液才会消耗 1 个浆果，距离太远或祭坛已满时不消耗。
 - **LP 浆果**：长按右键食用（原版食物动作），每颗为玩家的灵魂网络增加 1000 LP（`addCurrentEssenceToMaximum`）。它不是食物，不恢复饥饿值或饱和度，也不受 Hunger Overhaul / Spice of Life 影响；每吃下一颗，下一颗的食用时间增加 16 tick（0.8 秒），上限 600 tick（30 秒）。
 
+### 电路板作物（0.3.7）
+
+新增 15 种电路板作物（`circuitBoardULV` ~ `circuitBoardMAX`），对应 ULV ~ MAX 全部电压等级。它们不用种子种：手持受支持的电路板物品直接右键作物架，就会把这块电路板种下去。作物偏好：tier 8、1200 tick 成熟、仅沙子（`sand`，原版普通沙子/红沙）、炎热/贫瘠（HOT + WASTELAND）生物群系。
+
+- **可种植的电路板**：GregTech 各电压等级的电路板（按 `circuitPrimitive` ~ `circuitTranscendent` 矿辞识别，例如 ULV 的原始电路板、LV 的基础电子电路板、MV 的优质电子电路板/集成逻辑电路板等）。0.3.8 起不再接受 DreamCraft 的通用电路板（`CircuitULV` ~ `CircuitMAX`）。
+- **电路组装机 / 纳米芯片组装复合体**：作物架正下方第 2 格（沙子下面）必须是格雷科技电路组装机，且组装机电压等级不低于电路板等级。例如 MV 电路组装机可种 MV、LV、ULV 电路板，HV 可种 HV 及以下；由于没有 ULV 电路组装机，ULV 电路板至少需要 LV 电路组装机。0.3.9 起 UMV、UXV、MAX 三档没有单方块电路组装机，改为要求沙子下方是纳米芯片组装复合体主机（Nanochip Assembly Complex controller）；UIV 及以下仍用电路组装机。所需机器不足时无法种植并提示，生长与收获也会被阻止；NEI 的底土列表会显示可用的机器。
+- **收获**：成熟后收获掉落 1–2 个**种植时放下的那块电路板**（精确物品，例如种下优质电子电路板就掉优质电子电路板），不是固定代表物品。种植的电路板保存在作物额外数据中，随存档保存并同步到客户端。
+- **无配方**：不可合成种子、不可杂交、不可机器繁殖；种子生成机、作物繁殖机、基因提取机、基因合成机均无配方，通用种子不会出现在 NEI 或创造模式物品栏。
+- **生长动画**：参考 EnderIOAddons 电容作物，采用 8 个生长阶段和 6 张阶段贴图：阶段 0–2 共用小号 `stage0`，阶段 3–7 依次使用 `stage1`~`stage5` 逐级长大；`stage1`~`stage5` 带 `.mcmeta` 发光/粒子动画，不再渲染种下的物品图标。0.3.8 改回 `PlantRenderShape.X` 的四交叉面渲染，不再使用默认的 `Hash` 多面摆动形状。
+- **贴图**：每种等级有 6 张按 GT 电压颜色着色的 16×16 阶段贴图（`stage0` 静态，`stage1`~`stage5` 为带 `.mcmeta` 的纵向动画条，由 `tools/make_circuit_board_textures.py` 生成）。
+
 ### 蜜蜂主题作物（0.0.13）
 
 按蜜蜂育种章节的产物新增 15 种 LV~MV 作物：1 种浆果（蜂蜜浆果）和 14 种固体/物品作物。全部走确定性机器繁殖，不进杂交池；其中 LV/MV 入门作物也保留了确定性父母组合。
@@ -369,13 +381,14 @@ CropsNH 是 GTNH 的农业模组，作物长在作物架上，需要特定的土
 ### 怎么玩
 
 - **种**：作物种子和其它 CropsNH 种子一样，种在作物架上，需要石头土（`stone`）和对应的底土方块；钙铝榴石的底土也改成了石头。46 种固体作物（原 15 种 + 0.0.13 的 5 种 + 0.0.14 的 14 种 + 0.0.15 的 12 种）每次收获 4 个对应材料的叶子，叶子在离心机里（LV，20 秒）1 个换 9 个粉；0.0.13 的物品作物种在泥土/草方块上，每次收获 2 个对应物品（神秘碎片为 7 种均分、平均 2 个）；0.0.14 的氟气浆果流体提取 HV、24 秒换 1000 mB 氟，0.0.14 的物品作物兰波顿种在泥土/草方块上、每次收获 2 个兰波顿水晶；0.0.15 的龙血浆果流体提取 40 秒换 1000 mB 龙血。0.0.16 的 13 种小麦作物种在耕地上（farmland），不要求底土；魔力小麦生长时 75 格内需有灵气节点，复兴小麦杂交时 25 格内需有节点、生长时给 16 格内的节点补充要素，充能小麦生长时给 8 格内的节点随机增加要素。0.0.18 起，GT 电池箱（Battery Buffer）与 ProjectRed 电池盒（Battery Box）也可以放置作物架且不会被踩踏；0.0.21 起电池箱按电压等级分为独立的土壤列表（`batteryBoxLV` ~ `batteryBoxMAX`），每级电池浆果只能种在同级电池箱上（ProjectRed 电池盒不再作为土壤），产量按电池箱的格子边长与电压等级缩放；电池浆果可提取为电池浆果汁、2 个浆果可离心为 1 个电力固态方块（LV 配方 30 EU/t，蒸汽离心机等蒸汽多方块可执行）。
+- **电路板作物**：0.3.7 起，手持电路板直接右键作物架即可种下（需要沙子），沙子下方必须有电压等级不低于该电路板的电路组装机（0.3.9 起 UMV 及以上改为需要纳米芯片组装复合体主机）；成熟后收获 1–2 个种植时的原电路板，WAILA 也显示种下的精确电路板。0.3.8 起只接受 GregTech 电路板（不再接受 DreamCraft 通用电路板）。它们没有种子配方、无法杂交，也不参与任何机器繁殖配方。
 - **杂交**：钙铝榴石在成瘾物池（`ADDICTIVE`），铬、镁在矿物池和金属池里；LV/MV 的 15 种入门浆果（氧气、氢气、氯气、氮气、氦气、天然气、苯、轻燃油、重燃油、硫化氢、硫酸、柴油、乙酸、乙烯酮、助燃剂）只走机器繁殖，不进任何杂交池（0.3.1 起取消其杂交池注册）。其余 12 种宝石/工业矿物作物（紫水晶、黄玉、蛋白石、翡翠、琥珀、蓝黄玉、硼砂、冰晶石、锂辉石、锂云母、沸石、滑石）目前没有任何配方，也不进任何杂交池，玩家无法获得，只在 NEI 的作物页里显示。
 - **确定性变异**：有配方的作物都有一条确定的父母组合，知道配方就能在作物繁殖机里直接做。钙铝榴石的父母是铝矿莓（Aluminium Ore Berry）与尸骨草（Corpseplant）；气体浆果和燃油浆果的父母本已改成花主题（见上文表格），化学浆果和助燃剂浆果沿用原父母本。燃油浆果和硝酸浆果是三亲本配方，乙酸浆果需要碳粉作催化剂，助燃剂浆果需要硝石粉或硝酸钠粉作催化剂。全部气体、燃油、化学与助燃剂浆果都**只有**机器繁殖这一条路。0.0.13 的 15 种蜜蜂主题作物、0.0.14 的 16 种、0.0.15 的 13 种矿物/金属主题作物与 0.0.16 的 13 种神秘时代小麦作物同样只走确定性机器繁殖（不进杂交池），父母本见上表。
 - **机器**：种子生成机、作物繁殖机、基因提取机、作物合成机四种机器认有配方的作物（原有 27 种 + 0.0.13 的 15 种 + 0.0.14 的 16 种 + 0.0.15 的 13 种 + 0.0.16 的 13 种 + 0.0.21 的 14 种，共 98 种），NEI 里能查到完整配方；那 12 种占位作物不会出现在这些机器的配方里。46 个叶子离心配方（1 叶 → 9 粉，LV，20 秒）、14 个电池浆果汁流体提取配方与 5 个电力固态方块离心配方（LV~IV）同样能在 NEI 查到。
 
 ### 版本号
 
-`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.6-GTNH` 已发布，之后 `0.3.7` … 依次类推；jar 名字和 release 标签始终与版本号一致。
+`0.0.1-GTNH` ~ `0.0.21-GTNH` 为历史版本。自下一次发布起改用进位规则：版本号形如 `0.<中位>.<末位>`，末位从 0 到 9，逢 9 进 1 到中位（`0.0.1`~`0.0.9` → `0.1.0`~`0.1.9` → `0.2.0`~`0.2.9` → …）。按此规则现有 `0.0.21-GTNH` 相当于 `0.2.1`，`0.2.2-GTNH` ~ `0.3.9-GTNH` 已发布，之后 `0.4.0` … 依次类推；jar 名字和 release 标签始终与版本号一致。
 
 ### 许可
 
@@ -389,7 +402,7 @@ MITNC-1.0（MIT + NO CLAUDE），见 [LICENSE](LICENSE) 与 [the-shop/mitnc](htt
 
 CropsNH is GTNH's farming mod: crops grow on crop sticks and need the right soil and sub-soil. It ships 181 crops, but its gem coverage is thin and its industrial minerals are almost absent.
 
-This addon adds 120 more (plus one aspect crop per Thaumcraft aspect when Thaumcraft is installed, 70 in the current GTNH pack):
+This addon adds 135 more (plus one aspect crop per Thaumcraft aspect when Thaumcraft is installed, 70 in the current GTNH pack):
 
 | Kind | Crops | Count |
 |---|---|---|
@@ -409,6 +422,7 @@ This addon adds 120 more (plus one aspect crop per Thaumcraft aspect when Thaumc
 | Aspect crops (0.3.2, only with Thaumcraft) | The 48 base aspects plus aspects added by addons and integrations (Forbidden Magic 7, GregTech 10, Thaumic Boots 2, TwistSpaceTechnology 1, MagicBees 1, Avaritia 1; varies with the installed addons and config) | 70 |
 | Item crop (0.3.3) | Large Black Lotus | 1 |
 | Blood Magic berries (0.3.6, only with Blood Magic) | Blood Berry, LP Berry | 2 |
+| Circuit board crops (0.3.7) | ULV~MAX Circuit Board Crops (15 tiers) | 15 |
 
 Chrome and magnesium are the two sub-soils CropsNH registers but never uses, so the addon reuses them instead of inventing new ones.
 
@@ -596,6 +610,17 @@ Two new Blood Magic themed berry crops, registered and shown only when Blood Mag
 - **Blood Berry**: use it near a Blood Altar (2 blocks horizontally, 2 below to 1 above) to add 1000 LP to the altar's main tank (`fillMainTank`). One berry is consumed only when the altar actually accepted the blood, so using it out of range or on a full altar leaves the stack untouched.
 - **LP Berry**: hold right-click to eat (vanilla food action); each berry adds 1000 LP to the player's soul network (`addCurrentEssenceToMaximum`). It is not food, restores no hunger or saturation, and is not affected by Hunger Overhaul or Spice of Life. Every berry eaten lengthens the next one's use duration by 16 ticks (0.8 s), up to 600 ticks (30 s).
 
+### Circuit board crops (0.3.7)
+
+Fifteen circuit board crops (`circuitBoardULV` through `circuitBoardMAX`), one for every voltage tier from ULV to MAX. They are not planted from seeds: right-click crop sticks while holding a supported circuit board item and that exact board is planted. Their growth preferences: tier 8, 1200 ticks, sand only (`sand`, vanilla sand and red sand), HOT + WASTELAND biomes.
+
+- **Plantable boards**: GregTech circuit boards of every voltage tier (recognised by the `circuitPrimitive` through `circuitTranscendent` ore dictionary names, e.g. ULV primitive circuit, LV basic electronic circuit, MV good electronic circuit / integrated logic circuit). Since 0.3.8 DreamCraft universal circuit boards (`CircuitULV` through `CircuitMAX`) are no longer accepted.
+- **Circuit assembler / Nanochip Assembly Complex**: the block two blocks below the crop sticks (directly under the sand) must be a GregTech circuit assembler whose voltage tier is at least the board's tier. For example an MV circuit assembler plants MV, LV and ULV boards, while an HV assembler plants HV and below; since there is no ULV circuit assembler, ULV boards need at least an LV assembler. Since 0.3.9 the UMV, UXV and MAX boards have no single-block circuit assembler and instead require a Nanochip Assembly Complex controller directly below the sand; UIV and below still use circuit assemblers. Without the required machine planting is refused with a message, and growth and harvesting are also blocked; NEI's sub-soil list shows the usable machines.
+- **Harvest**: a mature crop drops 1–2 of **the exact board that was planted** (for example a planted good electronic circuit drops good electronic circuits), not a fixed representative item. The planted board is stored in the crop's extra data, saved with the world and synced to the client.
+- **No recipes**: no seed recipes, no crossbreeding and no machine breeding; the seed generator, crop breeder, gene extractor and gene synthesizer have no recipes for them, and the generic seeds do not appear in NEI or the creative inventory.
+- **Growth animation**: following EnderIOAddons' capacitor crop, the plant uses eight growth stages and six stage sprites per tier: stages 0–2 share the small `stage0`, stages 3–7 grow through `stage1`–`stage5`, and `stage1`–`stage5` carry `.mcmeta` glow and particle animation. The planted item icon is no longer rendered. Since 0.3.8 it uses `PlantRenderShape.X` (four crossed planes), not the default `Hash` multi-plane shape.
+- **Sprites**: each tier has six 16×16 stage sprites tinted with its GT voltage colour (`stage0` static; `stage1`–`stage5` are vertical animated strips with `.mcmeta`, generated by `tools/make_circuit_board_textures.py`).
+
 ### Bee themed crops (0.0.13)
 
 Fifteen LV~MV crops taken from the bee breeding chapter's products: one berry (honey berry) and fourteen solid or item crops. All of them are bred deterministically in the crop breeder and none joins a mutation pool; the LV and MV entries keep their deterministic parent pairs.
@@ -745,13 +770,14 @@ Since 0.0.21 the ULV battery berry is retired and the LV battery berry inherits 
 ### How it plays
 
 - **Planting** follows CropsNH: the seeds go on crop sticks, need stone soil, and need the matching sub-soil block underneath; grossular now uses stone as its sub-soil too. The 46 solid crops (the original 15, the five from 0.0.13, the fourteen from 0.0.14 and the twelve from 0.0.15) harvest 4 material leaves each, and a centrifuge turns one leaf into 9 dust (LV, 20 s); the 0.0.13 item crops grow on dirt and grass and drop two items per harvest (the thaumic shards crop splits its two between the seven shards); the 0.0.14 fluorine berry extracts to 1000 mB fluorine at HV in 24 s, and the 0.0.14 item crop lapotron grows on dirt and grass and drops two lapotron crystals; the 0.0.15 dragon blood berry extracts to 1000 mB dragon blood in 40 s. The 13 wheat crops of 0.0.16 grow on farmland and need no sub-soil; Vis Wheat needs a node within 75 blocks to grow, Rejuvenating Wheat must be bred within 25 blocks of a node and recharges the nearest node within 16 blocks as it grows, and Empowering Wheat randomly adds aspects to nodes within 8 blocks as it grows. Since 0.0.18, GregTech battery buffers and ProjectRed's Battery Box can hold crop sticks and are trample-immune; since 0.0.21 the buffers are split into per-tier soil lists (`batteryBoxLV` ~ `batteryBoxMAX`) that only the battery berry of the same voltage tier accepts (ProjectRed's Battery Box is no longer soil), with yield scaled by the buffer's grid size and voltage tier. Since 0.0.21 the battery berries harvest as their own battery berry items (materialLeaf items in the voltage tier's colour), extract into per-tier battery berry juice fluids and centrifuge two-for-one into solid electricity items (stone sprites tinted with the tier colour, not placeable; LV recipes are 30 EU/t and run in the steam multi-block machines).
+- **Circuit board crops**: since 0.3.7, right-click crop sticks with a circuit board to plant it (sand is required), and the block under the sand must be a circuit assembler at or above the board's tier (since 0.3.9 UMV and above use a Nanochip Assembly Complex controller instead); a mature crop drops 1–2 of the exact planted board, and WAILA shows that exact board. Since 0.3.8 only GregTech circuit boards are accepted (DreamCraft universal boards are no longer accepted). They have no seed recipes, cannot be crossbred and appear in no machine breeding recipes.
 - **Crossbreeding**: grossular sits in the addictive pool (`ADDICTIVE`), chrome and magnesium in the mineral and metal pools; the 15 LV/MV entry berries (oxygen, hydrogen, chlorine, nitrogen, helium, natural gas, benzene, light fuel, heavy fuel, hydric sulfide, sulfuric acid, diesel, acetic acid, ethenone and combustion promoter) are machine-only and join no mutation pool (0.3.1 removed their pool registrations). The other twelve gem and industrial-mineral crops (amethyst, topaz, opal, jade, amber, blue topaz, borax, cryolite, spodumene, lepidolite, zeolite, talc) have no recipes and join no pool right now: they are unobtainable and only appear on NEI's crop pages.
 - **Deterministic mutations** exist for every crop that has recipes, so a player who knows the recipe can build it directly in the crop breeder; grossular's parents are the aluminium ore berry and the corpseplant; the gas and fuel berries have flower-themed parents now (see the tables above), while the chemical berries and the combustion promoter berry keep their original parents. The fuel berries and the nitric acid berry are three-parent recipes, the acetic acid berry needs carbon dust as a catalyst, and the combustion promoter berry needs saltpeter or sodium nitrate dust as a catalyst. All gas, fuel, chemical and combustion-promoter berries are **only** obtainable through the breeder. The 15 bee themed crops of 0.0.13, the 16 mineral and metal themed crops of 0.0.14, the 13 LuV~UEV crops of 0.0.15 and the 13 Thaumcraft wheat crops of 0.0.16 are breeder-only too (no mutation pool); their parent pairs are in the tables above.
 - **The four crop machines** — seed generator, crop breeder, gene extractor and synthesizer — accept the crops that have recipes (the original 27, the 15 from 0.0.13, the 16 from 0.0.14, the 13 from 0.0.15, the 13 from 0.0.16 and the 14 from 0.0.21, 98 in all), with full NEI recipes; the twelve placeholder crops never appear in machine recipes. The 46 leaf centrifuge recipes (1 leaf → 9 dust, LV, 20 s), the 14 battery berry juice fluid extraction recipes and the 5 solid electricity centrifuge recipes (LV~IV) show up in NEI as well.
 
 ### Versioning
 
-`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.6-GTNH` are released, so the next release is `0.3.7`, and so on; the jar name and the release tag always match the version.
+`0.0.1-GTNH` through `0.0.21-GTNH` are historical releases. From the next release on the version follows a carry rule: `0.<middle>.<last>`, where the last digit runs 0–9 and carries into the middle digit after 9 (`0.0.1`–`0.0.9` → `0.1.0`–`0.1.9` → `0.2.0`–`0.2.9` → …). Under that rule the current `0.0.21-GTNH` corresponds to `0.2.1`; `0.2.2-GTNH` through `0.3.9-GTNH` are released, so the next release is `0.4.0`, and so on; the jar name and the release tag always match the version.
 
 ### License
 
@@ -766,6 +792,6 @@ MITNC-1.0 (MIT + NO CLAUDE), see [LICENSE](LICENSE) and [the-shop/mitnc](https:/
 
 Gradle itself needs Java 25; the mod compiles for Java 8 through the toolchain block in `build.gradle`.
 
-Textures are generated from the base mod's own sprites by five scripts (all need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, `tools/make_berry_textures.py` for the twenty-six berry crops (13 gas, 2 fuel, 9 chemical, 1 combustion promoter and 1 honey berry) plus the fifteen battery berries (crop stages and item sprites), `tools/make_leaf_textures.py` for the 20 material leaves dropped by the solid crops (the scheelinium leaf silhouette with the brown palette replaced by each material's GT dust colour), `tools/make_large_black_lotus_textures.py` for the large black lotus item icon (vanilla waterlily recoloured to Botania's black lotus palette) and its three crop stages, and `tools/make_blood_berry_textures.py` for the blood berry and LP berry (crop stages and item sprites, both recoloured from the oil berry). `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
+Textures are generated from the base mod's own sprites by six scripts (all need Pillow): `tools/make_textures.py` for the 15 gem, mineral and metal crops, `tools/make_berry_textures.py` for the twenty-six berry crops (13 gas, 2 fuel, 9 chemical, 1 combustion promoter and 1 honey berry) plus the fifteen battery berries (crop stages and item sprites), `tools/make_leaf_textures.py` for the 20 material leaves dropped by the solid crops (the scheelinium leaf silhouette with the brown palette replaced by each material's GT dust colour), `tools/make_large_black_lotus_textures.py` for the large black lotus item icon (vanilla waterlily recoloured to Botania's black lotus palette) and its three crop stages, `tools/make_blood_berry_textures.py` for the blood berry and LP berry (crop stages and item sprites, both recoloured from the oil berry), and `tools/make_circuit_board_textures.py` for the 15 tier-coloured circuit board crops (six 16×16 stage sprites per tier; `stage0` static and `stage1`–`stage5` animated strips with `.mcmeta`). `docs/crop-textures-preview.png` and `docs/berry-textures-preview.png` are preview sheets, not shipped assets. The twelve placeholder crops keep their crop pages and textures; only their recipes are off.
 
 Two more scripts check the result rather than produce it: `tools/make_berry_preview.py` rebuilds the berry preview sheet from the files that are actually shipped, and `tools/check_berry_contrast.py` measures how far apart all forty-two berry colours are and fails if any two are close enough to be confused in a seed analyzer. Run the contrast check after touching the colour table in `make_berry_textures.py`.

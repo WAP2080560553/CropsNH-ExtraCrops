@@ -1,8 +1,12 @@
 package com.cropsnhextra;
 
+import net.minecraftforge.common.MinecraftForge;
+
+import com.cropsnhextra.crops.ExtraCircuitAssemblers;
 import com.cropsnhextra.crops.ExtraCropLoader;
 import com.cropsnhextra.crops.ExtraSoils;
 import com.cropsnhextra.crops.ExtraSubSoils;
+import com.cropsnhextra.handler.CircuitBoardPlantingHandler;
 import com.cropsnhextra.items.ExtraItems;
 import com.cropsnhextra.loaders.ExtraFakeRecipeLoader;
 import com.cropsnhextra.loaders.ExtraGTRecipeLoader;
@@ -13,9 +17,11 @@ import com.cropsnhextra.reference.ExtraReference;
 import com.cropsnhextra.utility.BloodMagicCompat;
 import com.cropsnhextra.utility.ExtraBatteryBerryFluids;
 
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLInterModComms;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
@@ -76,6 +82,13 @@ public class CropsNHExtra {
         ExtraItems.preInit();
         BloodMagicCompat.init();
         ExtraGeneratorLoader.preInit();
+        MinecraftForge.EVENT_BUS.register(new CircuitBoardPlantingHandler());
+        if (Loader.isModLoaded("Waila")) {
+            FMLInterModComms.sendMessage(
+                "Waila",
+                "register",
+                "com.cropsnhextra.compatibility.CircuitBoardWailaProvider.register");
+        }
         proxy.registerRenderers();
     }
 
@@ -87,6 +100,7 @@ public class CropsNHExtra {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         ExtraSoils.init();
+        ExtraCircuitAssemblers.init();
         ExtraSubSoils.init();
         ExtraCropLoader.postInit();
         ExtraMutationLoader.postInit();

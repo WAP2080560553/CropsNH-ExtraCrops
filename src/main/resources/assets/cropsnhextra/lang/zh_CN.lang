@@ -593,3 +593,26 @@ item.cropsnhextra.lpBerry.name=LP浆果
 item.cropsnhextra.bloodBerry.tooltip=在血之祭坛附近使用，为祭坛增加 1000 LP
 item.cropsnhextra.lpBerry.tooltip.1=长按右键食用，每颗为灵魂网络增加 1000 LP
 item.cropsnhextra.lpBerry.tooltip.2=每吃下一颗，下一颗的食用时间都会变长
+
+# 0.3.7 电路板作物
+cropsnhextra_crops.circuitBoardULV=ULV电路板作物
+cropsnhextra_crops.circuitBoardLV=LV电路板作物
+cropsnhextra_crops.circuitBoardMV=MV电路板作物
+cropsnhextra_crops.circuitBoardHV=HV电路板作物
+cropsnhextra_crops.circuitBoardEV=EV电路板作物
+cropsnhextra_crops.circuitBoardIV=IV电路板作物
+cropsnhextra_crops.circuitBoardLuV=LuV电路板作物
+cropsnhextra_crops.circuitBoardZPM=ZPM电路板作物
+cropsnhextra_crops.circuitBoardUV=UV电路板作物
+cropsnhextra_crops.circuitBoardUHV=UHV电路板作物
+cropsnhextra_crops.circuitBoardUEV=UEV电路板作物
+cropsnhextra_crops.circuitBoardUIV=UIV电路板作物
+cropsnhextra_crops.circuitBoardUMV=UMV电路板作物
+cropsnhextra_crops.circuitBoardUXV=UXV电路板作物
+cropsnhextra_crops.circuitBoardMAX=MAX电路板作物
+cropsnhextra_growthReq.circuitAssembler=需要在沙子下方放置 %s 级或更高的电路组装机才能生长
+cropsnhextra_growthReq.circuitAssembler.nei=沙子下方需要：%s 级或更高电路组装机
+cropsnhextra_circuitBoard.assemblerMissing=需要沙子下方有 %s 级或更高的电路组装机才能种植此电路板
+cropsnhextra_growthReq.nanochipAssemblyComplex=需要在沙子下方放置纳米芯片组装复合体主机才能生长
+cropsnhextra_growthReq.nanochipAssemblyComplex.nei=沙子下方需要：纳米芯片组装复合体主机
+cropsnhextra_circuitBoard.nanochipMissing=需要沙子下方有纳米芯片组装复合体主机才能种植此电路板
